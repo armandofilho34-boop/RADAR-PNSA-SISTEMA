@@ -284,6 +284,26 @@
             transition: all .4s
         }
 
+        /* Bolinhas clicáveis: área de clique maior que a bolinha */
+        .dots {
+            gap: 9px
+        }
+
+        .dot {
+            position: relative;
+            cursor: pointer
+        }
+
+        .dot::after {
+            content: '';
+            position: absolute;
+            inset: -6px
+        }
+
+        .dot:hover {
+            border-color: var(--accent)
+        }
+
         .dot.on {
             background: var(--accent);
             border-color: var(--accent);
@@ -1567,6 +1587,92 @@
             transition: width 1s
         }
 
+        /* Ingressos por evento (abaixo do ranking) */
+        .ing-box {
+            flex-shrink: 0;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 45%;
+            overflow: hidden
+        }
+
+        .ing-box:empty {
+            display: none
+        }
+
+        .ing-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .ing-ttl {
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .ing-tot {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--t3)
+        }
+
+        .ing-tot b {
+            color: var(--pink);
+            font-size: 15px
+        }
+
+        .ing-ev {
+            display: block
+        }
+
+        .ing-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .ing-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--pink);
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0
+        }
+
+        .ing-dia {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--green)
+        }
+
+        .ing-dia.neg {
+            color: var(--red)
+        }
+
+        .ing-hoje {
+            color: var(--green);
+            font-weight: 800
+        }
+
+        .rk-dept.ing-velho {
+            color: var(--orange);
+            font-weight: 700
+        }
+
+        .ing-ev .rk-bar-f {
+            background: linear-gradient(90deg, var(--pink), var(--purple))
+        }
+
         /* Loading */
         .loading {
             position: fixed;
@@ -1878,6 +1984,7 @@
             </div>
             <div id="podiumArea"></div>
             <div class="rk-rest" id="rkRest"></div>
+            <div class="ing-box" id="ingBox"></div>
         </aside>
     </div>
 
@@ -2062,6 +2169,83 @@
                 <div class="metric pu glass"><span class="m-icon">👁️</span><span class="m-val">${rv}</span><span class="m-lbl">Revisão</span></div>
                 <div class="metric gn glass"><span class="m-icon">✅</span><span class="m-val">${dn}</span><span class="m-lbl">Concluídas</span></div>
                 <div class="metric rd glass"><span class="m-icon">⚠️</span><span class="m-val">${overdue}</span><span class="m-lbl">Atrasadas</span></div>`;
+        }
+
+        /* Ingressos (preenchidos manualmente pelo Suporte em config/ingressos).
+           Lista, abaixo do ranking, cada evento marcado "Na TV" com vendidos e meta. */
+        let ingressosTV = [];
+        function ingressosFromDoc(data) {
+            if (!data) return [];
+            if (Array.isArray(data.eventos)) return data.eventos.filter(e => e && e.naTV !== false);
+            if (data.evento || data.vendidos) return [{ nome: data.evento, vendidos: data.vendidos, meta: data.meta }];
+            return [];
+        }
+        function ingDiasAte(iso) {
+            if (!iso) return null;
+            const [a, m, d] = iso.split('-').map(Number);
+            const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+            return Math.round((new Date(a, m - 1, d) - hoje) / 86400000);
+        }
+        function ingVendidosHoje(ev) {
+            const hoje = getLocalDateString();
+            const hist = ev.historico || {};
+            const ant = Object.keys(hist).filter(k => k < hoje).sort();
+            let base;
+            if (ant.length) base = parseInt(hist[ant[ant.length - 1]], 10) || 0;
+            else if (ev.inicial !== undefined) base = parseInt(ev.inicial, 10) || 0;
+            else return null;
+            return (parseInt(ev.vendidos, 10) || 0) - base;
+        }
+        function ingAtualizadoHa(iso) {
+            if (!iso) return { txt: 'sem atualização', velho: true };
+            const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+            const txt = min < 1 ? 'atualizado agora' : min < 60 ? `atualizado há ${min} min` : min < 2880 ? `atualizado há ${Math.floor(min / 60)} h` : `atualizado há ${Math.floor(min / 1440)} dias`;
+            return { txt, velho: min > 1440 };
+        }
+        function renderIngressos() {
+            const box = document.getElementById('ingBox');
+            if (!box) return;
+            // Eventos com data que já passou saem da TV automaticamente
+            const ativos = ingressosTV
+                .filter(ev => { const d = ingDiasAte(ev.data); return d === null || d >= 0; })
+                .sort((a, b) => (a.data || '9999') < (b.data || '9999') ? -1 : (a.data || '9999') > (b.data || '9999') ? 1 : 0);
+            if (!ativos.length) { box.innerHTML = ''; return; }
+            const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            let total = 0;
+            const linhas = ativos.map(ev => {
+                const v = parseInt(ev.vendidos, 10) || 0, meta = parseInt(ev.meta, 10) || 0;
+                total += v;
+                const pct = meta > 0 ? Math.min(100, Math.round(v / meta * 100)) : null;
+                const dias = ingDiasAte(ev.data);
+                const quando = dias === null ? '' : dias === 0 ? '<span class="ing-hoje">É hoje!</span>' : dias === 1 ? 'amanhã' : `faltam ${dias} dias`;
+                const hoje = ingVendidosHoje(ev);
+                const at = ingAtualizadoHa(ev.atualizadoEm);
+                const info1 = [meta > 0 ? `meta ${meta} · ${pct}%` : '', quando].filter(Boolean).join(' · ') || 'vendidos';
+                return `<div class="rk-item ing-ev">
+                    <div class="ing-row">
+                        <div class="rk-inf"><div class="rk-name">${esc(ev.nome) || 'Evento'}</div><div class="rk-dept">${info1}</div><div class="rk-dept ${at.velho ? 'ing-velho' : ''}">${at.velho ? '⚠️ ' : ''}${at.txt}</div></div>
+                        <div style="text-align:right;flex-shrink:0"><div class="ing-val">${v}</div>${hoje ? `<div class="ing-dia ${hoje < 0 ? 'neg' : ''}">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}</div>
+                    </div>
+                    ${pct !== null ? `<div class="rk-bar"><div class="rk-bar-f" style="width:${pct}%"></div></div>` : ''}
+                </div>`;
+            }).join('');
+            box.innerHTML = `<div class="ing-hdr"><span class="ing-ttl">🎟️ Ingressos</span>${ativos.length > 1 ? `<span class="ing-tot">Total <b>${total}</b></span>` : ''}</div>${linhas}`;
+        }
+        // Atualiza "há X min", contagem de dias e virada do dia sem depender de nova gravação
+        setInterval(renderIngressos, 60000);
+        let ingressosListening = false;
+        function loadIngressos() {
+            if (!window.firebaseDb || ingressosListening) return;
+            ingressosListening = true;
+            try {
+                window.onSnapshot(window.doc(window.firebaseDb, 'config', 'ingressos'), s => {
+                    ingressosTV = ingressosFromDoc(s.exists() ? s.data() : null);
+                    renderIngressos();
+                }, err => {
+                    ingressosListening = false;
+                    console.error("Erro ao carregar ingressos no TV Dashboard:", err);
+                });
+            } catch (e) { ingressosListening = false; console.error(e) }
         }
 
         /* Donut Status */
@@ -2384,16 +2568,33 @@
         function fmtD(d) { if (!d) return '-'; const dt = parseDateLocal(d); return isNaN(dt.getTime()) ? '-' : `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}` }
 
         function switchSlide() { curSlide = (curSlide + 1) % TOTAL_SLIDES; document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === curSlide)); updDots() }
-        function updDots() { const el = document.getElementById('dots'); if (!el) return; el.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => `<span class="dot ${i === curSlide ? 'on' : ''}"></span>`).join('') }
+        function updDots() { const el = document.getElementById('dots'); if (!el) return; el.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => `<span class="dot ${i === curSlide ? 'on' : ''}" onclick="goToSlide(${i})" title="Slide ${i + 1}"></span>`).join('') }
+
+        /* Troca automática + manual (clique nas bolinhas ou setas ← →). Troca manual reinicia o tempo. */
+        let slideTimer = null;
+        function restartSlideTimer() { if (slideTimer) clearInterval(slideTimer); slideTimer = setInterval(switchSlide, INTERVAL) }
+        function goToSlide(i) {
+            curSlide = ((i % TOTAL_SLIDES) + TOTAL_SLIDES) % TOTAL_SLIDES;
+            document.querySelectorAll('.slide').forEach((s, idx) => s.classList.toggle('on', idx === curSlide));
+            updDots();
+            restartSlideTimer();
+        }
+        document.addEventListener('keydown', e => {
+            if (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+            if (e.key === 'ArrowRight') goToSlide(curSlide + 1);
+            else if (e.key === 'ArrowLeft') goToSlide(curSlide - 1);
+        });
 
         function checkFb() { 
             if (window.firebaseDb) { 
-                loadUsers(); 
+                loadUsers();
                 loadDemandas();
+                loadIngressos();
                 if (window.onAuthStateChanged && window.firebaseAuth) {
                     window.onAuthStateChanged(window.firebaseAuth, () => {
                         loadUsers();
                         loadDemandas();
+                        loadIngressos();
                     });
                 }
             } else {
@@ -2406,7 +2607,7 @@
             updateClock(); 
             updDots(); 
             setInterval(updateClock, 1000); 
-            setInterval(switchSlide, INTERVAL);
+            restartSlideTimer();
 
             setTimeout(() => { 
                 hideLoaderIfReady();
@@ -2414,7 +2615,7 @@
             }, 1200);
         }
 
-        window.addEventListener('firebaseLoaded', () => { loadUsers(); loadDemandas() });
+        window.addEventListener('firebaseLoaded', () => { loadUsers(); loadDemandas(); loadIngressos() });
         checkFb(); 
         init();
     </script>

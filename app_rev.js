@@ -890,6 +890,9 @@ function checkAuth() {
     window.onAuthStateChanged(window.firebaseAuth, async (user) => {
         if (user) {
             try {
+                // Recarrega a lista de usuários já autenticado: com as regras do Firestore exigindo
+                // login, a leitura feita na abertura da página (antes do login) é bloqueada.
+                await initUsers();
                 const docRef = window.doc(window.firebaseDb, "users", user.uid);
                 const docSnap = await window.getDoc(docRef);
 
@@ -10235,7 +10238,16 @@ function getSuporteLSKey(view = window.currentSuporteView) {
 }
 
 window.mudarSuporteView = function(view) {
+    // A aba Ingressos tem dados próprios (config/ingressos) e não mexe em currentSuporteView.
+    if (view === 'ingressos') {
+        window.suporteIngressosAtivo = true;
+        localStorage.setItem('sgta-suporte-ingressos', '1');
+        renderSuporteDashboard(false);
+        return;
+    }
     if (view !== 'atendimento' && view !== 'disparos') return;
+    window.suporteIngressosAtivo = false;
+    localStorage.setItem('sgta-suporte-ingressos', '0');
     window.currentSuporteView = view;
     suporteDashboardData = suporteDataByView[view];
     localStorage.setItem('sgta-suporte-view', view);
@@ -10799,8 +10811,262 @@ window.abrirModalPerguntas = function(id) {
     }, 50);
 }
 
+// ===== INGRESSOS (aba própria no Suporte; preenchido manualmente, exibido no Dashboard TV) =====
+// Documento: config/ingressos { eventos: [{ id, nome, vendidos, meta, naTV, atualizadoEm, atualizadoPor }] }
+window.suporteIngressosAtivo = localStorage.getItem('sgta-suporte-ingressos') === '1';
+window.ingressosEventos = window.ingressosEventos || [];
+let _ingressosSnapshotActive = false;
+
+function normalizarIngressos(data) {
+    if (!data) return [];
+    if (Array.isArray(data.eventos)) return data.eventos;
+    // Formato antigo (um único evento): converte para a lista
+    if (data.evento || data.vendidos) {
+        return [{ id: 'ev-legacy', nome: data.evento || 'Evento', vendidos: data.vendidos || 0, meta: data.meta || 0, naTV: true, atualizadoEm: data.atualizadoEm || '', atualizadoPor: data.atualizadoPor || '' }];
+    }
+    return [];
+}
+
+function initIngressosListener() {
+    if (_ingressosSnapshotActive || !window.firebaseDb || !window.onSnapshot) return;
+    _ingressosSnapshotActive = true;
+    try {
+        window.onSnapshot(window.doc(window.firebaseDb, 'config', 'ingressos'), (snap) => {
+            window.ingressosEventos = normalizarIngressos(snap.exists() ? snap.data() : null);
+            if (currentDept === 'Suporte' && window.suporteIngressosAtivo) renderSuporteDashboard(false);
+        }, (err) => console.error('❌ Erro no listener de ingressos:', err));
+    } catch (e) {
+        _ingressosSnapshotActive = false;
+        console.error('❌ Erro ao configurar listener de ingressos:', e);
+    }
+}
+
+// Altera a lista de eventos dentro de uma transação, para dois usuários do Suporte
+// editando ao mesmo tempo não apagarem a alteração um do outro.
+async function alterarIngressos(fn, msgOk) {
+    const ref = window.doc(window.firebaseDb, 'config', 'ingressos');
+    try {
+        let eventosFinais = null;
+        await window.runTransaction(window.firebaseDb, async (tx) => {
+            const snap = await tx.get(ref);
+            const eventos = normalizarIngressos(snap.exists() ? snap.data() : null).map(e => ({ ...e }));
+            fn(eventos);
+            tx.set(ref, { eventos });
+            eventosFinais = eventos;
+        });
+        window.ingressosEventos = eventosFinais;
+        if (currentDept === 'Suporte') renderSuporteDashboard(false);
+        if (msgOk) toast(msgOk, 'success');
+    } catch (e) {
+        console.error('❌ Erro ao salvar ingressos:', e);
+        toast('Erro ao salvar ingressos. Tente novamente.', 'error');
+    }
+}
+
+function _carimboIngressos(ev) {
+    ev.atualizadoEm = new Date().toISOString();
+    ev.atualizadoPor = (currentUser && currentUser.nome) || '';
+}
+
+// Data do evento: aceita DD/MM/AAAA ou DD/MM (ano atual). Retorna 'AAAA-MM-DD', '' (vazio) ou null (inválida).
+function _parseDataIngressos(txt) {
+    txt = String(txt || '').trim();
+    if (!txt) return '';
+    const m = txt.match(/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?$/);
+    if (!m) return null;
+    let [, d, mo, a] = m;
+    a = a ? (a.length === 2 ? '20' + a : a) : String(new Date().getFullYear());
+    const dt = new Date(+a, +mo - 1, +d);
+    if (dt.getDate() !== +d || dt.getMonth() !== +mo - 1) return null;
+    return `${a}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+function _fmtDataIngressos(iso) {
+    return iso ? iso.split('-').reverse().join('/') : '';
+}
+
+function _diasAteEvento(iso) {
+    if (!iso) return null;
+    const [a, m, d] = iso.split('-').map(Number);
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    return Math.round((new Date(a, m - 1, d) - hoje) / 86400000);
+}
+
+// Quanto vendeu hoje: total atual menos o último total registrado antes de hoje.
+// null quando não há histórico suficiente (ex.: eventos criados antes desta função existir).
+function _vendidosHojeIngressos(ev) {
+    const hoje = window.getSuporteDateKey();
+    const hist = ev.historico || {};
+    const anteriores = Object.keys(hist).filter(k => k < hoje).sort();
+    let base;
+    if (anteriores.length) base = parseInt(hist[anteriores[anteriores.length - 1]], 10) || 0;
+    else if (ev.inicial !== undefined) base = parseInt(ev.inicial, 10) || 0;
+    else return null;
+    return (parseInt(ev.vendidos, 10) || 0) - base;
+}
+
+function _registrarHistoricoIngressos(ev) {
+    const hist = { ...(ev.historico || {}) };
+    hist[window.getSuporteDateKey()] = parseInt(ev.vendidos, 10) || 0;
+    // Guarda só os últimos 90 dias com atualização
+    const chaves = Object.keys(hist).sort();
+    chaves.slice(0, Math.max(0, chaves.length - 90)).forEach(k => delete hist[k]);
+    ev.historico = hist;
+}
+
+function _lerDataIngressos(atual) {
+    const input = prompt('Data do evento (DD/MM/AAAA). Depois dessa data ele sai da TV sozinho. Deixe vazio se não tiver data:', _fmtDataIngressos(atual));
+    if (input === null) return null;
+    const iso = _parseDataIngressos(input);
+    if (iso === null) { toast('Data inválida. Use o formato DD/MM/AAAA.', 'error'); return null; }
+    return iso;
+}
+
+function _lerNumeroIngressos(msg, atual) {
+    const input = prompt(msg, atual);
+    if (input === null) return null;
+    const txt = String(input).trim();
+    if (txt === '') return 0;
+    const val = parseInt(txt.replace(/\D/g, ''), 10);
+    if (isNaN(val) || val < 0) { toast('Digite um número válido.', 'error'); return null; }
+    return val;
+}
+
+window.adicionarEventoIngressos = function() {
+    const nome = prompt('Nome do evento (aparece na TV):', '');
+    if (nome === null || !nome.trim()) return;
+    const data = _lerDataIngressos('');
+    if (data === null) return;
+    const meta = _lerNumeroIngressos('Meta de ingressos (deixe vazio ou 0 para não ter meta):', '');
+    if (meta === null) return;
+    const ev = { id: 'ev-' + Date.now(), nome: nome.trim(), data, vendidos: 0, inicial: 0, meta, naTV: true };
+    _carimboIngressos(ev);
+    _registrarHistoricoIngressos(ev);
+    alterarIngressos(lista => { lista.push(ev); }, 'Evento adicionado!');
+}
+
+window.editarVendidosEvento = function(id) {
+    const ev = window.ingressosEventos.find(e => e.id === id);
+    if (!ev) return;
+    const val = _lerNumeroIngressos(`Total de ingressos vendidos até agora em "${ev.nome}":`, ev.vendidos || 0);
+    if (val === null) return;
+    alterarIngressos(lista => {
+        const e = lista.find(x => x.id === id);
+        if (e) { e.vendidos = val; _carimboIngressos(e); _registrarHistoricoIngressos(e); }
+    }, 'Total atualizado! A TV já vai mostrar o novo valor.');
+}
+
+window.editarEventoIngressos = function(id) {
+    const ev = window.ingressosEventos.find(e => e.id === id);
+    if (!ev) return;
+    const nome = prompt('Nome do evento:', ev.nome || '');
+    if (nome === null || !nome.trim()) return;
+    const data = _lerDataIngressos(ev.data || '');
+    if (data === null) return;
+    const meta = _lerNumeroIngressos('Meta de ingressos (deixe vazio ou 0 para não ter meta):', ev.meta || 0);
+    if (meta === null) return;
+    // Não altera atualizadoEm: editar nome/data/meta não significa que o total vendido foi conferido.
+    alterarIngressos(lista => {
+        const e = lista.find(x => x.id === id);
+        if (e) { e.nome = nome.trim(); e.data = data; e.meta = meta; }
+    }, 'Evento atualizado!');
+}
+
+window.alternarTVEvento = function(id) {
+    alterarIngressos(lista => {
+        const e = lista.find(x => x.id === id);
+        if (e) e.naTV = e.naTV === false;
+    });
+}
+
+window.removerEventoIngressos = function(id) {
+    const ev = window.ingressosEventos.find(e => e.id === id);
+    if (!ev || !confirm(`Remover o evento "${ev.nome}"? Ele some também da TV.`)) return;
+    alterarIngressos(lista => {
+        const i = lista.findIndex(x => x.id === id);
+        if (i >= 0) lista.splice(i, 1);
+    }, 'Evento removido.');
+}
+
+function renderIngressosPage() {
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // Ordem: eventos ativos por data (sem data no fim), encerrados por último.
+    const encerrado = ev => { const d = _diasAteEvento(ev.data); return d !== null && d < 0; };
+    const eventos = (window.ingressosEventos || []).slice().sort((a, b) => {
+        const ea = encerrado(a), eb = encerrado(b);
+        if (ea !== eb) return ea ? 1 : -1;
+        return (a.data || '9999') < (b.data || '9999') ? -1 : (a.data || '9999') > (b.data || '9999') ? 1 : 0;
+    });
+    const cards = eventos.map(ev => {
+        const vendidos = parseInt(ev.vendidos, 10) || 0;
+        const meta = parseInt(ev.meta, 10) || 0;
+        const pct = meta > 0 ? Math.min(100, Math.round((vendidos / meta) * 100)) : null;
+        const fim = encerrado(ev);
+        const naTV = ev.naTV !== false && !fim;
+        const hoje = _vendidosHojeIngressos(ev);
+        const horasSemAtualizar = ev.atualizadoEm ? (Date.now() - new Date(ev.atualizadoEm).getTime()) / 3600000 : Infinity;
+        const desatualizado = !fim && horasSemAtualizar > 24;
+        let quando = 'Ainda não atualizado';
+        if (ev.atualizadoEm) {
+            const dt = new Date(ev.atualizadoEm);
+            quando = `Atualizado em ${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}${ev.atualizadoPor ? ' por ' + esc(ev.atualizadoPor) : ''}`;
+        }
+        let avisoDesatualizado = '';
+        if (desatualizado) {
+            const tempo = horasSemAtualizar === Infinity ? 'nunca atualizado' : horasSemAtualizar >= 48 ? `sem atualizar há ${Math.floor(horasSemAtualizar / 24)} dias` : `sem atualizar há ${Math.floor(horasSemAtualizar)} h`;
+            avisoDesatualizado = `<span style="background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; margin-left: 8px;">⚠️ ${tempo}</span>`;
+        }
+        let dataInfo = '';
+        if (ev.data) {
+            const dias = _diasAteEvento(ev.data);
+            const rel = dias < 0 ? 'Encerrado' : dias === 0 ? 'É hoje!' : dias === 1 ? 'Amanhã' : `Faltam ${dias} dias`;
+            dataInfo = `<div style="font-size: 13px; font-weight: 700; color: ${dias < 0 ? 'var(--text-muted, #a1a1aa)' : '#a855f7'}; margin-top: 6px;">📅 ${_fmtDataIngressos(ev.data)} · ${rel}${dias < 0 ? ' (saiu da TV)' : ''}</div>`;
+        }
+        const corBorda = desatualizado ? 'rgba(245,158,11,0.5)' : naTV ? 'rgba(236,72,153,0.3)' : 'var(--border-color, rgba(255,255,255,0.1))';
+        const idJs = esc(ev.id);
+        return `
+            <div style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid ${corBorda}; padding: 20px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; ${fim ? 'opacity: 0.6;' : ''}">
+                <div style="display:flex; align-items:center; gap: 14px; min-width: 240px; flex: 1;">
+                    <button onclick="window.removerEventoIngressos('${idJs}')" title="Remover evento" style="background: rgba(239,68,68,0.1); border:none; color: #ef4444; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; flex-shrink: 0;">×</button>
+                    <div style="flex: 1;">
+                        <div onclick="window.editarEventoIngressos('${idJs}')" title="Clique para editar nome, data e meta" style="font-weight: 800; font-size: 17px; color: var(--text-color, #f0f0f5); cursor: pointer; display: inline-block; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${esc(ev.nome) || 'Sem nome'}</div>
+                        ${dataInfo}
+                        <div style="font-size: 12px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">${quando}${avisoDesatualizado}</div>
+                        ${pct !== null ? `<div style="margin-top: 10px; height: 8px; width: 100%; max-width: 360px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden;"><div style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, #ec4899, #a855f7);"></div></div>` : ''}
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap: 16px;">
+                    <div onclick="window.editarVendidosEvento('${idJs}')" title="Clique para atualizar o total" style="cursor: pointer; text-align: right; padding: 4px 12px; border-radius: 8px;" onmouseover="this.style.background='rgba(236,72,153,0.1)'" onmouseout="this.style.background='transparent'">
+                        <div style="font-size: 40px; font-weight: 900; color: #ec4899; line-height: 1;">${vendidos}</div>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted, #a1a1aa); margin-top: 4px;">${meta > 0 ? `de ${meta} · ${pct}%` : 'vendidos'}</div>
+                        ${hoje !== null && hoje !== 0 ? `<div style="font-size: 12px; font-weight: 800; color: ${hoje > 0 ? '#22c55e' : '#ef4444'}; margin-top: 2px;">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}
+                    </div>
+                    <div style="display:flex; flex-direction: column; gap: 6px;">
+                        <button onclick="window.editarVendidosEvento('${idJs}')" style="background: #ec4899; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;">✏️ Atualizar total</button>
+                        ${fim ? '' : `<button onclick="window.alternarTVEvento('${idJs}')" title="Mostrar ou esconder este evento no Dashboard TV" style="background: ${naTV ? 'rgba(34,197,94,0.12)' : 'transparent'}; color: ${naTV ? '#22c55e' : 'var(--text-muted, #a1a1aa)'}; border: 1px solid ${naTV ? 'rgba(34,197,94,0.3)' : 'var(--border-color, rgba(255,255,255,0.1))'}; padding: 6px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px;">📺 ${naTV ? 'Na TV' : 'Fora da TV'}</button>`}
+                    </div>
+                </div>
+            </div>`;
+    }).join('');
+
+    return `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
+                        <span style="font-size: 28px;">🎟️</span> Ingressos por Evento
+                    </h2>
+                    <div style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">Atualize o total vendido de cada evento. Os marcados com 📺 aparecem no Dashboard TV até a data do evento. Eventos sem atualização há mais de 24 h ficam em laranja.</div>
+                </div>
+                <button onclick="window.adicionarEventoIngressos()" style="background: linear-gradient(135deg, #ec4899, #a855f7); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(236,72,153,0.25);">
+                    <span>+</span> Novo Evento
+                </button>
+            </div>
+            ${cards || '<div style="text-align:center; padding:40px; color:var(--text-muted, #a1a1aa); font-style:italic; border: 1px dashed var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px;">Nenhum evento cadastrado. Clique em "+ Novo Evento" para começar.</div>'}`;
+}
+
 async function renderSuporteDashboard(fetchFull = true) {
     if (fetchFull) await loadSuporteDashboard();
+    initIngressosListener();
     const boardTable = document.getElementById('boardTable');
     if (!boardTable) return;
     
@@ -10820,6 +11086,26 @@ async function renderSuporteDashboard(fetchFull = true) {
     let isGeral = window.currentSuporteUser === 'geral';
     const isDisparos = window.currentSuporteView === 'disparos';
     const suporteTabStyle = (active) => `border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; ${active ? 'background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.25);' : 'background: transparent; color: var(--text-muted, #a1a1aa);'}`;
+    const isIngressos = !!window.suporteIngressosAtivo;
+    const suporteTabsHtml = `
+            <!-- ABAS DO SUPORTE -->
+            <div style="display: inline-flex; gap: 6px; padding: 6px; margin-bottom: 20px; background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 14px;">
+                <button onclick="window.mudarSuporteView('atendimento')" style="${suporteTabStyle(!isIngressos && !isDisparos)}">📞 Atendimento</button>
+                <button onclick="window.mudarSuporteView('disparos')" style="${suporteTabStyle(!isIngressos && isDisparos)}">📲 Disparos de WhatsApp</button>
+                <button onclick="window.mudarSuporteView('ingressos')" style="${suporteTabStyle(isIngressos)}">🎟️ Ingressos</button>
+            </div>`;
+
+    if (isIngressos) {
+        boardTable.innerHTML = `
+        <div style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
+            ${suporteTabsHtml}
+            ${renderIngressosPage()}
+            <style>
+                @keyframes fadeInSuporte { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+            </style>
+        </div>`;
+        return;
+    }
 
     let totalCanais = 0;
     let canaisHtml = suporteDashboardData.canais.map(c => {
@@ -10871,11 +11157,7 @@ async function renderSuporteDashboard(fetchFull = true) {
     boardTable.innerHTML = `
         <div style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
 
-            <!-- ABAS DO SUPORTE -->
-            <div style="display: inline-flex; gap: 6px; padding: 6px; margin-bottom: 20px; background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 14px;">
-                <button onclick="window.mudarSuporteView('atendimento')" style="${suporteTabStyle(!isDisparos)}">📞 Atendimento</button>
-                <button onclick="window.mudarSuporteView('disparos')" style="${suporteTabStyle(isDisparos)}">📲 Disparos de WhatsApp</button>
-            </div>
+            ${suporteTabsHtml}
 
             <!-- TOOLBAR PERSONALIZADA DO SUPORTE -->
             <div style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 18px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
