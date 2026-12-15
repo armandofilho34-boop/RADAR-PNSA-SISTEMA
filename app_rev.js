@@ -986,8 +986,11 @@ function showApp() {
         // Aviso de alteração importante (Dificuldade da Demanda) — só dispara se o de novidades não apareceu, para não empilhar dois pop-ups
         const showedDificuldadeAlert = !showedUpdates && showDificuldadeAlert();
 
+        // Aviso dos ajustes de segurança (dez/2026) — também só se nenhum outro pop-up apareceu
+        const showedSegurancaAlert = !showedUpdates && !showedDificuldadeAlert && showSegurancaAlert();
+
         // Lembrete diário (1x por dia, se não exibiu novidades)
-        if (!showedUpdates && !showedDificuldadeAlert) {
+        if (!showedUpdates && !showedDificuldadeAlert && !showedSegurancaAlert) {
             showDailyReminder();
             // Onboarding Tour (Radar Tour)
             setTimeout(() => {
@@ -1262,6 +1265,83 @@ function showDificuldadeAlert() {
 
     btn.addEventListener('click', dismiss);
     // Sem dismiss ao clicar fora de propósito: obriga a pessoa a esperar e clicar em "Entendi!" para fechar o aviso.
+
+    return true;
+}
+
+// Aviso dos ajustes de segurança (dez/2026): exibe apenas uma vez por pessoa
+function showSegurancaAlert() {
+    const key = 'radar_alert_seguranca_2026-12_seen';
+    if (localStorage.getItem(key)) {
+        return false;
+    }
+
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;transition:opacity 0.3s;padding:20px;box-sizing:border-box;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);';
+
+    const box = document.createElement('div');
+    box.style.cssText = [
+        'background:linear-gradient(135deg, #10233a 0%, #0c1626 100%)',
+        'border-radius:24px',
+        'padding:36px',
+        'width:100%',
+        'max-width:520px',
+        'box-shadow:0 25px 50px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(59, 130, 246, 0.3)',
+        'transform:scale(0.9)',
+        'transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+        'color:#ffffff',
+        "font-family:'Inter', sans-serif",
+        'position:relative',
+        'overflow:hidden'
+    ].join(';');
+
+    const glow = document.createElement('div');
+    glow.style.cssText = 'position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:rgba(59, 130, 246, 0.18);filter:blur(55px);pointer-events:none;';
+    box.appendChild(glow);
+
+    const content = document.createElement('div');
+    content.style.cssText = 'position:relative;z-index:2;';
+    content.innerHTML = `
+        <div style="font-size:46px;margin-bottom:12px;text-align:center;">🔒</div>
+        <h2 style="margin:0 0 10px;font-size:22px;font-weight:800;text-align:center;color:#93c5fd;">Ajustes de segurança no Radar</h2>
+        <p style="margin:0 0 22px;font-size:14px;line-height:1.6;color:#e4e4e7;text-align:center;">
+            Fizemos alguns ajustes e refinamentos para deixar o sistema mais seguro.
+        </p>
+
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(59,130,246,0.25);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;text-align:left;">
+            <span style="font-size:22px;">💬</span>
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:#cbd5e1;">
+                Se perceber alguma falha, algo que não carrega ou algum erro, <strong style="color:#f4f4f5;">entre em contato com o Armando</strong>.
+            </p>
+        </div>
+
+        <div style="text-align:center; margin-top:26px;">
+            <button id="btnDismissSegurancaAlert" style="padding:14px 44px;border-radius:12px;border:none;background:linear-gradient(135deg, #3b82f6, #2563eb);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 4px 20px rgba(59, 130, 246, 0.4);letter-spacing:0.3px;">
+                Entendi!
+            </button>
+        </div>
+    `;
+
+    box.appendChild(content);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    requestAnimationFrame(() => {
+        overlay.style.opacity = '1';
+        box.style.transform = 'scale(1)';
+    });
+
+    const dismiss = () => {
+        localStorage.setItem(key, 'true');
+        overlay.style.opacity = '0';
+        box.style.transform = 'scale(0.9)';
+        setTimeout(() => overlay.remove(), 300);
+    };
+
+    box.querySelector('#btnDismissSegurancaAlert').addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) dismiss();
+    });
 
     return true;
 }
@@ -1883,6 +1963,9 @@ function setupRoleUI() {
     const navLixeira = document.getElementById('navLixeira');
     if (navLixeira) navLixeira.style.display = isCoordOrSocialMedia ? 'flex' : 'none';
     
+    const navPatrimonio = document.getElementById('navPatrimonio');
+    if (navPatrimonio) navPatrimonio.style.display = canSeePatrimonio() ? 'flex' : 'none';
+
     const navUsers = document.getElementById('nav-users');
     if (navUsers) {
         // Gestor de equipe não pode ver a aba de usuários, apenas coordenadores e gestão
@@ -2168,6 +2251,14 @@ function updatePipelinePreview(depts) { document.getElementById('pipelinePreview
  * Já abriu hoje → retoma de onde parou (sgta-last-view)
  */
 function getSmartInitialView() {
+    // QR Code de patrimônio lido pela câmera do celular: abre direto o item
+    const patParam = new URLSearchParams(window.location.search).get('patrimonio');
+    if (patParam) {
+        window._patPendingId = patParam;
+        history.replaceState(null, '', window.location.pathname);
+        return 'patrimonio';
+    }
+
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     const everUsed = localStorage.getItem('sgta-ever-logged');
     const lastSessionDate = localStorage.getItem('sgta-last-session-date');
@@ -2211,8 +2302,16 @@ function navigateTo(view) {
     } else {
         console.error(`View target view-${view} not found!`);
     }
-    const titles = { 'minha-area': 'Minha Área', 'minha-agenda': 'Minha Agenda', kanban: 'Kanban Board', 'quadro-geral': 'Quadro Geral', requests: 'Minhas Demandas', review: 'Para Revisar', tasks: 'Para Executar', timeline: 'Timeline', analytics: 'Analytics', workload: 'Carga de Trabalho', templates: 'Templates', mural: 'Mural de Avisos', lixeira: 'Lixeira / Arquivo Morto', users: 'Gestão de Usuários', guide: 'Guia de Uso', equipe: 'Demandas da Equipe', galeria: 'Galeria de Mídias', 'brand-hub': 'Guia de Estilo' };
-    
+    const titles = { 'minha-area': 'Minha Área', 'minha-agenda': 'Minha Agenda', kanban: 'Kanban Board', 'quadro-geral': 'Quadro Geral', requests: 'Minhas Demandas', review: 'Para Revisar', tasks: 'Para Executar', timeline: 'Timeline', analytics: 'Analytics', workload: 'Carga de Trabalho', templates: 'Templates', mural: 'Mural de Avisos', lixeira: 'Lixeira / Arquivo Morto', users: 'Gestão de Usuários', guide: 'Guia de Uso', equipe: 'Demandas da Equipe', galeria: 'Galeria de Mídias', 'brand-hub': 'Guia de Estilo', patrimonio: 'Patrimônio' };
+
+    // Patrimônio: só coordenadores
+    if (view === 'patrimonio' && !canSeePatrimonio()) {
+        window._patPendingId = null;
+        toast('A aba Patrimônio é exclusiva dos coordenadores.', 'error');
+        navigateTo('minha-area');
+        return;
+    }
+
     // Gate for Equipe View
     if (view === 'equipe' && !managerAuthenticated) {
         openManagerAuth();
@@ -2243,6 +2342,7 @@ function navigateTo(view) {
     if (view === 'equipe') renderEquipeView();
     if (view === 'galeria') renderGallery();
     if (view === 'brand-hub') renderBrandHub();
+    if (view === 'patrimonio') renderPatrimonio();
     updateBadges();
     document.getElementById('sidebar').classList.remove('open');
 }
@@ -14132,3 +14232,996 @@ window.setupDragAndDrop = setupDragAndDrop;
 document.addEventListener('DOMContentLoaded', () => {
     setupDragAndDrop();
 });
+
+// =====================================================================
+// PATRIMÔNIO — cadastro de itens com foto, etiquetas QR Code e leitor
+// Dados: documento config/patrimonio { itens: [...], contador } (mesmo padrão de config/ingressos),
+// gravado sempre via runTransaction. id do item = código PAT-0001.
+// Histórico: config/patrimonioHistorico { eventos: [{ item, em, por, acao, detalhe }] }, últimos PAT_HIST_MAX.
+// Fotos: Storage em arquivos_demandas/patrimonio/.
+// O QR Code guarda o link do RADAR com ?patrimonio=ID, então a câmera comum do
+// celular também abre o item direto (depois do login).
+// =====================================================================
+let patrimonioItens = [];
+let patListenerOn = false;
+let patFirstSnapshot = false;
+const patSelecionados = new Set();
+let patFotoBlob = null;
+let patScanner = null;
+let patScanLock = false;
+let patCamToken = 0; // muda a cada vez que a câmera é desligada
+let patHistorico = [];
+const PAT_HIST_MAX = 3000;
+// O Firestore recusa documentos acima de ~1 MB; ficamos com folga
+const PAT_DOC_LIMITE = 900000;
+
+// Acesso restrito aos coordenadores (cargo "coordinator"; setupRoleUI já sincroniza o cargo com o cadastro)
+function canSeePatrimonio() {
+    return !!currentUser && currentUser.role === 'coordinator';
+}
+
+const PAT_SITUACOES = {
+    em_uso: { label: 'Em uso', cor: '#22c55e', emoji: '🟢' },
+    emprestado: { label: 'Emprestado', cor: '#3b82f6', emoji: '🔵' },
+    manutencao: { label: 'Em manutenção', cor: '#eab308', emoji: '🟡' },
+    danificado: { label: 'Danificado', cor: '#ef4444', emoji: '🔴' },
+    baixado: { label: 'Baixado', cor: '#6b7280', emoji: '⚫' }
+};
+
+function patSituacao(item) {
+    return (item && PAT_SITUACOES[item.situacao]) ? item.situacao : 'em_uso';
+}
+
+function patBadge(item) {
+    const s = PAT_SITUACOES[patSituacao(item)];
+    return `<span style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; color:#fff; background:${s.cor};">${s.label}</span>`;
+}
+
+function patHojeISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function patDataBR(iso) {
+    if (!iso) return '';
+    // "AAAA-MM-DD" (data pura) não passa por fuso; data-hora ISO usa o horário local
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) { const [a, m, d] = iso.split('-'); return `${d}/${m}/${a}`; }
+    const dt = new Date(iso);
+    return isNaN(dt) ? '' : dt.toLocaleDateString('pt-BR');
+}
+
+function patAtrasado(item) {
+    const e = item && item.emprestimo;
+    return patSituacao(item) === 'emprestado' && e && e.previsao && e.previsao < patHojeISO();
+}
+
+// Atualiza a lista local na hora, sem esperar o onSnapshot
+function patAplicarLocal(item) {
+    const idx = patrimonioItens.findIndex(i => i.id === item.id);
+    if (idx >= 0) patrimonioItens[idx] = item; else patrimonioItens.push(item);
+}
+
+// toast() do RADAR monta HTML: escapa o texto para nomes digitados não virarem código
+function patToast(msg, tipo) {
+    toast(patEsc(msg), tipo);
+}
+
+function patEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function patItemUrl(id) {
+    return window.location.origin + window.location.pathname + '?patrimonio=' + encodeURIComponent(id);
+}
+
+function patQrDataUrl(text, size) {
+    if (typeof QRCode === 'undefined') throw new Error('A biblioteca de QR Code não carregou. Verifique a internet.');
+    const div = document.createElement('div');
+    new QRCode(div, { text, width: size, height: size, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    const canvas = div.querySelector('canvas');
+    if (canvas) return canvas.toDataURL('image/png');
+    const img = div.querySelector('img');
+    return img ? img.src : '';
+}
+
+function startPatrimonioListener() {
+    if (patListenerOn || !window.firebaseDb) return;
+    patListenerOn = true;
+    // fecha o menu "Exportar" ao clicar fora dele
+    document.addEventListener('click', (e) => { if (!e.target.closest('#patExportMenu')) patFecharMenuExport(); });
+    window.onSnapshot(patDocRef(), (snap) => {
+        const itens = (snap.exists() && Array.isArray(snap.data().itens)) ? snap.data().itens : [];
+        patrimonioItens = itens.slice()
+            .sort((a, b) => String(a.id).localeCompare(String(b.id), 'pt-BR', { numeric: true }));
+        patFirstSnapshot = true;
+        if (currentView === 'patrimonio') renderPatrimonio();
+        patOpenPending();
+    }, (err) => {
+        console.error('Patrimônio: erro ao carregar', err);
+        patToast('Erro ao carregar o patrimônio: ' + err.message, 'error');
+    });
+    window.onSnapshot(patHistRef(), (snap) => {
+        patHistorico = (snap.exists() && Array.isArray(snap.data().eventos)) ? snap.data().eventos : [];
+    }, (err) => console.error('Patrimônio: erro ao carregar histórico', err));
+}
+
+function patOpenPending() {
+    const pend = window._patPendingId;
+    if (!pend || !patFirstSnapshot) return;
+    window._patPendingId = null;
+    if (patrimonioItens.some(i => i.id === pend)) openPatrimonioView(pend);
+    else patToast('Item de patrimônio "' + pend + '" não encontrado.', 'error');
+}
+
+// Itens que aparecem na tela com a busca e o filtro de situação atuais
+function patListaFiltrada() {
+    const termo = (document.getElementById('patSearch')?.value || '').toLowerCase().trim();
+    const filtroSit = document.getElementById('patFiltroSituacao')?.value || '';
+    return patrimonioItens.filter(i => (!filtroSit || patSituacao(i) === filtroSit) && (!termo ||
+        [i.id, i.nome, i.local, i.obs].some(v => String(v || '').toLowerCase().includes(termo))));
+}
+
+function renderPatrimonio() {
+    startPatrimonioListener();
+    const grid = document.getElementById('patGrid');
+    if (!grid) return;
+
+    const termo = (document.getElementById('patSearch')?.value || '').toLowerCase().trim();
+    const filtroSit = document.getElementById('patFiltroSituacao')?.value || '';
+    const lista = patListaFiltrada();
+
+    // remove da seleção itens que não existem mais
+    patSelecionados.forEach(id => { if (!patrimonioItens.some(i => i.id === id)) patSelecionados.delete(id); });
+
+    if (!patFirstSnapshot) {
+        grid.innerHTML = '<p style="color: var(--text-muted);">Carregando...</p>';
+    } else if (!lista.length) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align:center; padding:40px 0;">${(termo || filtroSit) ? 'Nenhum item encontrado.' : 'Nenhum item cadastrado ainda. Clique em <b>+ Novo item</b> para começar.'}</p>`;
+    } else {
+        grid.innerHTML = lista.map(i => `
+            <div onclick="openPatrimonioView('${patEsc(i.id)}')" style="position:relative; cursor:pointer; border:1px solid var(--border-default); border-radius:12px; overflow:hidden; background: var(--bg-elevated); ${patSituacao(i) === 'baixado' ? 'opacity:0.6;' : ''}">
+                <div style="position:absolute; top:8px; right:8px;">${patBadge(i)}</div>
+                <label onclick="event.stopPropagation()" style="position:absolute; top:8px; left:8px; background: rgba(0,0,0,0.55); border-radius:6px; padding:4px 6px; display:flex; cursor:pointer;" title="Selecionar para imprimir">
+                    <input type="checkbox" ${patSelecionados.has(i.id) ? 'checked' : ''} onchange="togglePatrimonioSelect('${patEsc(i.id)}', this.checked)">
+                </label>
+                <div style="aspect-ratio: 4/3; background:#111 center/cover no-repeat; ${i.fotoUrl ? `background-image:url('${patEsc(i.fotoUrl)}');` : ''}"></div>
+                <div style="padding:10px 12px;">
+                    <div style="font-weight:600; color: var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${patEsc(i.nome)}</div>
+                    <div style="font-size:12px; color: var(--text-muted); margin-top:2px;">${patEsc(i.id)}${i.local ? ' · ' + patEsc(i.local) : ''}</div>
+                    ${patSituacao(i) === 'emprestado' && i.emprestimo ? `<div style="font-size:12px; margin-top:4px; color:${patAtrasado(i) ? '#ef4444' : '#3b82f6'}; font-weight:600;">${patAtrasado(i) ? '⚠️ Atrasado · ' : '📤 '}com ${patEsc(i.emprestimo.para)}</div>` : ''}
+                </div>
+            </div>`).join('');
+    }
+
+    const cnt = document.getElementById('patSelCount');
+    if (cnt) cnt.textContent = patSelecionados.size ? `${patSelecionados.size} selecionado(s)` : '';
+    const all = document.getElementById('patSelectAll');
+    if (all) all.checked = lista.length > 0 && lista.every(i => patSelecionados.has(i.id));
+}
+
+function togglePatrimonioSelect(id, on) {
+    if (on) patSelecionados.add(id); else patSelecionados.delete(id);
+    renderPatrimonio();
+}
+
+function togglePatrimonioSelectAll(on) {
+    patSelecionados.clear();
+    if (on) patListaFiltrada().forEach(i => patSelecionados.add(i.id));
+    renderPatrimonio();
+}
+
+// ---------- Cadastro / edição ----------
+function openPatrimonioForm(id) {
+    const item = id ? patrimonioItens.find(i => i.id === id) : null;
+    patFotoBlob = null;
+    document.getElementById('patFormId').value = item ? item.id : '';
+    document.getElementById('patFormTitle').textContent = item ? '✏️ Editar ' + item.id : '🏷️ Novo item';
+    document.getElementById('patNome').value = item ? (item.nome || '') : '';
+    document.getElementById('patLocal').value = item ? (item.local || '') : '';
+    document.getElementById('patObs').value = item ? (item.obs || '') : '';
+    document.getElementById('patFotoInput').value = '';
+    const prev = document.getElementById('patFotoPreview');
+    if (item && item.fotoUrl) {
+        prev.style.backgroundImage = `url('${item.fotoUrl}')`;
+        prev.textContent = '';
+    } else {
+        prev.style.backgroundImage = '';
+        prev.textContent = '📸 Toque para tirar ou escolher uma foto';
+    }
+    closeModal('modalPatrimonioView');
+    openModal('modalPatrimonioForm');
+}
+
+// Reduz a foto (máx. 1200px, JPEG) para economizar espaço e subir rápido pelo celular
+function patComprimirFoto(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+            const max = 1200;
+            const escala = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * escala);
+            c.height = Math.round(img.height * escala);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            c.toBlob(b => b ? resolve(b) : reject(new Error('Não foi possível processar a foto.')), 'image/jpeg', 0.8);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Arquivo de imagem inválido.')); };
+        img.src = url;
+    });
+}
+
+async function onPatrimonioFotoChange(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+        patFotoBlob = await patComprimirFoto(file);
+        const prev = document.getElementById('patFotoPreview');
+        prev.style.backgroundImage = `url('${URL.createObjectURL(patFotoBlob)}')`;
+        prev.textContent = '';
+    } catch (e) {
+        patFotoBlob = null;
+        patToast(e.message, 'error');
+    }
+}
+
+function patDocRef() {
+    return window.doc(window.firebaseDb, 'config', 'patrimonio');
+}
+
+function patHistRef() {
+    return window.doc(window.firebaseDb, 'config', 'patrimonioHistorico');
+}
+
+// Registra um evento no histórico dentro da transação em andamento
+function patLog(estado, itemId, acao, detalhe) {
+    estado.log.push({ item: itemId, em: new Date().toISOString(), por: (currentUser && currentUser.nome) || 'Desconhecido', acao, detalhe: detalhe || '' });
+}
+
+// Altera a lista de itens de forma atômica (dois coordenadores salvando juntos não se sobrescrevem).
+// "mudar" recebe { itens, contador, log } e devolve o que a transação deve retornar.
+// O que for colocado em estado.log (via patLog) é gravado no histórico na mesma transação.
+async function patTransacao(mudar) {
+    const db = window.firebaseDb;
+    const ref = patDocRef();
+    const hRef = patHistRef();
+    const novos = [];
+    const ret = await window.runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        const hSnap = await tx.get(hRef);
+        const dados = snap.exists() ? snap.data() : {};
+        const estado = { itens: Array.isArray(dados.itens) ? dados.itens.slice() : [], contador: dados.contador || 0, log: [] };
+        const r = mudar(estado);
+        if (JSON.stringify(estado.itens).length > PAT_DOC_LIMITE) {
+            throw new Error('O cadastro de patrimônio atingiu o limite de tamanho do banco. Fale com o suporte do RADAR.');
+        }
+        tx.set(ref, { itens: estado.itens, contador: estado.contador });
+        if (estado.log.length) {
+            const antigos = (hSnap.exists() && Array.isArray(hSnap.data().eventos)) ? hSnap.data().eventos : [];
+            let eventos = antigos.concat(estado.log).slice(-PAT_HIST_MAX);
+            // histórico muito grande: descarta os eventos mais antigos até caber
+            while (eventos.length > 1 && JSON.stringify(eventos).length > PAT_DOC_LIMITE) eventos = eventos.slice(Math.ceil(eventos.length / 10));
+            tx.set(hRef, { eventos });
+        }
+        novos.length = 0;
+        novos.push(...estado.log); // a transação pode repetir: guarda só a última tentativa
+        return r;
+    });
+    if (novos.length) patHistorico = patHistorico.concat(novos).slice(-PAT_HIST_MAX);
+    return ret;
+}
+
+async function savePatrimonioItem() {
+    const idExistente = document.getElementById('patFormId').value;
+    const item = idExistente ? patrimonioItens.find(i => i.id === idExistente) : null;
+    const nome = document.getElementById('patNome').value.trim();
+    const local = document.getElementById('patLocal').value.trim();
+    const obs = document.getElementById('patObs').value.trim();
+
+    if (!nome) { patToast('Informe o nome do item.', 'error'); return; }
+    if (!patFotoBlob && !(item && item.fotoUrl)) { patToast('Tire ou escolha uma foto do item.', 'error'); return; }
+    if (!window.firebaseDb || !window.firebaseStorage) { patToast('Sem conexão com o banco de dados.', 'error'); return; }
+
+    const btn = document.getElementById('patSaveBtn');
+    const txtOriginal = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Salvando...';
+    try {
+        let fotoUrl = item ? item.fotoUrl : '';
+        if (patFotoBlob) {
+            const sref = window.ref(window.firebaseStorage, `arquivos_demandas/patrimonio/${item ? item.id : 'novo'}_${Date.now()}.jpg`);
+            await window.uploadBytes(sref, patFotoBlob, { contentType: 'image/jpeg' });
+            fotoUrl = await window.getDownloadURL(sref);
+        }
+        const autor = (currentUser && currentUser.nome) || 'Desconhecido';
+        const agora = new Date().toISOString();
+        const dados = await patTransacao((estado) => {
+            if (item) {
+                const pos = estado.itens.findIndex(i => i.id === item.id);
+                if (pos < 0) throw new Error('Este item foi excluído por outra pessoa.');
+                const atual = estado.itens[pos];
+                // a situação não muda aqui: é trocada pelos botões da ficha do item
+                estado.itens[pos] = { ...atual, nome, local, obs, fotoUrl, atualizadoEm: agora, atualizadoPor: autor };
+                const mud = [];
+                if ((atual.nome || '') !== nome) mud.push(`Nome: "${atual.nome || ''}" → "${nome}"`);
+                if ((atual.local || '') !== local) mud.push(`Local: "${atual.local || '-'}" → "${local || '-'}"`);
+                if ((atual.obs || '') !== obs) mud.push('Observações alteradas');
+                if ((atual.fotoUrl || '') !== fotoUrl) mud.push('Foto trocada');
+                if (mud.length) patLog(estado, atual.id, 'Editado', mud.join('; '));
+                return estado.itens[pos];
+            }
+            estado.contador += 1;
+            const novo = { id: 'PAT-' + String(estado.contador).padStart(4, '0'), nome, local, obs, fotoUrl, situacao: 'em_uso', criadoEm: agora, criadoPor: autor };
+            estado.itens.push(novo);
+            patLog(estado, novo.id, 'Cadastrado', local ? 'Local: ' + local : '');
+            return novo;
+        });
+        const id = dados.id;
+
+        patAplicarLocal(dados);
+
+        patFotoBlob = null;
+        closeModal('modalPatrimonioForm');
+        patToast(item ? 'Item atualizado!' : `Item ${id} cadastrado! QR Code gerado.`, 'success');
+        renderPatrimonio();
+        openPatrimonioView(id);
+    } catch (e) {
+        console.error('Patrimônio: erro ao salvar', e);
+        patToast('Erro ao salvar: ' + e.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = txtOriginal;
+    }
+}
+
+// ---------- Detalhes ----------
+function openPatrimonioView(id) {
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item) { patToast('Item não encontrado.', 'error'); return; }
+    let qr = '';
+    try { qr = patQrDataUrl(patItemUrl(item.id), 180); } catch (e) { patToast(e.message, 'error'); }
+    const quando = item.criadoEm ? new Date(item.criadoEm).toLocaleDateString('pt-BR') : '';
+
+    document.getElementById('patViewTitle').textContent = item.id;
+    document.getElementById('patViewBody').innerHTML = `
+        ${item.fotoUrl ? `<img src="${patEsc(item.fotoUrl)}" alt="" style="width:100%; max-height:260px; object-fit:cover; border-radius:10px; margin-bottom:12px;">` : ''}
+        <div style="font-size:18px; font-weight:700; color: var(--text-primary);">${patEsc(item.nome)}</div>
+        <div style="margin-top:6px;">${patBadge(item)}</div>
+        ${patBlocoSituacao(item)}
+        ${patBlocoEmprestimo(item)}
+        ${item.local ? `<div style="color: var(--text-muted); margin-top:4px;">📍 ${patEsc(item.local)}</div>` : ''}
+        ${item.obs ? `<div style="color: var(--text-muted); margin-top:6px; white-space:pre-wrap;">${patEsc(item.obs)}</div>` : ''}
+        <div style="color: var(--text-muted); font-size:12px; margin-top:6px;">Cadastrado${quando ? ' em ' + quando : ''}${item.criadoPor ? ' por ' + patEsc(item.criadoPor) : ''}</div>
+        ${item.ultimaConferencia ? `<div style="color: var(--text-muted); font-size:12px; margin-top:2px;">✅ Última conferência: ${patDataBR(item.ultimaConferencia.em)}${item.ultimaConferencia.por ? ' por ' + patEsc(item.ultimaConferencia.por) : ''}</div>` : ''}
+        ${qr ? `<div style="text-align:center; margin-top:14px;"><img src="${qr}" alt="QR Code" style="background:#fff; padding:8px; border-radius:8px; width:180px; height:180px;"></div>` : ''}
+        ${patBlocoHistorico(item)}
+    `;
+    document.getElementById('patViewEdit').onclick = () => openPatrimonioForm(item.id);
+    document.getElementById('patViewPrint').onclick = () => printPatrimonioLabels([item.id]);
+    document.getElementById('patViewDelete').onclick = () => deletePatrimonioItem(item.id);
+    openModal('modalPatrimonioView');
+}
+
+// ---------- Histórico ----------
+const PAT_HIST_ICONES = { Cadastrado: '🆕', Editado: '✏️', 'Situação alterada': '🔄', Emprestado: '📤', Devolvido: '📥', Conferido: '✅', 'Não encontrado': '❓', Excluído: '🗑️' };
+
+function patBlocoHistorico(item) {
+    const evs = patHistorico.filter(e => e.item === item.id).slice().reverse();
+    if (!evs.length) return '';
+    const linhas = evs.map((e, n) => `
+        <div class="pat-hist-ev" style="${n >= 8 ? 'display:none;' : ''} padding:8px 0; border-top:1px solid var(--border-default);">
+            <div style="font-size:13px; color: var(--text-primary);"><b>${PAT_HIST_ICONES[e.acao] || '•'} ${patEsc(e.acao)}</b>${e.detalhe ? ' · ' + patEsc(e.detalhe) : ''}</div>
+            <div style="font-size:11px; color: var(--text-muted);">${e.em ? new Date(e.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : ''}${e.por ? ' · ' + patEsc(e.por) : ''}</div>
+        </div>`).join('');
+    return `<div style="margin-top:16px;">
+        <div style="font-weight:700; color: var(--text-primary); margin-bottom:4px;">🕘 Histórico</div>
+        ${linhas}
+        ${evs.length > 8 ? `<button class="btn-secondary" onclick="document.querySelectorAll('.pat-hist-ev').forEach(el => el.style.display=''); this.remove();" style="margin-top:6px; width:100%; padding:8px; border-radius:8px; font-weight:600;">Ver todo o histórico (${evs.length})</button>` : ''}
+    </div>`;
+}
+
+// ---------- Situação (botões na ficha) ----------
+function patBlocoSituacao(item) {
+    const atual = patSituacao(item);
+    if (atual === 'emprestado') return ''; // volta a ficar disponível com a devolução
+    const opcoes = ['em_uso', 'manutencao', 'danificado', 'baixado'];
+    return `<div style="margin-top:12px;">
+        <div style="font-size:12px; font-weight:600; color: var(--text-muted); margin-bottom:6px;">Mudar situação</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${opcoes.map(k => {
+                const sit = PAT_SITUACOES[k];
+                const ativo = k === atual;
+                return `<button ${ativo ? 'disabled' : `onclick="patMudarSituacao('${patEsc(item.id)}', '${k}')"`} style="flex:1; min-width:110px; padding:8px 10px; border-radius:8px; font-weight:600; font-size:13px; font-family:inherit; cursor:${ativo ? 'default' : 'pointer'}; border:2px solid ${sit.cor}; background:${ativo ? sit.cor : 'transparent'}; color:${ativo ? '#fff' : 'var(--text-primary)'};">${sit.emoji} ${sit.label}</button>`;
+            }).join('')}
+        </div>
+    </div>`;
+}
+
+async function patMudarSituacao(id, nova) {
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item || !PAT_SITUACOES[nova]) return;
+    if (nova === 'baixado' && !confirm(`Marcar ${item.id} - "${item.nome}" como Baixado (não está mais em uso)?\nEle deixa de entrar nas conferências.`)) return;
+
+    await patSalvarOtimista(id, { ...item, situacao: nova }, () => patTransacao((estado) => {
+        const pos = estado.itens.findIndex(i => i.id === id);
+        if (pos < 0) throw new Error('Este item foi excluído por outra pessoa.');
+        const atual = estado.itens[pos];
+        if (patSituacao(atual) === 'emprestado') throw new Error('O item está emprestado. Registre a devolução primeiro.');
+        if (patSituacao(atual) === nova) return atual;
+        estado.itens[pos] = { ...atual, situacao: nova, atualizadoEm: new Date().toISOString(), atualizadoPor: (currentUser && currentUser.nome) || 'Desconhecido' };
+        patLog(estado, id, 'Situação alterada', `${PAT_SITUACOES[patSituacao(atual)].label} → ${PAT_SITUACOES[nova].label}`);
+        return estado.itens[pos];
+    }), `${id}: ${PAT_SITUACOES[nova].label}`, 'Não foi possível salvar a situação');
+}
+
+// ---------- Empréstimo / devolução ----------
+function patBlocoEmprestimo(item) {
+    const sit = patSituacao(item);
+    const caixa = 'margin-top:12px; padding:12px; border-radius:10px; border:1px solid var(--border-default); background: var(--bg-elevated);';
+    if (sit === 'emprestado' && item.emprestimo) {
+        const e = item.emprestimo;
+        return `<div style="${caixa}">
+            <div style="font-weight:600; color: var(--text-primary);">📤 Com ${patEsc(e.para)}</div>
+            <div style="font-size:13px; color: var(--text-muted); margin-top:2px;">Desde ${patDataBR(e.desde)}${e.por ? ' · registrado por ' + patEsc(e.por) : ''}</div>
+            ${e.previsao ? `<div style="font-size:13px; margin-top:2px; color:${patAtrasado(item) ? '#ef4444' : 'var(--text-muted)'}; font-weight:${patAtrasado(item) ? '700' : '400'};">${patAtrasado(item) ? '⚠️ Devolução atrasada! Prevista para ' : 'Devolução prevista: '}${patDataBR(e.previsao)}</div>` : ''}
+            <button class="btn-success" onclick="patDevolver('${patEsc(item.id)}')" style="margin-top:10px; width:100%; padding:10px; border-radius:8px; font-weight:600;">📥 Registrar devolução</button>
+        </div>`;
+    }
+    if (sit === 'baixado') return '';
+    const pessoas = Object.values(USERS || {}).map(u => u && u.nome).filter(Boolean)
+        .filter((n, i, arr) => arr.indexOf(n) === i).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const campo = 'width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-default); background: var(--bg-surface); color: var(--text-primary); font-family:inherit;';
+    return `<div style="${caixa}">
+        <button class="btn-primary" id="patBtnEmprestar" onclick="document.getElementById('patFormEmp').style.display='block'; this.style.display='none'; document.getElementById('patEmpPara').focus();" style="width:100%; padding:10px; border-radius:8px; font-weight:600;">📤 Emprestar</button>
+        <div id="patFormEmp" style="display:none;">
+            <label style="display:block; font-weight:600; margin-bottom:6px;">Emprestar para *</label>
+            <input type="text" id="patEmpPara" list="patPessoasLista" placeholder="Nome de quem vai levar" style="${campo} margin-bottom:10px;">
+            <datalist id="patPessoasLista">${pessoas.map(n => `<option value="${patEsc(n)}"></option>`).join('')}</datalist>
+            <label style="display:block; font-weight:600; margin-bottom:6px;">Devolução prevista (opcional)</label>
+            <input type="date" id="patEmpPrevisao" min="${patHojeISO()}" style="${campo} margin-bottom:10px;">
+            <div style="display:flex; gap:8px;">
+                <button class="btn-cancel" onclick="document.getElementById('patFormEmp').style.display='none'; document.getElementById('patBtnEmprestar').style.display='';" style="flex:1; padding:10px; border-radius:8px; font-weight:600;">Cancelar</button>
+                <button class="btn-success" id="patBtnConfEmp" onclick="patConfirmarEmprestimo('${patEsc(item.id)}')" style="flex:1; padding:10px; border-radius:8px; font-weight:600;">Confirmar</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+// Mostra a mudança na hora e salva em segundo plano; se o Firebase recusar, desfaz e avisa.
+// previsto: como o item deve ficar; salvar(): a transação real, que devolve o item salvo.
+const patVersaoLocal = {}; // id -> nº da última ação otimista
+async function patSalvarOtimista(id, previsto, salvar, msgOk, msgErro) {
+    const antes = patrimonioItens.find(i => i.id === id);
+    const versao = (patVersaoLocal[id] || 0) + 1;
+    patVersaoLocal[id] = versao;
+    const ultima = () => patVersaoLocal[id] === versao;
+    const fichaAberta = () => document.getElementById('modalPatrimonioView')?.classList.contains('active') &&
+        document.getElementById('patViewTitle')?.textContent === id;
+    patAplicarLocal(previsto);
+    renderPatrimonio();
+    if (fichaAberta()) openPatrimonioView(id);
+    patToast(msgOk, 'success');
+    try {
+        const salvo = await salvar();
+        if (!ultima()) return; // outra ação mais nova já está em andamento
+        patAplicarLocal(salvo);
+        renderPatrimonio();
+        if (fichaAberta()) openPatrimonioView(id); // atualiza o histórico da ficha
+    } catch (e) {
+        if (ultima() && antes && patrimonioItens.some(i => i.id === id)) {
+            patAplicarLocal(antes);
+            renderPatrimonio();
+            if (fichaAberta()) openPatrimonioView(id);
+        }
+        patToast(msgErro + ': ' + e.message, 'error');
+    }
+}
+
+async function patConfirmarEmprestimo(id) {
+    const para = (document.getElementById('patEmpPara')?.value || '').trim();
+    const previsao = document.getElementById('patEmpPrevisao')?.value || '';
+    if (!para) { patToast('Informe para quem o item vai ser emprestado.', 'error'); return; }
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item) return;
+    const autor = (currentUser && currentUser.nome) || 'Desconhecido';
+    const agora = new Date().toISOString();
+    const previsto = { ...item, situacao: 'emprestado', emprestimo: { para, desde: agora, previsao, por: autor, situacaoAnterior: patSituacao(item) } };
+    await patSalvarOtimista(id, previsto, () => patTransacao((estado) => {
+            const pos = estado.itens.findIndex(i => i.id === id);
+            if (pos < 0) throw new Error('Este item foi excluído por outra pessoa.');
+            const atual = estado.itens[pos];
+            if (patSituacao(atual) === 'emprestado') throw new Error('Este item já está emprestado para ' + ((atual.emprestimo && atual.emprestimo.para) || 'outra pessoa') + '.');
+            estado.itens[pos] = {
+                ...atual,
+                situacao: 'emprestado',
+                emprestimo: { para, desde: agora, previsao, por: autor, situacaoAnterior: patSituacao(atual) }
+            };
+            patLog(estado, id, 'Emprestado', 'Para ' + para + (previsao ? ' · devolução prevista ' + patDataBR(previsao) : ''));
+            return estado.itens[pos];
+        }), `${id} emprestado para ${para}.`, 'Não foi possível salvar o empréstimo');
+}
+
+async function patDevolver(id) {
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item || !item.emprestimo) return;
+    if (!confirm(`Confirmar a devolução de ${item.id} - "${item.nome}" por ${item.emprestimo.para}?`)) return;
+    const { emprestimo: _e, ...semEmp } = item;
+    const antSit = (item.emprestimo.situacaoAnterior && item.emprestimo.situacaoAnterior !== 'emprestado') ? item.emprestimo.situacaoAnterior : 'em_uso';
+    await patSalvarOtimista(id, { ...semEmp, situacao: antSit }, () => patTransacao((estado) => {
+            const pos = estado.itens.findIndex(i => i.id === id);
+            if (pos < 0) throw new Error('Este item foi excluído por outra pessoa.');
+            const atual = estado.itens[pos];
+            if (patSituacao(atual) !== 'emprestado') throw new Error('Este item já foi devolvido.');
+            const anterior = (atual.emprestimo && atual.emprestimo.situacaoAnterior) || 'em_uso';
+            const { emprestimo, ...resto } = atual;
+            estado.itens[pos] = { ...resto, situacao: anterior === 'emprestado' ? 'em_uso' : anterior };
+            const dias = emprestimo && emprestimo.desde ? Math.max(0, Math.round((Date.now() - new Date(emprestimo.desde).getTime()) / 86400000)) : null;
+            patLog(estado, id, 'Devolvido', 'Por ' + ((emprestimo && emprestimo.para) || '?') + (dias !== null ? ` · ficou ${dias} dia(s)` : '') + (emprestimo && emprestimo.previsao && emprestimo.previsao < patHojeISO() ? ' · com atraso' : ''));
+            return estado.itens[pos];
+        }), `${id} devolvido.`, 'Não foi possível salvar a devolução');
+}
+
+async function deletePatrimonioItem(id) {
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item) return;
+    if (!confirm(`Excluir o item ${item.id} - "${item.nome}"?\nA etiqueta impressa deixará de funcionar.`)) return;
+    try {
+        await patTransacao((estado) => {
+            estado.itens = estado.itens.filter(i => i.id !== id);
+            patLog(estado, id, 'Excluído', item.nome);
+        });
+        patrimonioItens = patrimonioItens.filter(i => i.id !== id);
+        patSelecionados.delete(id);
+        closeModal('modalPatrimonioView');
+        renderPatrimonio();
+        patToast('Item excluído.', 'success');
+    } catch (e) {
+        patToast('Erro ao excluir: ' + e.message, 'error');
+    }
+}
+
+// ---------- Impressão das etiquetas ----------
+function printPatrimonioLabels(ids) {
+    let lista;
+    if (Array.isArray(ids)) {
+        lista = patrimonioItens.filter(i => ids.includes(i.id));
+    } else if (patSelecionados.size) {
+        lista = patrimonioItens.filter(i => patSelecionados.has(i.id));
+    } else {
+        if (!patrimonioItens.length) { patToast('Nenhum item cadastrado para imprimir.', 'info'); return; }
+        if (!confirm(`Nenhum item selecionado. Imprimir as etiquetas de TODOS os ${patrimonioItens.length} itens?`)) return;
+        lista = patrimonioItens.slice();
+    }
+    if (!lista.length) return;
+
+    let etiquetas;
+    try {
+        etiquetas = lista.map(i => `
+            <div class="etq">
+                <img src="${patQrDataUrl(patItemUrl(i.id), 300)}" alt="">
+                <div class="cod">${patEsc(i.id)}</div>
+                <div class="nome">${patEsc(i.nome)}</div>
+            </div>`).join('');
+    } catch (e) { patToast(e.message, 'error'); return; }
+
+    const w = window.open('', '_blank');
+    if (!w) { patToast('O navegador bloqueou a janela de impressão. Libere pop-ups para o RADAR.', 'error'); return; }
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Etiquetas de Patrimônio</title>
+        <style>
+            @page { margin: 10mm; }
+            body { font-family: Arial, sans-serif; margin: 0; }
+            .grid { display: flex; flex-wrap: wrap; gap: 4mm; }
+            .etq { width: 45mm; border: 1px dashed #999; padding: 3mm; text-align: center; box-sizing: border-box; page-break-inside: avoid; break-inside: avoid; }
+            .etq img { width: 36mm; height: 36mm; display: block; margin: 0 auto; }
+            .cod { font-weight: bold; font-size: 11pt; margin-top: 1mm; }
+            .nome { font-size: 8pt; margin-top: 0.5mm; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+            .dica { font-size: 10pt; color: #555; margin-bottom: 4mm; }
+            @media print { .dica { display: none; } }
+        </style></head><body>
+        <div class="dica">Recorte pelas linhas tracejadas e cole cada etiqueta no item correspondente.</div>
+        <div class="grid">${etiquetas}</div>
+        <script>window.onload = function () { setTimeout(function () { window.print(); }, 300); };<\/script>
+        </body></html>`);
+    w.document.close();
+}
+
+// ---------- Leitor de QR Code (câmera do computador ou do celular) ----------
+function patCarregarLeitor() {
+    if (window.Html5Qrcode) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Não foi possível carregar o leitor de QR Code. Verifique a internet.'));
+        document.head.appendChild(s);
+    });
+}
+
+function patStatus(msg) {
+    const el = document.getElementById('patScanStatus');
+    if (el) el.textContent = msg;
+}
+
+async function patPararCamera() {
+    patCamToken++;
+    if (patScanner) {
+        try { if (patScanner.isScanning) await patScanner.stop(); } catch (e) { /* já parado */ }
+        try { patScanner.clear(); } catch (e) { /* ok */ }
+        patScanner = null;
+    }
+}
+
+// Liga a câmera dentro do elemento "elId" e chama onLer(texto) a cada QR lido.
+// Retorna true se a câmera abriu; em caso de erro, mostra a mensagem via statusFn.
+async function patIniciarCamera(elId, onLer, statusFn, dicaFoto) {
+    statusFn('Abrindo a câmera...');
+    try {
+        await patCarregarLeitor();
+        await patPararCamera();
+        const token = patCamToken;
+        const leitor = new Html5Qrcode(elId);
+        patScanner = leitor;
+        await leitor.start(
+            { facingMode: 'environment' }, // traseira no celular; no computador usa a webcam
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            (texto) => onLer(texto),
+            () => { /* nenhum QR no quadro ainda */ }
+        );
+        if (token !== patCamToken) {
+            // a janela foi fechada enquanto a câmera abria
+            try { await leitor.stop(); leitor.clear(); } catch (e) { /* ok */ }
+            return false;
+        }
+        statusFn('Aponte a câmera para o QR Code da etiqueta');
+        return true;
+    } catch (e) {
+        console.error('Patrimônio: erro na câmera', e);
+        const msg = String(e && (e.message || e));
+        const extra = dicaFoto ? ' Use "Ler de uma foto".' : '';
+        if (/Permission|NotAllowed/i.test(msg)) statusFn('Permissão da câmera negada. Libere a câmera para o site nas configurações do navegador.' + extra);
+        else if (!window.isSecureContext) statusFn('A câmera só funciona com o site aberto em https://.' + extra);
+        else statusFn('Não foi possível abrir a câmera (' + msg + ').' + extra);
+        return false;
+    }
+}
+
+// Extrai o código do item do texto do QR (link do RADAR ou o código puro)
+function patIdDoTexto(texto) {
+    let id = String(texto || '').trim();
+    try {
+        const p = new URL(id).searchParams.get('patrimonio');
+        if (p) id = p;
+    } catch (e) { /* não é link: usa o texto puro (ex.: PAT-0001) */ }
+    const achado = patrimonioItens.find(i => i.id.toUpperCase() === id.toUpperCase());
+    return achado ? achado.id : id;
+}
+
+async function openPatrimonioScanner() {
+    startPatrimonioListener();
+    patScanLock = false;
+    openModal('modalPatrimonioScan');
+    await patIniciarCamera('patScanReader', patTratarLeitura, patStatus, true);
+}
+
+async function closePatrimonioScanner() {
+    await patPararCamera();
+    closeModal('modalPatrimonioScan');
+}
+
+async function patTratarLeitura(texto) {
+    if (patScanLock) return;
+    patScanLock = true;
+    const id = patIdDoTexto(texto);
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item) {
+        patStatus('QR Code lido, mas não é de um item cadastrado: ' + id);
+        setTimeout(() => { patScanLock = false; }, 2000);
+        return;
+    }
+    if (navigator.vibrate) navigator.vibrate(100);
+    await closePatrimonioScanner();
+    openPatrimonioView(item.id);
+}
+
+async function scanPatrimonioFromFile(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    try {
+        await patCarregarLeitor();
+        await patPararCamera();
+        patStatus('Lendo a foto...');
+        const leitor = new Html5Qrcode('patScanReader');
+        const texto = await leitor.scanFile(file, false);
+        try { leitor.clear(); } catch (e) { /* ok */ }
+        patScanLock = false;
+        await patTratarLeitura(texto);
+    } catch (e) {
+        patStatus('Não encontrei um QR Code nessa foto. Tente uma foto mais nítida e de perto.');
+    }
+}
+
+// ---------- Conferência de inventário ----------
+// Itens baixados não entram; emprestados ficam de fora (é esperado que não estejam no lugar).
+let patConf = null;
+const PAT_CONF_TODOS = '__todos__';
+const PAT_CONF_SEM_LOCAL = '__sem_local__';
+
+function patConfLabelLocal(v) {
+    if (v === PAT_CONF_TODOS) return 'Todos os itens';
+    if (v === PAT_CONF_SEM_LOCAL) return 'Sem local definido';
+    return v;
+}
+
+function patConfCandidatos(localSel) {
+    return patrimonioItens.filter(i => patSituacao(i) !== 'baixado' && (
+        localSel === PAT_CONF_TODOS ||
+        (localSel === PAT_CONF_SEM_LOCAL ? !(i.local || '').trim() : (i.local || '').trim() === localSel)));
+}
+
+function patConfAtualizarResumoInicio() {
+    const sel = document.getElementById('patConfLocal');
+    const cand = patConfCandidatos(sel.value);
+    const emp = cand.filter(i => patSituacao(i) === 'emprestado').length;
+    document.getElementById('patConfResumoInicio').textContent =
+        `${cand.length - emp} item(ns) para conferir` + (emp ? ` · ${emp} emprestado(s) ficam de fora` : '');
+}
+
+function openPatrimonioConferencia() {
+    startPatrimonioListener();
+    if (!patrimonioItens.length) { patToast('Nenhum item cadastrado para conferir.', 'info'); return; }
+    patConf = null;
+    const locais = [...new Set(patrimonioItens.filter(i => patSituacao(i) !== 'baixado').map(i => (i.local || '').trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const temSemLocal = patrimonioItens.some(i => patSituacao(i) !== 'baixado' && !(i.local || '').trim());
+    const sel = document.getElementById('patConfLocal');
+    sel.innerHTML = `<option value="${PAT_CONF_TODOS}">Todos os itens</option>` +
+        locais.map(l => `<option value="${patEsc(l)}">📍 ${patEsc(l)}</option>`).join('') +
+        (temSemLocal && locais.length ? `<option value="${PAT_CONF_SEM_LOCAL}">Sem local definido</option>` : '');
+    sel.onchange = patConfAtualizarResumoInicio;
+    patConfAtualizarResumoInicio();
+    document.getElementById('patConfInicio').style.display = '';
+    document.getElementById('patConfAndamento').style.display = 'none';
+    document.getElementById('patConfResultado').style.display = 'none';
+    openModal('modalPatrimonioConf');
+}
+
+async function patIniciarConferencia() {
+    const localSel = document.getElementById('patConfLocal').value;
+    const cand = patConfCandidatos(localSel);
+    const esperados = cand.filter(i => patSituacao(i) !== 'emprestado').map(i => i.id);
+    if (!esperados.length) { patToast('Não há itens para conferir nesse local.', 'info'); return; }
+    patConf = { local: localSel, esperados, encontrados: new Set(), foraDoLugar: new Set(), ultimo: '', ultimoEm: 0 };
+    document.getElementById('patConfInicio').style.display = 'none';
+    document.getElementById('patConfAndamento').style.display = '';
+    patConfRender();
+    await patIniciarCamera('patConfReader', patConfLeitura, patConfStatus, false);
+}
+
+function patConfStatus(msg) {
+    const el = document.getElementById('patConfStatus');
+    if (el) el.textContent = msg;
+}
+
+function patConfLeitura(texto) {
+    if (!patConf) return;
+    // a câmera repete a mesma leitura várias vezes por segundo
+    const agora = Date.now();
+    if (texto === patConf.ultimo && agora - patConf.ultimoEm < 2500) return;
+    patConf.ultimo = texto;
+    patConf.ultimoEm = agora;
+
+    const id = patIdDoTexto(texto);
+    const item = patrimonioItens.find(i => i.id === id);
+    if (!item) { patConfStatus('❌ QR Code não é de um item cadastrado: ' + id); return; }
+    if (patConf.encontrados.has(id) || patConf.foraDoLugar.has(id)) { patConfStatus(`ℹ️ ${id} já foi conferido.`); return; }
+
+    if (patConf.esperados.includes(id)) {
+        patConf.encontrados.add(id);
+        patConfStatus(`✅ ${id} · ${item.nome}`);
+    } else if (patSituacao(item) === 'baixado') {
+        patConfStatus(`⚫ ${id} está como Baixado e não entra na conferência.`);
+        return;
+    } else {
+        patConf.foraDoLugar.add(id);
+        patConfStatus(`📍 ${id} · ${item.nome} é de outro local (${item.local || 'sem local'}${patSituacao(item) === 'emprestado' ? ', e está como emprestado' : ''}).`);
+    }
+    if (navigator.vibrate) navigator.vibrate(80);
+    patConfRender();
+}
+
+function patConfMarcarManual(id) {
+    if (!patConf) return;
+    patConf.encontrados.add(id);
+    patConfRender();
+}
+
+function patConfRender() {
+    if (!patConf) return;
+    const porId = id => patrimonioItens.find(i => i.id === id) || { id, nome: '(item excluído)' };
+    const faltando = patConf.esperados.filter(id => !patConf.encontrados.has(id));
+    document.getElementById('patConfProgresso').textContent =
+        `${patConf.encontrados.size} de ${patConf.esperados.length} encontrados`;
+    const linha = (i, extra) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--border-default); font-size:13px; color: var(--text-primary);"><span><b>${patEsc(i.id)}</b> · ${patEsc(i.nome)}</span>${extra || ''}</div>`;
+    let html = '';
+    if (faltando.length) {
+        html += `<div style="font-weight:700; margin-top:6px; color:#ef4444;">❓ Faltando (${faltando.length})</div>` +
+            faltando.map(id => linha(porId(id), `<button class="btn-secondary" onclick="patConfMarcarManual('${patEsc(id)}')" title="Use se a etiqueta estiver danificada" style="padding:4px 8px; border-radius:6px; font-size:12px; white-space:nowrap;">Marcar</button>`)).join('');
+    }
+    if (patConf.foraDoLugar.size) {
+        html += `<div style="font-weight:700; margin-top:10px; color:#eab308;">📍 De outro local (${patConf.foraDoLugar.size})</div>` +
+            [...patConf.foraDoLugar].map(id => linha(porId(id), `<span style="color: var(--text-muted); font-size:12px;">${patEsc(porId(id).local || 'sem local')}</span>`)).join('');
+    }
+    if (patConf.encontrados.size) {
+        html += `<div style="font-weight:700; margin-top:10px; color:#22c55e;">✅ Encontrados (${patConf.encontrados.size})</div>` +
+            [...patConf.encontrados].map(id => linha(porId(id))).join('');
+    }
+    document.getElementById('patConfListas').innerHTML = html;
+}
+
+async function patFinalizarConferencia() {
+    if (!patConf) return;
+    const conf = patConf;
+    const faltando = conf.esperados.filter(id => !conf.encontrados.has(id));
+    if (faltando.length && !confirm(`Ainda faltam ${faltando.length} item(ns). Finalizar mesmo assim?`)) return;
+    const btn = document.getElementById('patConfBtnFinalizar');
+    btn.disabled = true;
+    btn.textContent = 'Salvando...';
+    await patPararCamera();
+    const autor = (currentUser && currentUser.nome) || 'Desconhecido';
+    const agora = new Date().toISOString();
+    const rotulo = patConfLabelLocal(conf.local);
+    try {
+        await patTransacao((estado) => {
+            estado.itens = estado.itens.map(i => {
+                if (conf.encontrados.has(i.id) || conf.foraDoLugar.has(i.id)) {
+                    patLog(estado, i.id, 'Conferido', 'Conferência: ' + rotulo + (conf.foraDoLugar.has(i.id) ? ' · encontrado fora do local cadastrado' : ''));
+                    return { ...i, ultimaConferencia: { em: agora, por: autor, local: rotulo } };
+                }
+                if (faltando.includes(i.id)) patLog(estado, i.id, 'Não encontrado', 'Conferência: ' + rotulo);
+                return i;
+            });
+        });
+        patConf = null;
+        patConfMostrarResultado(conf, faltando, rotulo);
+        renderPatrimonio();
+        patToast('Conferência salva!', 'success');
+    } catch (e) {
+        patToast('Erro ao salvar a conferência: ' + e.message, 'error');
+        btn.disabled = false;
+        btn.textContent = 'Finalizar';
+    }
+}
+
+function patConfMostrarResultado(conf, faltando, rotulo) {
+    window._patConfFaltando = faltando.slice();
+    const porId = id => patrimonioItens.find(i => i.id === id) || { id, nome: '(item excluído)' };
+    document.getElementById('patConfAndamento').style.display = 'none';
+    const res = document.getElementById('patConfResultado');
+    res.style.display = '';
+    res.innerHTML = `
+        <div style="text-align:center; font-size:40px;">${faltando.length ? '⚠️' : '🎉'}</div>
+        <div style="text-align:center; font-weight:700; font-size:16px; color: var(--text-primary);">${patEsc(rotulo)}</div>
+        <div style="text-align:center; color: var(--text-muted); margin:4px 0 12px;">${conf.encontrados.size} de ${conf.esperados.length} encontrados${conf.foraDoLugar.size ? ` · ${conf.foraDoLugar.size} de outro local` : ''}</div>
+        ${faltando.length ? `<div style="font-weight:700; color:#ef4444; margin-bottom:4px;">❓ Não encontrados (${faltando.length})</div>
+            <div style="max-height:220px; overflow-y:auto;">${faltando.map(id => `<div style="padding:6px 0; border-top:1px solid var(--border-default); font-size:13px; color: var(--text-primary);"><b>${patEsc(id)}</b> · ${patEsc(porId(id).nome)}${porId(id).local ? ' · ' + patEsc(porId(id).local) : ''}</div>`).join('')}</div>
+            <button class="btn-secondary" onclick="patExportar('csv', window._patConfFaltando, 'patrimonio-nao-encontrados')" style="width:100%; margin-top:10px; padding:10px; border-radius:8px; font-weight:600;">📊 Baixar lista dos não encontrados (Excel)</button>`
+        : '<div style="text-align:center; color:#22c55e; font-weight:600;">Tudo no lugar!</div>'}
+        <button class="btn-primary" onclick="closePatrimonioConferencia()" style="width:100%; margin-top:10px; padding:10px; border-radius:8px; font-weight:600;">Fechar</button>`;
+}
+
+async function closePatrimonioConferencia() {
+    if (patConf && (patConf.encontrados.size || patConf.foraDoLugar.size) &&
+        !confirm('Sair sem salvar? Os itens escaneados nesta conferência serão descartados.')) return;
+    patConf = null;
+    await patPararCamera();
+    const btn = document.getElementById('patConfBtnFinalizar');
+    if (btn) { btn.disabled = false; btn.textContent = 'Finalizar'; }
+    closeModal('modalPatrimonioConf');
+}
+
+// ---------- Exportar lista ----------
+// formato: 'csv' (abre no Excel) ou 'pdf' (relatório para imprimir / salvar em PDF).
+// ids: lista específica (ex.: não encontrados da conferência); sem ids usa o que está filtrado na tela.
+function patExportar(formato, ids, nomeBase) {
+    const lista = Array.isArray(ids)
+        ? ids.map(id => patrimonioItens.find(i => i.id === id)).filter(Boolean)
+        : patListaFiltrada();
+    if (!lista.length) { patToast('Nenhum item para exportar.', 'info'); return; }
+
+    const linhas = lista.map(i => {
+        const e = patSituacao(i) === 'emprestado' ? i.emprestimo : null;
+        return {
+            'Código': i.id,
+            'Item': i.nome || '',
+            'Situação': PAT_SITUACOES[patSituacao(i)].label + (patAtrasado(i) ? ' (atrasado)' : ''),
+            'Com quem': e ? e.para : '',
+            'Emprestado em': e ? patDataBR(e.desde) : '',
+            'Devolução prevista': e ? patDataBR(e.previsao) : '',
+            'Local': i.local || '',
+            'Observações': i.obs || '',
+            'Última conferência': i.ultimaConferencia ? patDataBR(i.ultimaConferencia.em) : '',
+            'Cadastrado em': patDataBR(i.criadoEm),
+            'Cadastrado por': i.criadoPor || ''
+        };
+    });
+    const dataArq = patHojeISO();
+    const base = (nomeBase || 'patrimonio') + '-' + dataArq;
+
+    if (formato === 'csv') {
+        const cols = Object.keys(linhas[0]);
+        const cel = v => {
+            let t = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+            if (/^[=+\-@]/.test(t)) t = "'" + t; // evita o Excel tratar como fórmula
+            return '"' + t.replace(/"/g, '""') + '"';
+        };
+        // ";" + BOM UTF-8: o Excel em português abre com colunas e acentos certos
+        const csv = '\uFEFF' + [cols.map(cel).join(';'), ...linhas.map(l => cols.map(c => cel(l[c])).join(';'))].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = base + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        patToast(`Planilha com ${linhas.length} item(ns) baixada.`, 'success');
+        return;
+    }
+
+    // PDF: relatório numa janela nova, com foto pequena de cada item
+    const contagem = Object.keys(PAT_SITUACOES).map(k => ({ k, n: lista.filter(i => patSituacao(i) === k).length })).filter(x => x.n);
+    const w = window.open('', '_blank');
+    if (!w) { patToast('O navegador bloqueou a janela do relatório. Libere pop-ups para o RADAR.', 'error'); return; }
+    w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${patEsc(base)}</title>
+        <style>
+            @page { margin: 12mm; }
+            body { font-family: Arial, sans-serif; font-size: 10pt; color: #111; margin: 0; }
+            h1 { font-size: 16pt; margin: 0 0 2mm; }
+            .sub { color: #555; margin-bottom: 4mm; }
+            .resumo span { display: inline-block; margin: 0 4mm 2mm 0; padding: 1mm 3mm; border-radius: 3mm; color: #fff; font-weight: bold; font-size: 9pt; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { border: 1px solid #ccc; padding: 1.5mm 2mm; text-align: left; vertical-align: middle; }
+            th { background: #222; color: #fff; font-size: 9pt; }
+            tr { page-break-inside: avoid; }
+            td img { width: 14mm; height: 14mm; object-fit: cover; border-radius: 1mm; display: block; }
+            .atr { color: #c00; font-weight: bold; }
+        </style></head><body>
+        <h1>Patrimônio · RADAR PNSA</h1>
+        <div class="sub">${lista.length} item(ns) · gerado em ${new Date().toLocaleString('pt-BR')} por ${patEsc((currentUser && currentUser.nome) || '')}</div>
+        <div class="resumo">${contagem.map(x => `<span style="background:${PAT_SITUACOES[x.k].cor}">${PAT_SITUACOES[x.k].label}: ${x.n}</span>`).join('')}</div>
+        <table>
+            <tr><th>Foto</th><th>Código</th><th>Item</th><th>Situação</th><th>Local</th><th>Última conferência</th></tr>
+            ${lista.map((i, n) => {
+                const l = linhas[n];
+                return `<tr>
+                    <td>${i.fotoUrl ? `<img src="${patEsc(i.fotoUrl)}" alt="">` : ''}</td>
+                    <td><b>${patEsc(i.id)}</b></td>
+                    <td>${patEsc(l['Item'])}${l['Observações'] ? `<div style="color:#666; font-size:8pt;">${patEsc(l['Observações'])}</div>` : ''}</td>
+                    <td class="${patAtrasado(i) ? 'atr' : ''}">${patEsc(l['Situação'])}${l['Com quem'] ? `<div style="font-size:8pt;">com ${patEsc(l['Com quem'])} desde ${patEsc(l['Emprestado em'])}${l['Devolução prevista'] ? ' · prev. ' + patEsc(l['Devolução prevista']) : ''}</div>` : ''}</td>
+                    <td>${patEsc(l['Local'])}</td>
+                    <td>${patEsc(l['Última conferência'])}</td>
+                </tr>`;
+            }).join('')}
+        </table>
+        <script>
+            // espera as fotos carregarem (no máx. 5s) antes de abrir a impressão
+            window.onload = function () {
+                var imgs = Array.prototype.slice.call(document.images), feito = false;
+                function imprimir() { if (feito) return; feito = true; setTimeout(function () { window.print(); }, 200); }
+                var pend = imgs.filter(function (im) { return !im.complete; });
+                if (!pend.length) return imprimir();
+                var falta = pend.length;
+                pend.forEach(function (im) { im.onload = im.onerror = function () { if (--falta <= 0) imprimir(); }; });
+                setTimeout(imprimir, 5000);
+            };
+        <\/script>
+        </body></html>`);
+    w.document.close();
+}
+
+function patFecharMenuExport() {
+    const m = document.getElementById('patExportMenu');
+    if (m) m.style.display = 'none';
+}

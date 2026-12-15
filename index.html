@@ -320,6 +320,15 @@
                         </svg>
                         Guia de Estilo
                     </a>
+                    <a class="nav-link" data-view="patrimonio" id="navPatrimonio" style="display:none">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" />
+                        </svg>
+                        Patrimônio
+                    </a>
                 </div>
 
                 <div class="nav-section" id="navDeptsSection" style="display:none;">
@@ -1452,6 +1461,45 @@
                     <div id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
                         <!-- Injetado via Javascript: renderGallery() -->
                     </div>
+                </section>
+
+                <!-- Patrimônio View -->
+                <section class="view" id="view-patrimonio">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+                        <div>
+                            <h2 style="font-size: 24px; color: var(--text-primary); margin-bottom: 4px;">🏷️ Patrimônio</h2>
+                            <p style="color: var(--text-muted); font-size: 14px;">Cadastre os itens com foto, imprima as etiquetas com QR Code e escaneie para consultar</p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn-secondary" onclick="openPatrimonioScanner()" style="padding:10px 16px; border-radius:8px; font-weight:600;">📷 Escanear QR</button>
+                            <button class="btn-secondary" onclick="openPatrimonioConferencia()" style="padding:10px 16px; border-radius:8px; font-weight:600;">✅ Conferência</button>
+                            <button class="btn-secondary" onclick="printPatrimonioLabels()" style="padding:10px 16px; border-radius:8px; font-weight:600;">🖨️ Imprimir QR Codes</button>
+                            <div style="position:relative;">
+                                <button class="btn-secondary" onclick="event.stopPropagation(); const m=document.getElementById('patExportMenu'); m.style.display = m.style.display === 'none' ? 'block' : 'none';" style="padding:10px 16px; border-radius:8px; font-weight:600;">📊 Exportar ▾</button>
+                                <div id="patExportMenu" style="display:none; position:absolute; right:0; top:calc(100% + 4px); z-index:50; min-width:200px; padding:6px; border-radius:10px; border:1px solid var(--border-default); background: var(--bg-surface); box-shadow: var(--shadow-lg);">
+                                    <button class="btn-secondary" onclick="document.getElementById('patExportMenu').style.display='none'; patExportar('csv')" style="display:block; width:100%; text-align:left; padding:8px 12px; border-radius:6px; margin-bottom:4px;">📊 Planilha (Excel)</button>
+                                    <button class="btn-secondary" onclick="document.getElementById('patExportMenu').style.display='none'; patExportar('pdf')" style="display:block; width:100%; text-align:left; padding:8px 12px; border-radius:6px;">📄 Relatório (PDF / imprimir)</button>
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="openPatrimonioForm()" style="padding:10px 16px; border-radius:8px; font-weight:600;">+ Novo item</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:20px;">
+                        <input type="text" id="patSearch" placeholder="🔍 Buscar por nome, código ou local..." oninput="renderPatrimonio()" style="flex:1; min-width:220px; padding:12px 16px; border-radius:10px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; font-size:14px;">
+                        <select id="patFiltroSituacao" onchange="renderPatrimonio()" style="padding:12px 16px; border-radius:10px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; font-size:14px; cursor:pointer;">
+                            <option value="">Todas as situações</option>
+                            <option value="em_uso">🟢 Em uso</option>
+                            <option value="emprestado">🔵 Emprestado</option>
+                            <option value="manutencao">🟡 Em manutenção</option>
+                            <option value="danificado">🔴 Danificado</option>
+                            <option value="baixado">⚫ Baixado</option>
+                        </select>
+                        <label style="display:flex; align-items:center; gap:6px; color: var(--text-muted); font-size:13px; cursor:pointer;">
+                            <input type="checkbox" id="patSelectAll" onchange="togglePatrimonioSelectAll(this.checked)"> Selecionar todos
+                        </label>
+                        <span id="patSelCount" style="color: var(--text-muted); font-size:13px;"></span>
+                    </div>
+                    <div id="patGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:16px;"></div>
                 </section>
 
                 <!-- Brand Hub View -->
@@ -2661,7 +2709,7 @@
     <!-- Export Modal -->
     <div class="modal-overlay" id="modalExport">
         <div class="modal modal-sm">
-            <div class="modal-head">
+            <div class="modal-header">
                 <h2>📥 Exportar Dados</h2>
                 <button class="modal-close" onclick="closeModal('modalExport')">×</button>
             </div>
@@ -2675,10 +2723,107 @@
         </div>
     </div>
 
+    <!-- Patrimônio: cadastro/edição -->
+    <div class="modal-overlay" id="modalPatrimonioForm">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2 id="patFormTitle">🏷️ Novo item</h2>
+                <button class="modal-close" onclick="closeModal('modalPatrimonioForm')">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="patFormId">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Foto *</label>
+                <div id="patFotoPreview" onclick="document.getElementById('patFotoInput').click()" style="width:100%; aspect-ratio: 4/3; border:2px dashed var(--border-default); border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; color: var(--text-muted); margin-bottom:14px; background-size:cover; background-position:center;">📸 Toque para tirar ou escolher uma foto</div>
+                <input type="file" id="patFotoInput" accept="image/*" style="display:none" onchange="onPatrimonioFotoChange(this)">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Nome do item *</label>
+                <input type="text" id="patNome" placeholder="Ex.: Câmera Sony A7 III" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; margin-bottom:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Local (opcional)</label>
+                <input type="text" id="patLocal" placeholder="Ex.: Sala de transmissão" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; margin-bottom:14px;">
+                <label style="display:block; font-weight:600; margin-bottom:6px;">Observações (opcional)</label>
+                <textarea id="patObs" rows="2" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; resize:vertical;"></textarea>
+            </div>
+            <div class="modal-footer" style="padding: 16px 20px; border-top: 1px solid var(--border-default); display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="btn-cancel" onclick="closeModal('modalPatrimonioForm')" style="padding: 10px 20px; border-radius: 8px; font-weight: 600;">Cancelar</button>
+                <button class="btn-success" id="patSaveBtn" onclick="savePatrimonioItem()" style="padding: 10px 20px; border-radius: 8px; font-weight: 600;">💾 Salvar e gerar QR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patrimônio: detalhes do item -->
+    <div class="modal-overlay" id="modalPatrimonioView">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2 id="patViewTitle">Item</h2>
+                <button class="modal-close" onclick="closeModal('modalPatrimonioView')">×</button>
+            </div>
+            <div class="modal-body" id="patViewBody"></div>
+            <div class="modal-footer" style="padding: 16px 20px; border-top: 1px solid var(--border-default); display: flex; justify-content: space-between; gap: 8px; flex-wrap:wrap;">
+                <button class="btn-cancel" id="patViewDelete" style="padding: 10px 14px; border-radius: 8px; font-weight: 600;">🗑️ Excluir</button>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-secondary" id="patViewEdit" style="padding: 10px 14px; border-radius: 8px; font-weight: 600;">✏️ Editar</button>
+                    <button class="btn-primary" id="patViewPrint" style="padding: 10px 14px; border-radius: 8px; font-weight: 600;">🖨️ Imprimir QR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patrimônio: leitor de QR Code -->
+    <div class="modal-overlay" id="modalPatrimonioScan">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>📷 Escanear QR Code</h2>
+                <button class="modal-close" onclick="closePatrimonioScanner()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="patScanReader" style="width:100%; min-height:240px; border-radius:10px; overflow:hidden; background:#000;"></div>
+                <p id="patScanStatus" style="color: var(--text-muted); font-size:13px; margin-top:10px; text-align:center;">Aponte a câmera para o QR Code da etiqueta</p>
+                <div style="text-align:center; margin-top:10px;">
+                    <label class="btn-secondary" style="display:inline-block; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer;">
+                        🖼️ Ler de uma foto
+                        <input type="file" accept="image/*" style="display:none" onchange="scanPatrimonioFromFile(this)">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patrimônio: conferência de inventário -->
+    <div class="modal-overlay" id="modalPatrimonioConf">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>✅ Conferência de inventário</h2>
+                <button class="modal-close" onclick="closePatrimonioConferencia()">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- 1) escolher o que conferir -->
+                <div id="patConfInicio">
+                    <p style="color: var(--text-muted); font-size:14px; margin-bottom:12px;">Escaneie as etiquetas dos itens que estão no lugar. No final, o RADAR mostra o que não foi encontrado.</p>
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">O que conferir</label>
+                    <select id="patConfLocal" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-default); background: var(--bg-elevated); color: var(--text-primary); font-family:inherit; margin-bottom:8px;"></select>
+                    <div id="patConfResumoInicio" style="font-size:13px; color: var(--text-muted); margin-bottom:14px;"></div>
+                    <button class="btn-primary" onclick="patIniciarConferencia()" style="width:100%; padding:12px; border-radius:8px; font-weight:600;">📷 Iniciar conferência</button>
+                </div>
+                <!-- 2) escaneando -->
+                <div id="patConfAndamento" style="display:none;">
+                    <div id="patConfReader" style="width:100%; min-height:220px; border-radius:10px; overflow:hidden; background:#000;"></div>
+                    <p id="patConfStatus" style="color: var(--text-muted); font-size:13px; margin-top:8px; text-align:center;"></p>
+                    <div id="patConfProgresso" style="font-weight:700; font-size:16px; color: var(--text-primary); text-align:center; margin:6px 0 10px;"></div>
+                    <div id="patConfListas" style="max-height:240px; overflow-y:auto;"></div>
+                    <div style="display:flex; gap:8px; margin-top:12px;">
+                        <button class="btn-cancel" onclick="closePatrimonioConferencia()" style="flex:1; padding:10px; border-radius:8px; font-weight:600;">Cancelar</button>
+                        <button class="btn-success" id="patConfBtnFinalizar" onclick="patFinalizarConferencia()" style="flex:1; padding:10px; border-radius:8px; font-weight:600;">Finalizar</button>
+                    </div>
+                </div>
+                <!-- 3) resultado -->
+                <div id="patConfResultado" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Backup Modal -->
     <div class="modal-overlay" id="modalBackup">
         <div class="modal modal-sm">
-            <div class="modal-head">
+            <div class="modal-header">
                 <h2>💾 Backup de Dados</h2>
                 <button class="modal-close" onclick="closeModal('modalBackup')">×</button>
             </div>
@@ -2701,7 +2846,7 @@
     <!-- History Modal -->
     <div class="modal-overlay" id="modalHistory">
         <div class="modal modal-lg">
-            <div class="modal-head">
+            <div class="modal-header">
                 <h2>📜 Histórico de Alterações</h2>
                 <button class="modal-close" onclick="closeModal('modalHistory')">×</button>
             </div>
@@ -2815,7 +2960,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="login-fix.js"></script>
-    <script src="app_rev.js?v=5.60"></script>
+    <script src="app_rev.js?v=5.69"></script>
     <!-- MODAL: USER ANALYTICS DETAILS -->
     <div class="modal-overlay" id="modalUserAnalytics">
         <div class="modal modal-xl" style="max-width: 800px;">
