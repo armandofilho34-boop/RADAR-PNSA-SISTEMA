@@ -10926,3 +10926,73 @@ body.theme-light {
     --bg-body: var(--bg-base);
     --input-bg: var(--bg-base);
 }
+
+
+/* =============================================
+   REPAGINADA — PATRIMÔNIO (layout only; uses existing IDs, colors unchanged)
+   ============================================= */
+
+/* Item cards: same hover feedback as the other cards of the system */
+#patGrid > div {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s, box-shadow 0.25s;
+}
+
+@media (hover: hover) {
+    #patGrid > div:hover {
+        transform: translateY(-2px);
+        border-color: rgba(97, 97, 255, 0.5) !important;
+        box-shadow: 0 0 20px rgba(97, 97, 255, 0.15);
+    }
+}
+
+@media (max-width: 768px) {
+    #view-patrimonio > div:first-child h2 {
+        font-size: 20px !important;
+    }
+
+    /* Action buttons: tidy 2-column grid, "+ Novo item" on top full width */
+    #view-patrimonio > div:first-child > div:last-child {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    #view-patrimonio > div:first-child > div:last-child > .btn-primary {
+        grid-column: 1 / -1;
+        order: -1;
+    }
+
+    #view-patrimonio > div:first-child > div:last-child > button,
+    #view-patrimonio > div:first-child > div:last-child > div > button:first-child {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* Filters: search full width, 16px so iOS doesn't zoom */
+    #patSearch {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    #patFiltroSituacao {
+        flex: 1 1 auto;
+        font-size: 16px !important;
+    }
+
+    /* Items: 2 per row instead of 1 huge card per row */
+    #patGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    /* Bigger tap target for the select checkbox */
+    #patGrid > div > label {
+        padding: 6px 8px !important;
+    }
+
+    #patGrid > div > label > input {
+        width: 18px;
+        height: 18px;
+    }
+}
