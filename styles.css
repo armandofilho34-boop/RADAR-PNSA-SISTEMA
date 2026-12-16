@@ -11179,3 +11179,36 @@ body.theme-light {
         font-size: 16px !important;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — LOGIN NO CELULAR (layout only)
+   ============================================= */
+@media (max-width: 600px) {
+    .login-screen {
+        padding: 16px;
+    }
+
+    .login-container {
+        grid-template-columns: minmax(0, 1fr) !important;
+        min-height: auto;
+    }
+
+    .login-right {
+        padding: 44px 22px;
+    }
+
+    .brand-logo {
+        width: 130px;
+        height: 130px;
+        margin-bottom: 16px;
+    }
+
+    .login-box h2 {
+        font-size: 26px;
+    }
+
+    .login-box > p {
+        margin-bottom: 28px;
+    }
+}
