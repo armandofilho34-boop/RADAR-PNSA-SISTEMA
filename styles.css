@@ -11030,28 +11030,28 @@ body.theme-light {
         text-overflow: ellipsis;
     }
 
-    .header-actions {
+    .header .header-actions {
         order: 2;
     }
 
-    .header-tools {
+    .header .header-tools {
         order: 3;
         flex: 1 1 100%;
         min-width: 0;
         justify-content: space-between;
     }
 
-    .header-tools .month-sel {
+    .header .header-tools .month-sel {
         margin-right: 0 !important;
         flex: 1 1 auto;
         min-width: 0;
     }
 
-    .header-tools .month-sel label {
+    .header .header-tools .month-sel label {
         display: none;
     }
 
-    .header-tools .month-sel select {
+    .header .header-tools .month-sel select {
         width: 100%;
         min-width: 0;
         font-size: 16px !important;
@@ -11298,5 +11298,89 @@ body.theme-light {
     html body #view-minha-agenda .calendar-legend {
         flex-wrap: wrap;
         gap: 12px;
+    }
+}
+
+
+/* =============================================
+   REPAGINADA — DEMAIS TELAS NO CELULAR (layout only)
+   Timeline, Analytics, Mural, Lixeira, Galeria, Usuários
+   ============================================= */
+
+/* Mural: cards never wider than the screen on small phones */
+.mural-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+@media (max-width: 768px) {
+    /* View titles + action button (Mural, Lixeira, Galeria, Usuários) wrap nicely */
+    .content .header-tools,
+    #view-users .view-header,
+    .analytics-header,
+    .timeline-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .content .header-tools h2,
+    .analytics-header h2 {
+        font-size: 20px !important;
+    }
+
+    /* Analytics filters share the row */
+    .analytics-header > div {
+        width: 100%;
+    }
+
+    .analytics-header select {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    /* Timeline (Gantt): scroll sideways so the 31 days stay readable */
+    .timeline-nav {
+        flex: 1 1 auto;
+        gap: 10px;
+    }
+
+    .timeline-nav h2 {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        font-size: 17px;
+    }
+
+    html body #view-timeline .timeline-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #timelineDays,
+    #timelineRows {
+        min-width: 820px;
+    }
+
+    /* Galeria: 2 per row, search full width */
+    #gallerySearch {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    #galleryFilterType,
+    #galleryFilterDept {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 16px !important;
+    }
+
+    #galleryGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    /* Wide tables inside windows scroll sideways instead of being cut */
+    .modal-body {
+        overflow-x: auto;
     }
 }
