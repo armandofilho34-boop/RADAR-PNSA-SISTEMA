@@ -1,7 +1,7 @@
 /* =============================================
    RADAR PNSA — EFEITOS VISUAIS
    Visual-only: does not call or change any app function.
-   - 3D tilt with light glare on the Minha Área cards and welcome banner
+   - 3D tilt with light glare on cards across the screens (see TILT_SELECTOR)
    - Numbers count up to their new value when the app updates them
    Both turn off on touch screens and with "reduce motion" enabled.
    ============================================= */
@@ -12,14 +12,27 @@
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     /* ---------- 1. 3D tilt following the mouse ---------- */
-    var TILT_SELECTOR = '.metric-card, .welcome-banner';
+    var TILT_SELECTOR = [
+        '.metric-card', '.welcome-banner',           // Minha Área
+        '.agenda-stat',                              // Minha Agenda
+        '.quadro-stat-item',                         // Quadro Geral
+        '.analytics-metric',                         // Analytics
+        '.workload-card',                            // Carga de Trabalho
+        '.template-card',                            // Templates
+        '.mural-card',                               // Mural
+        '#patGrid > div'                             // Patrimônio
+    ].join(', ');
+    // Bigger cards tilt less
+    var GENTLE = '.welcome-banner';
+    var MEDIUM = '.workload-card, .template-card, .mural-card, #patGrid > div';
     var current = null;
     var lastEvent = null;
     var frame = 0;
 
     function maxTilt(el) {
-        // Large banner tilts less than the small cards
-        return el.classList.contains('welcome-banner') ? 2.5 : 9;
+        if (el.matches(GENTLE)) return 2.5;
+        if (el.matches(MEDIUM)) return 5;
+        return 9;
     }
 
     function clearTilt(el) {

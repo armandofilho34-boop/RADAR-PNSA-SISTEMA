@@ -1,0 +1,473 @@
+/* =========================================================================
+   RADAR PRO — design layer (loaded last). Visual only.
+   Keeps the identity: same colors, logo, Inter font, themes.
+   To turn it off: remove the <link href="radar-pro.css"> line in index.html.
+
+   Phase 1: base — tokens, type, surfaces, buttons, fields, sidebar, header.
+   Uses theme variables (and color-mix on --text-primary) so the dark,
+   light and Monday themes all stay coherent. Action color = --brand-primary
+   (green in the dark theme, by the user's choice); active nav = --accent.
+   ========================================================================= */
+
+:root {
+    --pro-r-sm: 8px;    /* fields, buttons, badges */
+    --pro-r-md: 12px;   /* cards */
+    --pro-r-lg: 16px;   /* panels, windows */
+}
+
+body {
+    /* Lines and tints derived from the theme's text color: work in every theme */
+    --pro-line-1: color-mix(in srgb, var(--text-primary) 7%, transparent);
+    --pro-line-2: color-mix(in srgb, var(--text-primary) 11%, transparent);
+    --pro-tint-1: color-mix(in srgb, var(--text-primary) 3.5%, transparent);
+    --pro-tint-2: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    --pro-ring: color-mix(in srgb, var(--brand-primary) 28%, transparent);
+
+    --pro-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --pro-shadow-2: 0 10px 28px -10px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --pro-shadow-3: 0 28px 70px -14px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.25);
+
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body.theme-light {
+    --pro-shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --pro-shadow-2: 0 10px 28px -12px rgba(16, 24, 40, 0.18), 0 1px 2px rgba(16, 24, 40, 0.06);
+    --pro-shadow-3: 0 28px 70px -16px rgba(16, 24, 40, 0.28);
+}
+
+/* -------------------------------------------------------------------------
+   TYPOGRAPHY — one clear scale, calmer weights, no ALL-CAPS labels
+   ------------------------------------------------------------------------- */
+html body h1,
+html body h2,
+html body h3 {
+    letter-spacing: -0.018em;
+}
+
+html body .header-title h1 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+html body .chart-panel h3,
+html body .panel-header h3,
+html body .analytics-panel h3 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Numbers keep a fixed width (no jumping while counting) */
+html body .metric-value,
+html body .agenda-stat-value,
+html body .quadro-stat-value,
+html body .kanban-column-count,
+html body .badge,
+html body .tv-metric-value {
+    font-variant-numeric: tabular-nums;
+}
+
+html body .metric-value {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+html body .metric-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 1;
+    color: var(--text-muted);
+}
+
+html body .nav-section-title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    color: var(--text-dim, var(--text-muted));
+}
+
+/* -------------------------------------------------------------------------
+   SURFACES — one hierarchy: page > panel > card > window
+   ------------------------------------------------------------------------- */
+html body .panel,
+html body .chart-panel,
+html body .analytics-panel,
+html body .agenda-stat,
+html body .card {
+    border: 1px solid var(--pro-line-1) !important;
+    border-radius: var(--pro-r-lg) !important;
+    box-shadow: var(--pro-shadow-1), inset 0 1px 0 var(--pro-tint-1) !important;
+}
+
+html body .metric-card {
+    border: 1px solid var(--pro-line-1) !important;
+    border-radius: var(--pro-r-md) !important;
+    box-shadow: var(--pro-shadow-1), inset 0 1px 0 var(--pro-tint-1) !important;
+    padding: 20px 22px;
+}
+
+/* Hover: quiet lift instead of glows */
+html body .metric-card:hover,
+html body .metric-card.fx-tilting {
+    border-color: var(--pro-line-2) !important;
+    box-shadow: var(--pro-shadow-2), inset 0 1px 0 var(--pro-tint-2) !important;
+}
+
+html body .panel:hover,
+html body .chart-panel:hover {
+    border-color: var(--pro-line-2) !important;
+    box-shadow: var(--pro-shadow-1), inset 0 1px 0 var(--pro-tint-1) !important;
+    transform: none;
+}
+
+html body .metric-card.metric-active {
+    border-color: color-mix(in srgb, var(--brand-primary) 55%, transparent) !important;
+    box-shadow: 0 0 0 3px var(--pro-ring), var(--pro-shadow-2) !important;
+}
+
+html body .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--pro-line-1);
+}
+
+html body .welcome-banner {
+    border-radius: var(--pro-r-lg);
+    box-shadow: 0 18px 40px -18px rgba(97, 97, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* -------------------------------------------------------------------------
+   BUTTONS — primary = action color; secondary = neutral
+   ------------------------------------------------------------------------- */
+html body .btn-primary {
+    border-radius: var(--pro-r-sm);
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    border: 1px solid color-mix(in srgb, #ffffff 14%, transparent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html body .btn-primary:hover {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.08);
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--brand-primary) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+html body .btn-secondary {
+    background: var(--pro-tint-2);
+    border: 1px solid var(--pro-line-2);
+    color: var(--text-primary);
+    border-radius: var(--pro-r-sm);
+    font-weight: 600;
+    box-shadow: var(--pro-shadow-1);
+}
+
+html body .btn-secondary:hover {
+    background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+    transform: translateY(-1px);
+    box-shadow: var(--pro-shadow-1);
+}
+
+html body .btn-create,
+html body .btn-create-alt {
+    border-radius: var(--pro-r-sm);
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+   FIELDS — same size, radius and focus ring everywhere
+   ------------------------------------------------------------------------- */
+html body .search-input,
+html body .filter-select,
+html body .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body .form-group select,
+html body .form-group textarea,
+html body .analytics-header select {
+    border-radius: var(--pro-r-sm);
+    border: 1px solid var(--pro-line-2);
+    background-color: var(--pro-tint-1);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+html body .search-input:hover,
+html body .filter-select:hover,
+html body .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+html body .form-group select:hover,
+html body .form-group textarea:hover {
+    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+html body .search-input:focus,
+html body .filter-select:focus,
+html body .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+html body .form-group select:focus,
+html body .form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--pro-ring);
+    background-color: var(--pro-tint-2);
+}
+
+/* -------------------------------------------------------------------------
+   SIDEBAR — calmer items, clear active state with a side marker
+   ------------------------------------------------------------------------- */
+html body .sidebar {
+    border-right: 1px solid var(--pro-line-1);
+    box-shadow: none;
+}
+
+html body .sidebar-header {
+    padding: 18px 18px;
+    border-bottom: 1px solid var(--pro-line-1);
+}
+
+html body .brand-text {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+html body .user-card {
+    margin: 12px 12px 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-md);
+    background: var(--pro-tint-1);
+}
+
+html body .user-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 12.5px;
+    box-shadow: 0 0 0 2px var(--pro-line-2);
+}
+
+html body .user-name {
+    font-size: 13.5px;
+}
+
+html body .nav {
+    padding: 10px 12px;
+}
+
+html body .nav-section {
+    margin-top: 14px;
+}
+
+html body .nav-link {
+    padding: 8px 12px;
+    margin-bottom: 1px;
+    border-radius: var(--pro-r-sm);
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html body .nav-link:hover {
+    transform: none !important;
+    background: var(--pro-tint-2);
+    border-color: transparent;
+    color: var(--text-primary);
+}
+
+html body .nav-link svg {
+    width: 17px;
+    height: 17px;
+    opacity: 0.85;
+}
+
+/* Side marker: hidden on hover, shown only for the active page */
+html body .nav-link::after {
+    top: 8px;
+    bottom: 8px;
+    border-radius: 0 3px 3px 0;
+}
+
+html body .nav-link:hover::after {
+    transform: scaleY(0);
+}
+
+html body .nav-link.active {
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+    border-color: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+html body .nav-link.active svg {
+    color: var(--accent);
+    opacity: 1;
+}
+
+html body .nav-link.active::after {
+    transform: scaleY(1);
+}
+
+html body .badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+html body .sidebar-footer {
+    border-top: 1px solid var(--pro-line-1);
+}
+
+/* -------------------------------------------------------------------------
+   HEADER — lighter bar, consistent controls
+   ------------------------------------------------------------------------- */
+html body .header {
+    border-bottom: 1px solid var(--pro-line-1);
+    box-shadow: none;
+}
+
+html body .header-btn {
+    border-radius: var(--pro-r-sm);
+    border: 1px solid var(--pro-line-1);
+    background: var(--pro-tint-1);
+}
+
+html body .header-btn:hover {
+    transform: none;
+    background: var(--pro-tint-2);
+    border-color: var(--pro-line-2);
+    box-shadow: none;
+}
+
+/* -------------------------------------------------------------------------
+   WINDOWS (modals)
+   ------------------------------------------------------------------------- */
+html body .modal {
+    border-radius: var(--pro-r-lg);
+    border: 1px solid var(--pro-line-2) !important;
+    box-shadow: var(--pro-shadow-3) !important;
+}
+
+html body .modal-header h2,
+html body .modal-header-brand h2 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+html body .modal-backdrop {
+    background: rgba(5, 5, 10, 0.62);
+}
+
+/* -------------------------------------------------------------------------
+   Keep the earlier mobile layout (these selectors are stronger than it)
+   ------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    html body .metric-card {
+        padding: 14px;
+    }
+
+    html body .metric-value {
+        font-size: 22px;
+    }
+
+    html body .metric-label {
+        font-size: 11.5px;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Header search: the magnifier icon had no styling (was invisible)
+   ------------------------------------------------------------------------- */
+html body .header-search .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    z-index: 1;
+}
+
+html body .header-search input {
+    border-radius: var(--pro-r-sm);
+    border: 1px solid var(--pro-line-2);
+    background: var(--pro-tint-1);
+}
+
+html body .header-search input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--pro-ring);
+}
+
+/* -------------------------------------------------------------------------
+   3D tilt on the cards of every screen (driven by effects.js)
+   ------------------------------------------------------------------------- */
+html body .agenda-stat,
+html body .quadro-stat-item,
+html body .analytics-metric,
+html body .workload-card,
+html body .template-card,
+html body .mural-card,
+html body #patGrid > div {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+html body .fx-tilting:not(.welcome-banner):not(.metric-card) {
+    transform: perspective(900px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-3px) !important;
+    transition: transform 0.12s ease-out, box-shadow 0.25s ease, border-color 0.25s ease !important;
+    box-shadow: var(--pro-shadow-2) !important;
+    z-index: 2;
+}
+
+/* Light glare (not on Quadro Geral counters: their ::after is already used) */
+html body .agenda-stat,
+html body .analytics-metric,
+html body .workload-card,
+html body .template-card,
+html body .mural-card {
+    position: relative;
+}
+
+html body .agenda-stat::after,
+html body .analytics-metric::after,
+html body .workload-card::after,
+html body .template-card::after,
+html body .mural-card::after,
+html body #patGrid > div::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, 0.12), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+html body .agenda-stat.fx-tilting::after,
+html body .analytics-metric.fx-tilting::after,
+html body .workload-card.fx-tilting::after,
+html body .template-card.fx-tilting::after,
+html body .mural-card.fx-tilting::after,
+html body #patGrid > div.fx-tilting::after {
+    opacity: 1;
+}
