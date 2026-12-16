@@ -10696,3 +10696,82 @@ body.theme-light {
         transform: none;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — KANBAN (layout only; scoped to the main board)
+   ============================================= */
+
+/* Columns keep a readable minimum width; board scrolls sideways if needed */
+#view-kanban .kanban-board {
+    /* 210px: all 5 columns still fit on a 1440px screen with the sidebar */
+    grid-template-columns: repeat(5, minmax(210px, 1fr));
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+#view-kanban .kanban-board::-webkit-scrollbar {
+    height: 6px;
+}
+
+#view-kanban .kanban-board::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+@media (max-width: 1200px) {
+    #view-kanban .kanban-board {
+        grid-template-columns: repeat(5, minmax(260px, 1fr));
+        height: calc(100vh - 200px);
+    }
+
+    #view-kanban .kanban-column {
+        max-height: none;
+    }
+}
+
+/* Phones/tablets: swipe between columns, one (almost) full-width column at a time */
+@media (max-width: 768px) {
+    #view-kanban .kanban-board {
+        grid-template-columns: repeat(5, 86%);
+        gap: 12px;
+        height: calc(100dvh - 250px);
+        min-height: 420px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #view-kanban .kanban-column {
+        max-height: none;
+        scroll-snap-align: start;
+    }
+
+    #view-kanban .kanban-column:hover {
+        transform: none;
+    }
+
+    #view-kanban .toolbar {
+        margin-bottom: 14px;
+    }
+
+    #view-kanban .toolbar .search-input {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    #view-kanban .toolbar .filter-select {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+/* Mobile inputs at 16px: stops iOS from zooming in when a field is tapped */
+@media (max-width: 768px) {
+    .search-input,
+    .filter-select {
+        font-size: 16px;
+    }
+}
