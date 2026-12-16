@@ -960,3 +960,26 @@ html body #meuProgresso:empty {
         animation: none;
     }
 }
+
+/* =========================================================================
+   SEM CARA DE IA — PONTO 1: botoes principais em cor solida
+   (antes: degrade --brand-primary -> --brand-secondary, que no tema Escuro
+   ficava verde -> roxo; e brilho correndo no botao do banner).
+   Para voltar ao degrade: reverter o commit deste bloco.
+   O tema Claro ja tinha botoes solidos e nao muda.
+   ========================================================================= */
+html body:not(.theme-light) .btn-primary,
+html body:not(.theme-light) .btn-create,
+html body:not(.theme-light) .btn-create-alt {
+    background: var(--brand-primary) !important;
+    background-size: auto !important;
+    animation: none !important;
+    filter: none !important;
+}
+
+html body:not(.theme-light) .btn-primary:hover,
+html body:not(.theme-light) .btn-create:hover,
+html body:not(.theme-light) .btn-create-alt:hover {
+    background: color-mix(in srgb, var(--brand-primary) 86%, #000) !important;
+    filter: none !important;
+}
