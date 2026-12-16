@@ -791,3 +791,82 @@ html body .empty-message {
     font-size: 13px;
     text-align: center;
 }
+
+/* =========================================================================
+   FASE 3 — RADAR 3D NO BANNER DA MINHA ÁREA
+   Concentric rings seen in perspective + a slow rotating sweep, in white
+   over the brand gradient. Pure CSS (::before), behind the banner content.
+   Moves slightly against the mouse while the banner tilts (effects.js vars).
+   ========================================================================= */
+html body .welcome-banner {
+    isolation: isolate;
+}
+
+html body .welcome-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+html body .welcome-banner::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    width: 420px;
+    height: 420px;
+    right: 170px;
+    top: 50%;
+    margin-top: -210px;
+    border-radius: 50%;
+    background:
+        /* center blip */
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 3px, rgba(255, 255, 255, 0.25) 4px, transparent 9px),
+        /* concentric rings */
+        repeating-radial-gradient(circle, transparent 0 51px, rgba(255, 255, 255, 0.3) 52px 53.5px, transparent 54px 70px),
+        /* cross hairs */
+        linear-gradient(transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.16) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.16) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        /* rotating sweep (trail fades behind the leading edge) */
+        conic-gradient(from 0deg, transparent 0deg 250deg, rgba(255, 255, 255, 0.06) 280deg, rgba(255, 255, 255, 0.4) 357deg, rgba(255, 255, 255, 0.9) 360deg);
+    -webkit-mask: radial-gradient(circle, #000 62%, transparent 71%);
+    mask: radial-gradient(circle, #000 62%, transparent 71%);
+    opacity: 0.6;
+    transform: perspective(900px) rotateX(58deg) rotateZ(0deg);
+    animation: pro-radar-sweep 9s linear infinite;
+    translate: calc((var(--fx-mx, 50%) - 50%) * -0.08) calc((var(--fx-my, 50%) - 50%) * -0.08);
+    transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pro-radar-sweep {
+    to {
+        transform: perspective(900px) rotateX(58deg) rotateZ(360deg);
+    }
+}
+
+/* Medium screens: smaller and closer to the button, clear of the greeting */
+@media (max-width: 1200px) {
+    html body .welcome-banner::before {
+        width: 340px;
+        height: 340px;
+        margin-top: -170px;
+        right: 120px;
+    }
+}
+
+/* Phones: smaller and quieter so it never competes with the text */
+@media (max-width: 768px) {
+    html body .welcome-banner::before {
+        width: 300px;
+        height: 300px;
+        margin-top: -150px;
+        right: -110px;
+        opacity: 0.35;
+    }
+}
+
+/* Reduced motion: the radar stays, the sweep stops */
+@media (prefers-reduced-motion: reduce) {
+    html body .welcome-banner::before {
+        animation: none;
+    }
+}
