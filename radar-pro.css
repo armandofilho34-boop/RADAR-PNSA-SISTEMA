@@ -983,3 +983,110 @@ html body:not(.theme-light) .btn-create-alt:hover {
     background: color-mix(in srgb, var(--brand-primary) 86%, #000) !important;
     filter: none !important;
 }
+
+/* =========================================================================
+   SEM CARA DE IA — PONTO 2: sombras neutras no lugar dos brilhos coloridos
+   e fim dos pulsos/brilhos decorativos.
+   Mantidos (avisam algo): atrasado, urgente, notificacao nova, timer
+   rodando, alteracao pedida, parado ha dias, anexos na aba, area de soltar
+   do Kanban, login automatico, destaque do tutorial, anel de foco.
+   Para voltar: reverter o commit deste bloco.
+   ========================================================================= */
+
+/* Buttons: neutral depth, no colored halo */
+html body .btn-primary,
+html body .btn-create,
+html body .btn-create-alt,
+html body .btn-express,
+html body .btn-express-alt {
+    box-shadow: var(--pro-shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html body .btn-primary:hover,
+html body .btn-create:hover,
+html body .btn-create-alt:hover,
+html body .btn-express:hover,
+html body .btn-express-alt:hover,
+html body #view-users .btn-primary:hover {
+    box-shadow: var(--pro-shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+html body .btn-secondary:hover,
+html body .btn-use-template:hover,
+html body .btn-google:hover,
+html body #view-minha-agenda .agenda-nav .btn-today:hover {
+    box-shadow: var(--pro-shadow-1) !important;
+}
+
+/* Cards and rows: neutral lift on hover */
+html body .metric-card:hover,
+html body #patGrid > div:hover,
+html body .guide-credit-card:hover,
+html body #view-users div.table-row:hover,
+html body #view-timeline .timeline-row:hover {
+    box-shadow: var(--pro-shadow-2) !important;
+}
+
+/* Selected metric card: a ring instead of a glow */
+html body .metric-card.metric-active {
+    box-shadow: var(--pro-shadow-2), 0 0 0 1px color-mix(in srgb, var(--brand-primary) 55%, transparent) !important;
+}
+
+html body .welcome-banner {
+    box-shadow: var(--pro-shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html body .modal-entrega-premium {
+    box-shadow: var(--pro-shadow-3) !important;
+}
+
+/* Small colored halos that only decorate */
+html body .nav-link.active,
+html body .sidebar-item.active,
+html body .progress-fill,
+html body .review-header-count,
+html body .execution-tab.active .execution-tab-count,
+html body .status-tag.done,
+html body .status-tag.review,
+html body .credit-photo,
+html body .guide-credit-card:hover .credit-photo,
+html body #view-timeline .scale-btn.active,
+html body .kanban-column-header.aprovacao::after,
+html body .kanban-column-header.review::after {
+    box-shadow: none !important;
+}
+
+/* Glowing numbers and logos */
+html body #view-analytics .analytics-metric .metric-value,
+html body #view-minha-agenda .agenda-stat-value,
+html body #view-timeline .timeline-bar.done,
+html body .login-logo-img-premium,
+html body .hero-logo-main {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+/* Decorative loops that do not signal anything */
+html body .hero-logo-main,
+html body .login-logo-glow,
+html body .login-sep-icon,
+html body .review-empty-icon,
+html body .execution-card:hover::before,
+html body .nav-link.active .badge,
+html body #btnCreateAlt,
+html body .progress-fill::after,
+html body .brand-logo::before,
+html body .sidebar-logo,
+html body .brand-text,
+html body .kinetic-svg.float-icon,
+html body .kinetic-svg.pulse-scan,
+html body .kinetic-svg.glow-pop,
+html body .card-attachment-badge {
+    animation: none !important;
+}
+
+html body .progress-fill::after,
+html body .login-logo-glow,
+html body .brand-logo::before {
+    opacity: 0 !important;
+}
