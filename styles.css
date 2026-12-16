@@ -10788,3 +10788,122 @@ body.theme-light {
         font-size: 16px;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — SUPORTE (mobile layout; markup uses inline styles,
+   so overrides need !important). Colors unchanged.
+   ============================================= */
+@media (max-width: 768px) {
+    .sup-wrap {
+        padding: 12px 4px !important;
+    }
+
+    /* Tabs: full width, swipe sideways if they don't fit */
+    .sup-tabs {
+        display: flex !important;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sup-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sup-tabs > button {
+        flex: 1 0 auto;
+        white-space: nowrap;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+    }
+
+    /* Toolbar: title on top, controls stacked full width */
+    .sup-toolbar {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 14px;
+        padding: 16px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .sup-toolbar-controls > input,
+    .sup-toolbar-controls > select {
+        flex: 1 1 100%;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .sup-toolbar-controls > button {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-left: 0 !important;
+        min-height: 44px;
+    }
+
+    /* Section titles: wrap, button goes below the title */
+    .sup-section-head {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px !important;
+    }
+
+    .sup-section-head > div {
+        flex-wrap: wrap;
+        gap: 10px !important;
+    }
+
+    .sup-section-head h2 {
+        font-size: 18px !important;
+    }
+
+    .sup-section-head > button {
+        flex: 1 1 100%;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    /* Channel cards: 2 per row */
+    .sup-canais {
+        gap: 12px !important;
+    }
+
+    .sup-canal {
+        flex: 1 1 calc(50% - 6px) !important;
+        min-width: 0 !important;
+        padding: 16px 12px !important;
+    }
+
+    /* Funnel rows: name on top, counter below */
+    .sup-funil-row {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px !important;
+    }
+
+    .sup-total {
+        padding: 18px !important;
+        gap: 12px;
+    }
+
+    .sup-total > div:last-child {
+        font-size: 36px !important;
+        padding: 0 8px !important;
+    }
+
+    /* Reports modal */
+    .sup-report-box {
+        padding: 18px !important;
+        height: 94dvh !important;
+    }
+
+    .sup-report-controls {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .sup-report-controls > button {
+        justify-content: center;
+    }
+}

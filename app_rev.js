@@ -11189,7 +11189,7 @@ async function renderSuporteDashboard(fetchFull = true) {
     const isIngressos = !!window.suporteIngressosAtivo;
     const suporteTabsHtml = `
             <!-- ABAS DO SUPORTE -->
-            <div style="display: inline-flex; gap: 6px; padding: 6px; margin-bottom: 20px; background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 14px;">
+            <div class="sup-tabs" style="display: inline-flex; gap: 6px; padding: 6px; margin-bottom: 20px; background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 14px;">
                 <button onclick="window.mudarSuporteView('atendimento')" style="${suporteTabStyle(!isIngressos && !isDisparos)}">📞 Atendimento</button>
                 <button onclick="window.mudarSuporteView('disparos')" style="${suporteTabStyle(!isIngressos && isDisparos)}">📲 Disparos de WhatsApp</button>
                 <button onclick="window.mudarSuporteView('ingressos')" style="${suporteTabStyle(isIngressos)}">🎟️ Ingressos</button>
@@ -11197,7 +11197,7 @@ async function renderSuporteDashboard(fetchFull = true) {
 
     if (isIngressos) {
         boardTable.innerHTML = `
-        <div style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
+        <div class="sup-wrap" style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
             ${suporteTabsHtml}
             ${renderIngressosPage()}
             <style>
@@ -11212,7 +11212,7 @@ async function renderSuporteDashboard(fetchFull = true) {
         let val = getSuporteVal(c);
         totalCanais += val;
         return `
-        <div style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); text-align: center; flex: 1; min-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+        <div class="sup-canal" style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); text-align: center; flex: 1; min-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
             <button onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
             <div onclick="renomearCanalAtendimento('${c.id}')" title="Clique para renomear" style="font-weight: 700; font-size: 13px; margin-bottom: 20px; color: var(--text-color, #f0f0f5); margin-top: 10px; cursor: pointer; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${c.name || c.nome || c.id || 'Sem Nome'}</div>
             ${isGeral ? 
@@ -11232,7 +11232,7 @@ async function renderSuporteDashboard(fetchFull = true) {
         let val = getSuporteVal(f);
         totalFunil += val;
         return `
-        <div style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; transition: transform 0.2s ease;">
+        <div class="sup-funil-row" style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; transition: transform 0.2s ease;">
             <div style="display:flex; align-items:center; gap: 14px;">
                 <button onclick="removerCategoriaFunil('${f.id}')" title="Remover" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center;">×</button>
                 <div onclick="window.abrirModalPerguntas('${f.id}')" title="Perguntas Frequentes" style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
@@ -11255,17 +11255,17 @@ async function renderSuporteDashboard(fetchFull = true) {
     }).join('');
 
     boardTable.innerHTML = `
-        <div style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
+        <div class="sup-wrap" style="padding: 24px; animation: fadeInSuporte 0.4s ease-out; width: 100%;">
 
             ${suporteTabsHtml}
 
             <!-- TOOLBAR PERSONALIZADA DO SUPORTE -->
-            <div style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 18px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
+            <div class="sup-toolbar" style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 18px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);">
                 <div style="display: flex; align-items: center; gap: 16px;">
                     <span style="font-size: 24px;">📊</span>
                     <h2 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--text-color, #f0f0f5);">Dashboard Dinâmico</h2>
                 </div>
-                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div class="sup-toolbar-controls" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     ${window.currentSuporteDate && window.currentSuporteDate !== window.getSuporteDateKey() ? `
                     <div style="background: rgba(234,179,8,0.15); border: 1px solid rgba(234,179,8,0.4); color: #facc15; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
                         ⚠️ Editando: ${window.currentSuporteDate.split('-').reverse().join('/')}
@@ -11284,7 +11284,7 @@ async function renderSuporteDashboard(fetchFull = true) {
 
             <!-- CANAIS DE ATENDIMENTO -->
             <div style="margin-bottom: 40px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+                <div class="sup-section-head" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
                     <div style="display:flex; align-items:center; gap:16px;">
                         <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                             <span style="font-size: 28px;">📞</span> Canais de Atendimento
@@ -11299,14 +11299,14 @@ async function renderSuporteDashboard(fetchFull = true) {
                     </button>
                 </div>
                 <!-- Canais Grid flex -->
-                <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-start;">
+                <div class="sup-canais" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-start;">
                     ${canaisHtml}
                 </div>
             </div>
 
             <!-- CATEGORIAS DO FUNIL -->
             <div>
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+                <div class="sup-section-head" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
                     <div style="display:flex; align-items:center; gap:16px;">
                         <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                             <span style="font-size: 28px;">🎯</span> Categorias do Funil
@@ -11322,7 +11322,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                 </div>
                 
                 <!-- CARD TOTALIZADOR DO FUNIL -->
-                <div style="background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.05)); border: 1px solid rgba(99,102,241,0.2); padding: 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; margin-top: 20px;">
+                <div class="sup-total" style="background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.05)); border: 1px solid rgba(99,102,241,0.2); padding: 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; margin-top: 20px;">
                     <div style="display:flex; align-items:center; gap: 16px;">
                         <span style="font-size: 38px;">📈</span>
                         <div>
@@ -11349,13 +11349,13 @@ window.ChartInstances = window.ChartInstances || {};
 window.abrirPainelRelatoriosSuporte = function() {
     let html = `
     <div id="suporteModalRelatoriosOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; display:flex; justify-content:center; align-items:center; opacity: 1;">
-        <div style="background: var(--surface, #1e1e24); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 40px; border-radius: 16px; width: 1000px; max-width: 95vw; height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+        <div class="sup-report-box" style="background: var(--surface, #1e1e24); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 40px; border-radius: 16px; width: 1000px; max-width: 95vw; height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
                 <h2 style="margin: 0; color: var(--text-color, #f0f0f5); font-size: 24px; display:flex; align-items:center; gap:10px;"><span>📊</span> ${window.currentSuporteView === 'disparos' ? 'Relatórios de Disparos de WhatsApp' : 'Relatórios Gerenciais de Suporte'}</h2>
                 <button onclick="document.getElementById('suporteModalRelatoriosOverlay').remove()" style="background: rgba(226, 68, 92,0.1); border: none; color: var(--red, #e2445c); width: 36px; height: 36px; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; transition: background 0.2s;">&times;</button>
             </div>
             
-            <div style="display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-end;">
+            <div class="sup-report-controls" style="display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-end;">
                 <div style="flex: 1;">
                     <label style="display:block; margin-bottom: 8px; color: var(--text-muted, #a1a1aa); font-weight: 600; font-size: 14px;">Mês Mapeado</label>
                     <input type="month" id="suporteReportMonth" style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; border-color: rgba(97, 97, 255,0.5);" value="${new Date().toISOString().substring(0,7)}">
