@@ -1107,3 +1107,39 @@ html body .fx-tilting:not(.welcome-banner):not(.metric-card) {
 html body .fx-tilting:not(.quadro-stat-item)::after {
     background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, 0.06), transparent 60%) !important;
 }
+
+/* =========================================================================
+   SEM CARA DE IA — PONTO 6: icones desenhados no lugar dos emojis
+   (a troca e feita pelo effects.js; aqui fica so o desenho dos icones).
+   Para voltar: reverter o commit deste bloco.
+   ========================================================================= */
+.fx-ico {
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    vertical-align: -0.16em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.fx-ico--ok { color: #00c875; }
+.fx-ico--bad { color: #e2445c; }
+.fx-ico--warn { color: #fdab3d; }
+
+.fx-dot {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    border-radius: 50%;
+    background: var(--dot);
+    vertical-align: 0.02em;
+    flex-shrink: 0;
+}
+
+.fx-emo[hidden] {
+    display: none !important;
+}
