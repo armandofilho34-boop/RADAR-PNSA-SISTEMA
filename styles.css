@@ -11384,3 +11384,32 @@ body.theme-light {
         overflow-x: auto;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — BRAND HUB (layout only)
+   Inline grids use minmax(300px/320px): never wider than the screen.
+   ============================================= */
+#view-brand-hub [style*="minmax(320px, 1fr)"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)) !important;
+}
+
+#view-brand-hub [style*="minmax(300px, 1fr)"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important;
+}
+
+@media (max-width: 768px) {
+    #view-brand-hub [style*="minmax(320px, 1fr)"],
+    #view-brand-hub [style*="minmax(300px, 1fr)"] {
+        gap: 14px !important;
+    }
+
+    #view-brand-hub .panel {
+        padding: 16px !important;
+    }
+
+    #view-brand-hub input[type="text"],
+    #view-brand-hub select {
+        font-size: 16px !important;
+    }
+}
