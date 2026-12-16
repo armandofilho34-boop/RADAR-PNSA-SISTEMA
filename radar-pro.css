@@ -1090,3 +1090,20 @@ html body .login-logo-glow,
 html body .brand-logo::before {
     opacity: 0 !important;
 }
+
+/* =========================================================================
+   SEM CARA DE IA — PONTO 3: 3D mais suave em todos os cards
+   (inclinacao menor no effects.js; aqui: perspectiva mais longa, sem
+   "levantar" o card e reflexo de luz mais fraco). Para voltar: reverter.
+   ========================================================================= */
+html body .metric-card.fx-tilting {
+    transform: perspective(1400px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-1px) !important;
+}
+
+html body .fx-tilting:not(.welcome-banner):not(.metric-card) {
+    transform: perspective(1400px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-1px) !important;
+}
+
+html body .fx-tilting:not(.quadro-stat-item)::after {
+    background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, 0.06), transparent 60%) !important;
+}

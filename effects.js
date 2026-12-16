@@ -30,9 +30,9 @@
     var frame = 0;
 
     function maxTilt(el) {
-        if (el.matches(GENTLE)) return 2.5;
-        if (el.matches(MEDIUM)) return 5;
-        return 9;
+        if (el.matches(GENTLE)) return 1.2;
+        if (el.matches(MEDIUM)) return 2.5;
+        return 3.5;
     }
 
     function clearTilt(el) {
