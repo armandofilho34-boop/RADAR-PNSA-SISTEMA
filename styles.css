@@ -10907,3 +10907,22 @@ body.theme-light {
         justify-content: center;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — TEMA CLARO: variables used by JS-generated screens
+   (Suporte, etc.) that were never defined, so they fell back to dark
+   colors (white text on white). Defined ONLY for the light theme so the
+   dark and Monday themes stay exactly as they are.
+   ============================================= */
+body.theme-light {
+    --text-color: var(--text-primary);
+    --text: var(--text-primary);
+    --text-tertiary: var(--text-muted);
+    --border-color: var(--border-default);
+    --surface-light: rgba(0, 0, 0, 0.03);
+    --surface: var(--bg-surface);
+    --surface-color: var(--bg-surface);
+    --bg-body: var(--bg-base);
+    --input-bg: var(--bg-base);
+}
