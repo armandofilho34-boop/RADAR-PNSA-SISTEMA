@@ -10604,6 +10604,19 @@ body.theme-light {
    REPAGINADA — MINHA ÁREA (layout only; identity unchanged)
    ============================================= */
 
+/* Charts in the same row share the tallest height: center the bars vertically */
+.dashboard-charts .chart-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-charts .chart-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 /* Medium screens: use available width instead of collapsing to 1 column */
 @media (max-width: 1200px) {
     .dashboard-charts {
