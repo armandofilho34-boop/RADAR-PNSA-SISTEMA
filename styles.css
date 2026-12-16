@@ -10599,3 +10599,100 @@ body.theme-light {
     pointer-events: auto !important;
     cursor: pointer !important;
 }
+
+/* =============================================
+   REPAGINADA — MINHA ÁREA (layout only; identity unchanged)
+   ============================================= */
+
+/* Medium screens: use available width instead of collapsing to 1 column */
+@media (max-width: 1200px) {
+    .dashboard-charts {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-banner {
+        padding: 22px 20px;
+        margin-bottom: 20px;
+    }
+
+    .welcome-text h2 {
+        font-size: 20px;
+    }
+
+    /* Button group (Nova Demanda / Express) spans the full banner width */
+    .welcome-banner > div:last-child {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .welcome-banner > div:last-child .btn-create-alt {
+        flex: 1 1 auto;
+        min-height: 44px;
+    }
+
+    .metrics-row,
+    .dashboard-charts,
+    .dashboard-grid {
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-charts,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel {
+        padding: 18px;
+    }
+
+    .panel-header {
+        padding: 16px 18px;
+    }
+}
+
+/* Phones: keep 2 metric cards per row, stacked icon + number */
+@media (max-width: 480px) {
+    .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .metric-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .metric-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .metric-value {
+        font-size: 22px;
+    }
+
+    .metric-label {
+        font-size: 11px;
+    }
+}
+
+/* Touch screens: no "stuck lifted" card after a tap */
+@media (hover: none) {
+    /* html body prefix: beats premium-design.css (loaded later) */
+    html body .metric-card:hover,
+    html body .chart-panel:hover,
+    html body .panel:hover {
+        transform: none;
+    }
+}
