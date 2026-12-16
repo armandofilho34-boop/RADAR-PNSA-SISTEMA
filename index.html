@@ -499,7 +499,7 @@
                 <!-- Visão do Gestor de Equipe -->
                 <section class="view" id="view-equipe" style="display:none;">
                     <div class="header-tools" style="justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                        <div>
+                        <div>   
                             <h2 style="font-size: 24px; color: var(--text-color); margin-bottom: 4px;">Demandas da Equipe</h2>
                             <p style="color: var(--text-muted); font-size: 14px;">Gerencie as demandas do departamento: <strong id="gestorDeptName" style="color: var(--primary, #6366f1);"></strong></p>
                         </div>
@@ -633,15 +633,15 @@
                     <!-- Dashboard Charts -->
                     <div class="dashboard-charts">
                         <div class="chart-panel">
-                            <h3>📊 Por Status</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V8"/><path d="M18 17v-7"/></svg>Por Status</h3>
                             <div class="chart-content" id="dashChartStatus"></div>
                         </div>
                         <div class="chart-panel">
-                            <h3>🔥 Por Prioridade</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Por Prioridade</h3>
                             <div class="chart-content" id="dashChartPriority"></div>
                         </div>
                         <div class="chart-panel">
-                            <h3>📁 Por Tipo de Projeto</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Por Tipo de Projeto</h3>
                             <div class="chart-content" id="dashChartType"></div>
                         </div>
                     </div>
@@ -649,13 +649,13 @@
                     <div class="dashboard-grid">
                         <div class="panel">
                             <div class="panel-header">
-                                <h3>📝 Atividade Recente</h3>
+                                <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg>Atividade Recente</h3>
                             </div>
                             <div class="panel-body" id="recentActivity"></div>
                         </div>
                         <div class="panel">
                             <div class="panel-header">
-                                <h3>📈 Meu Progresso</h3>
+                                <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Meu Progresso</h3>
                             </div>
                             <div class="panel-body" id="meuProgresso"></div>
                         </div>
@@ -1308,19 +1308,19 @@
                     <div class="analytics-metrics" id="analyticsMetrics"></div>
                     <div class="analytics-charts">
                         <div class="analytics-panel">
-                            <h3>⏱️ Tempo Médio por Etapa</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tempo Médio por Etapa</h3>
                             <div id="chartTimeByStage"></div>
                         </div>
                         <div class="analytics-panel">
-                            <h3>📊 Demandas por Status</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4"/><path d="M13 17V8"/><path d="M18 17v-7"/></svg>Demandas por Status</h3>
                             <div id="chartByStatus"></div>
                         </div>
                         <div class="analytics-panel">
-                            <h3>👤 Produtividade por Usuário</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Produtividade por Usuário</h3>
                             <div id="chartByUser"></div>
                         </div>
                         <div class="analytics-panel">
-                            <h3>📅 Tendência Mensal</h3>
+                            <h3><svg class="panel-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Tendência Mensal</h3>
                             <div id="chartTrend"></div>
                         </div>
                     </div>
@@ -2960,7 +2960,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="login-fix.js"></script>
-    <script src="app_rev.js?v=5.70"></script>
+    <script src="app_rev.js?v=5.71"></script>
+    <script src="effects.js?v=1"></script>
     <!-- MODAL: USER ANALYTICS DETAILS -->
     <div class="modal-overlay" id="modalUserAnalytics">
         <div class="modal modal-xl" style="max-width: 800px;">

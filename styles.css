@@ -11413,3 +11413,112 @@ body.theme-light {
         font-size: 16px !important;
     }
 }
+
+
+/* =============================================
+   REPAGINADA — ACABAMENTO PROFISSIONAL (identity unchanged)
+   ============================================= */
+
+/* Welcome banner: official brand gradient (fixed hex: in the dark theme
+   --brand-gradient is green), slower and subtler movement */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #6161FF 0%, #a25ddc 35%, #c43eb0 55%, #a25ddc 75%, #6161FF 100%);
+    background-size: 260% 260%;
+    animation: banner-gradient-shift 16s ease-in-out infinite;
+}
+
+/* 3D tilt (driven by effects.js) + light glare that follows the mouse */
+html body .metric-card.fx-tilting {
+    transform: perspective(800px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-3px) !important;
+    transition: transform 0.12s ease-out, box-shadow 0.25s, border-color 0.25s !important;
+}
+
+html body .welcome-banner.fx-tilting {
+    transform: perspective(1600px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg));
+    transition: transform 0.12s ease-out;
+}
+
+.metric-card,
+.welcome-banner {
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metric-card::after,
+.welcome-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, 0.13), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.metric-card.fx-tilting::after,
+.welcome-banner.fx-tilting::after {
+    opacity: 1;
+}
+
+/* Panel titles with drawn icons instead of emojis */
+.panel-ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #8c8cff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-panel h3:has(.panel-ico),
+.panel-header h3:has(.panel-ico),
+.analytics-panel h3:has(.panel-ico) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Buttons respond to the press */
+.btn-primary:not(:disabled):active,
+.btn-secondary:not(:disabled):active,
+.btn-danger:not(:disabled):active,
+.btn-cancel:not(:disabled):active,
+.btn-create:active,
+.btn-create-alt:active,
+.btn-express:active,
+.btn-express-alt:active,
+.btn-google:active,
+.btn-today:active,
+.btn-nav:active,
+.scale-btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+}
+
+/* Visible keyboard focus (mouse clicks don't show it) */
+:focus-visible {
+    outline: 2px solid #8c8cff;
+    outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline-offset: 0;
+}
+
+/* Respect the device's "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
