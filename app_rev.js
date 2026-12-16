@@ -1038,7 +1038,7 @@ function showDailyReminder() {
             <span style="background:rgba(251,191,36,0.15);color:#fbbf24;font-weight:700;padding:2px 8px;border-radius:6px;">mural de avisos</span>!
         </p>
         <p style="margin:0 0 18px;color:var(--text-secondary);font-size:13px;">Tenha um excelente dia de trabalho! &#128640;</p>
-        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:10px 28px;border-radius:10px;border:none;background:var(--brand-primary, #6161FF);color:#fff;font-weight:600;font-size:14px;cursor:pointer;">Entendi!</button>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:10px 28px;border-radius:10px;border:none;background:#6161FF;color:#fff;font-weight:600;font-size:14px;cursor:pointer;">Entendi!</button>
     `;
     overlay.appendChild(box);
     document.body.appendChild(overlay);
@@ -2770,7 +2770,7 @@ function renderEquipeView() {
                 <div class="equipe-user-header" style="display:flex; align-items:center; gap:12px; margin-top:28px; margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
                     ${window.renderAvatar(user, 'user-avatar-sm', 'width:32px; height:32px; border-radius:50%; font-size:12px; font-weight:700; background:var(--primary); display:flex; align-items:center; justify-content:center; color:white;')}
                     <h3 style="margin:0; font-size:1.2em; font-weight:700; color:var(--text-color);">${user.nome} <span style="font-size:0.75em; color:var(--text-muted); font-weight:500;">(${user.dept || ''})</span></h3>
-                    <span style="background:rgba(97, 97, 255, 0.15); color:var(--brand-primary, #6161FF); padding:2px 10px; border-radius:12px; font-size:12px; font-weight:700; border:1px solid rgba(97, 97, 255, 0.3);">${tasks.length}</span>
+                    <span style="background:rgba(97, 97, 255, 0.15); color:#6161FF; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:700; border:1px solid rgba(97, 97, 255, 0.3);">${tasks.length}</span>
                 </div>
                 <div class="execution-grid">
                     ${tasks.map(t => createCardHTML(t)).join('')}
@@ -7996,7 +7996,7 @@ window._entregasLightboxRender = function () {
         const label = item.tipo === 'video' ? 'Abrir vídeo em nova aba' : 'Abrir arquivo em nova aba';
         content = `<div style="display:flex; flex-direction:column; align-items:center; gap:18px; color:#fff;">
             <div style="font-size:64px;">${icon}</div>
-            <a href="${item.url}" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:var(--brand-primary, #6161FF); padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">${label}</a>
+            <a href="${item.url}" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:#6161FF; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">${label}</a>
         </div>`;
     }
     const nav = items.length > 1 ? `
@@ -8102,7 +8102,7 @@ function renderRelatorioMensal() {
         const entregas = d.entregasUrl || (d.entregaUrl ? [d.entregaUrl] : []);
         const url = entregas[0];
         const extra = entregas.length - 1;
-        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:-4px; right:-4px; background:var(--brand-primary, #6161FF); color:#fff; font-size:9px; font-weight:800; border-radius:8px; padding:1px 5px; line-height:1.4; box-shadow:0 0 0 2px var(--surface-light, #1a1a2e);">+${extra}</span>` : '';
+        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:-4px; right:-4px; background:#6161FF; color:#fff; font-size:9px; font-weight:800; border-radius:8px; padding:1px 5px; line-height:1.4; box-shadow:0 0 0 2px var(--surface-light, #1a1a2e);">+${extra}</span>` : '';
 
         let inner;
         if (!url) {
@@ -8370,7 +8370,7 @@ window.exportarRelatorio = function(tipo) {
             }
         }
         const extra = entregas.length - 1;
-        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:2px; right:2px; background:var(--brand-primary, #6161FF); color:#fff; font-size:13px; font-weight:800; border-radius:10px; padding:2px 8px; line-height:1.4; box-shadow:0 0 0 2px #fff;">+${extra}</span>` : '';
+        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:2px; right:2px; background:#6161FF; color:#fff; font-size:13px; font-weight:800; border-radius:10px; padding:2px 8px; line-height:1.4; box-shadow:0 0 0 2px #fff;">+${extra}</span>` : '';
 
         let clickAttr = `style="position:relative; width:140px; height:140px;"`;
         if (url) {
@@ -8884,7 +8884,7 @@ window.exportarRelatorio = function(tipo) {
         var label = item.tipo === 'video' ? 'Abrir vídeo em nova aba' : 'Abrir arquivo em nova aba';
         content = '<div style="display:flex; flex-direction:column; align-items:center; gap:18px; color:#fff;">' +
           '<div style="font-size:64px;">' + icon + '</div>' +
-          '<a href="' + item.url + '" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:var(--brand-primary, #6161FF); padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">' + label + '</a>' +
+          '<a href="' + item.url + '" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:#6161FF; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">' + label + '</a>' +
           '</div>';
       }
       var nav = _lbGroup.length > 1 ?
@@ -9875,7 +9875,7 @@ function renderCustomTemplateCheckboxes() {
         <div class="form-group checkbox-group" style="padding: 10px; background: rgba(97, 97, 255,0.05); border-radius: 8px; border: 1px solid rgba(97, 97, 255,0.15); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
                 <input type="checkbox" class="custom-template-check" id="ctCheck_${idx}" data-tpl-index="${idx}" style="width: auto;">
-                <label for="ctCheck_${idx}" style="font-weight: 600; font-size: 13px; color: var(--brand-primary, #6161FF); cursor: pointer; flex: 1;">
+                <label for="ctCheck_${idx}" style="font-weight: 600; font-size: 13px; color: #6161FF; cursor: pointer; flex: 1;">
                     📋 ${tpl.name} <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(${tpl.items.length} itens)</span>
                 </label>
             </div>
@@ -10884,7 +10884,7 @@ window.abrirModalPerguntas = function(id) {
             
             <div style="display:flex; gap: 10px; margin-bottom: 20px;">
                 <input type="text" id="novaPerguntaInput" placeholder="Digite a nova pergunta..." style="flex:1; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; outline: none; font-size: 14px;">
-                <button onclick="window.salvarNovaPergunta('${f.id}')" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Adicionar</button>
+                <button onclick="window.salvarNovaPergunta('${f.id}')" style="background: #6161FF; color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Adicionar</button>
             </div>
 
             <div id="listaPerguntasContainer" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">
@@ -11216,8 +11216,8 @@ async function renderSuporteDashboard(fetchFull = true) {
             <button onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
             <div onclick="renomearCanalAtendimento('${c.id}')" title="Clique para renomear" style="font-weight: 700; font-size: 13px; margin-bottom: 20px; color: var(--text-color, #f0f0f5); margin-top: 10px; cursor: pointer; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${c.name || c.nome || c.id || 'Sem Nome'}</div>
             ${isGeral ? 
-                `<div style="font-size: 42px; font-weight: 900; color: var(--brand-primary, #6161FF); margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
-                `<div onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: var(--brand-primary, #6161FF); margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
+                `<div style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
+                `<div onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
                  <div style="display: flex; gap: 8px;">
                      <button onclick="atualizarValorSuporte('canal', '${c.id}', -1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
                      <button onclick="atualizarValorSuporte('canal', '${c.id}', 1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
@@ -11242,8 +11242,8 @@ async function renderSuporteDashboard(fetchFull = true) {
             </div>
             <div style="display: flex; align-items: center; gap: 20px;">
                 ${isGeral ? 
-                    `<span style="font-size: 26px; font-weight: 800; color: var(--brand-primary, #6161FF); min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
-                    `<span onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: var(--brand-primary, #6161FF); min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
+                    `<span style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
+                    `<span onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
                      <div style="display: flex; gap: 6px;">
                          <button onclick="atualizarValorSuporte('funil', '${f.id}', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
                          <button onclick="atualizarValorSuporte('funil', '${f.id}', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
@@ -11276,7 +11276,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                     <select id="suporteUserFilter" onchange="window.mudarSuporteUser(this.value)" style="background: var(--bg-body, #13131a); color: var(--text-color, #f0f0f5); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; outline: none; cursor: pointer; min-width: 200px;">
                         ${userOptions}
                     </select>
-                    <button onclick="window.abrirPainelRelatoriosSuporte()" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(97, 97, 255,0.25); transition: all 0.2s; margin-left: 4px;">
+                    <button onclick="window.abrirPainelRelatoriosSuporte()" style="background: #6161FF; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(97, 97, 255,0.25); transition: all 0.2s; margin-left: 4px;">
                         📊 Gerar Relatórios
                     </button>
                 </div>
@@ -11290,8 +11290,8 @@ async function renderSuporteDashboard(fetchFull = true) {
                             <span style="font-size: 28px;">📞</span> Canais de Atendimento
                         </h2>
                         <div style="background: rgba(97, 97, 255,0.1); border: 1px solid rgba(97, 97, 255,0.2); padding: 6px 14px; border-radius: 20px; display: flex; align-items:center; gap:8px;">
-                            <span style="font-size: 12px; font-weight: 700; color: var(--brand-primary, #6161FF); text-transform: uppercase;">Total da Visão Atual</span>
-                            <span style="font-size: 16px; font-weight: 900; color: var(--brand-primary, #6161FF);">${totalCanais}</span>
+                            <span style="font-size: 12px; font-weight: 700; color: #6161FF; text-transform: uppercase;">Total da Visão Atual</span>
+                            <span style="font-size: 16px; font-weight: 900; color: #6161FF;">${totalCanais}</span>
                         </div>
                     </div>
                     <button onclick="adicionarCanalAtendimento()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
@@ -11330,7 +11330,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                             <div style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 4px;">Somatório completo na visão atual selecionada</div>
                         </div>
                     </div>
-                    <div style="font-size: 46px; font-weight: 900; color: var(--brand-primary, #6161FF); text-shadow: 0 0 20px rgba(97, 97, 255,0.2); padding: 0 20px;">
+                    <div style="font-size: 46px; font-weight: 900; color: #6161FF; text-shadow: 0 0 20px rgba(97, 97, 255,0.2); padding: 0 20px;">
                         ${totalFunil}
                     </div>
                 </div>
@@ -11360,7 +11360,7 @@ window.abrirPainelRelatoriosSuporte = function() {
                     <label style="display:block; margin-bottom: 8px; color: var(--text-muted, #a1a1aa); font-weight: 600; font-size: 14px;">Mês Mapeado</label>
                     <input type="month" id="suporteReportMonth" style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; border-color: rgba(97, 97, 255,0.5);" value="${new Date().toISOString().substring(0,7)}">
                 </div>
-                <button onclick="window.gerarRelatorioSuporte()" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <button onclick="window.gerarRelatorioSuporte()" style="background: #6161FF; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
                     Gerar Relatório
                 </button>
                 <button onclick="window.baixarRelatorioSuporte()" style="background: var(--green, #00c875); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
