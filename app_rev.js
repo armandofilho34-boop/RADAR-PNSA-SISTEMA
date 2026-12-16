@@ -1033,12 +1033,12 @@ function showDailyReminder() {
         <h3 style="margin:0 0 6px;color:var(--text-color);font-size:20px;">${greeting}, ${firstName}!</h3>
         <p style="margin:0 0 10px;color:var(--text-secondary);font-size:14px;line-height:1.8;">
             Não se esqueça de verificar suas<br>
-            <span style="background:rgba(99,102,241,0.15);color:#818cf8;font-weight:700;padding:2px 8px;border-radius:6px;">notificações</span>,
+            <span style="background:rgba(97, 97, 255,0.15);color:#818cf8;font-weight:700;padding:2px 8px;border-radius:6px;">notificações</span>,
             <span style="background:rgba(34,197,94,0.15);color:#4ade80;font-weight:700;padding:2px 8px;border-radius:6px;">demandas</span> e o
             <span style="background:rgba(251,191,36,0.15);color:#fbbf24;font-weight:700;padding:2px 8px;border-radius:6px;">mural de avisos</span>!
         </p>
         <p style="margin:0 0 18px;color:var(--text-secondary);font-size:13px;">Tenha um excelente dia de trabalho! &#128640;</p>
-        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:10px 28px;border-radius:10px;border:none;background:var(--primary,#6366f1);color:#fff;font-weight:600;font-size:14px;cursor:pointer;">Entendi!</button>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:10px 28px;border-radius:10px;border:none;background:var(--brand-primary, #6161FF);color:#fff;font-weight:600;font-size:14px;cursor:pointer;">Entendi!</button>
     `;
     overlay.appendChild(box);
     document.body.appendChild(overlay);
@@ -1084,7 +1084,7 @@ function showSystemUpdates() {
     content.style.cssText = 'position:relative;z-index:2;display:flex;flex-direction:column;max-height:85vh;';
 
     content.innerHTML = `
-        <div style="font-size:48px;margin-bottom:16px;text-align:center;filter:drop-shadow(0 4px 10px rgba(99,102,241,0.3));">🚀</div>
+        <div style="font-size:48px;margin-bottom:16px;text-align:center;filter:drop-shadow(0 4px 10px rgba(97, 97, 255,0.3));">🚀</div>
         <h2 style="margin:0 0 8px;font-size:24px;font-weight:800;text-align:center;letter-spacing:-0.5px;background:linear-gradient(90deg, #a855f7, #6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;align-self:center;">Novidades no Radar PNSA!</h2>
         <p style="margin:0 0 24px;font-size:14px;color:#a1a1aa;text-align:center;font-weight:500;">Confira as últimas atualizações que implementamos para melhorar seu fluxo de trabalho:</p>
         
@@ -1212,7 +1212,7 @@ function showDificuldadeAlert() {
         <h2 style="margin:0 0 10px;font-size:23px;font-weight:900;text-align:center;letter-spacing:0.5px;color:#f87171;text-transform:uppercase;">Alteração no Radar!!!</h2>
         <p style="margin:0 0 22px;font-size:14px;color:#e4e4e7;text-align:center;font-weight:500;">Antes de continuar, leia com atenção — isso muda a forma como as demandas são criadas.</p>
 
-        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(239,68,68,0.25);border-radius:14px;padding:18px 20px;text-align:left;">
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(226, 68, 92,0.25);border-radius:14px;padding:18px 20px;text-align:left;">
             <div style="display:flex; gap:12px; align-items:flex-start;">
                 <span style="font-size:22px;">🎯</span>
                 <div>
@@ -2770,7 +2770,7 @@ function renderEquipeView() {
                 <div class="equipe-user-header" style="display:flex; align-items:center; gap:12px; margin-top:28px; margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
                     ${window.renderAvatar(user, 'user-avatar-sm', 'width:32px; height:32px; border-radius:50%; font-size:12px; font-weight:700; background:var(--primary); display:flex; align-items:center; justify-content:center; color:white;')}
                     <h3 style="margin:0; font-size:1.2em; font-weight:700; color:var(--text-color);">${user.nome} <span style="font-size:0.75em; color:var(--text-muted); font-weight:500;">(${user.dept || ''})</span></h3>
-                    <span style="background:rgba(99, 102, 241, 0.15); color:var(--primary, #6366f1); padding:2px 10px; border-radius:12px; font-size:12px; font-weight:700; border:1px solid rgba(99, 102, 241, 0.3);">${tasks.length}</span>
+                    <span style="background:rgba(97, 97, 255, 0.15); color:var(--brand-primary, #6161FF); padding:2px 10px; border-radius:12px; font-size:12px; font-weight:700; border:1px solid rgba(97, 97, 255, 0.3);">${tasks.length}</span>
                 </div>
                 <div class="execution-grid">
                     ${tasks.map(t => createCardHTML(t)).join('')}
@@ -5406,7 +5406,7 @@ function openDetail(id) {
                 }
                 return videoHtml;
             }).join('');
-            entregaExplicitaHtml = `<div class="detail-section" style="background: rgba(239, 68, 68, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2); margin-top: 15px;">
+            entregaExplicitaHtml = `<div class="detail-section" style="background: rgba(226, 68, 92, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(226, 68, 92, 0.2); margin-top: 15px;">
                 <h4 style="color: var(--video); margin-bottom: 15px;">🎥 Conteúdo Entregue (Vídeos)</h4>
                 <div style="display:flex; flex-direction:column; gap:8px;">${videosHtml}</div>
             </div>`;
@@ -5447,7 +5447,7 @@ function openDetail(id) {
         <div class="detail-tabs">
             <button class="detail-tab active" onclick="switchDetailTab('subtasks')"> ✓ Subtarefas (${subtasks.length})</button>
             <button class="detail-tab" onclick="switchDetailTab('comments')">💬 Comentários (${comments.length})</button>
-            <button class="detail-tab ${attachments.length > 0 ? 'has-attachments' : ''}" onclick="switchDetailTab('attachments')">${attachments.length > 0 ? `<span style="color: #ef4444; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">📎 Anexos <span class="tab-notif-badge">${attachments.length}</span></span>` : `📎 Anexos (${attachments.length})`}</button>
+            <button class="detail-tab ${attachments.length > 0 ? 'has-attachments' : ''}" onclick="switchDetailTab('attachments')">${attachments.length > 0 ? `<span style="color: var(--red, #e2445c); font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">📎 Anexos <span class="tab-notif-badge">${attachments.length}</span></span>` : `📎 Anexos (${attachments.length})`}</button>
         </div>
         
         <div class="detail-tab-content active" id="tabSubtasks">
@@ -6112,7 +6112,7 @@ function refresh() {
                     </div>
                 </div>
                 ${(currentUser?.role === 'coordinator' || isGlobalCoordinator() || currentDept === 'Inovação/TI') ? 
-                    `<button onclick="window.toggleGlobalIncident()" style="background: #fff; color: #ef4444; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">MARCAR COMO RESOLVIDO</button>` : ''}
+                    `<button onclick="window.toggleGlobalIncident()" style="background: #fff; color: var(--red, #e2445c); border: none; padding: 8px 16px; border-radius: 6px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">MARCAR COMO RESOLVIDO</button>` : ''}
             </div>`;
         if (btnIncident) {
             btnIncident.classList.add('active-alert');
@@ -7241,12 +7241,12 @@ window.renderUserAnalyticsDetail = function() {
     const metricsContainer = document.getElementById('uaMetrics');
     if (metricsContainer) {
         metricsContainer.innerHTML = `
-            <div class="analytics-metric" style="background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.15); border-radius: 10px; padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="analytics-metric" style="background: rgba(97, 97, 255, 0.05); border: 1px solid rgba(97, 97, 255, 0.15); border-radius: 10px; padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
                 <span class="metric-value" style="font-size: 32px; font-weight: 700; color: var(--primary); display: block;">${userDemands.length}</span>
                 <span class="metric-label" style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-top: 4px;">Demandas Aprovadas</span>
             </div>
-            <div class="analytics-metric" style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 10px; padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                <span class="metric-value" style="font-size: 32px; font-weight: 700; color: #10b981; display: block;">${totalFiles}</span>
+            <div class="analytics-metric" style="background: rgba(0, 200, 117, 0.05); border: 1px solid rgba(0, 200, 117, 0.15); border-radius: 10px; padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span class="metric-value" style="font-size: 32px; font-weight: 700; color: var(--green, #00c875); display: block;">${totalFiles}</span>
                 <span class="metric-label" style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-top: 4px;">Artes/Mídias Entregues</span>
             </div>
         `;
@@ -7996,7 +7996,7 @@ window._entregasLightboxRender = function () {
         const label = item.tipo === 'video' ? 'Abrir vídeo em nova aba' : 'Abrir arquivo em nova aba';
         content = `<div style="display:flex; flex-direction:column; align-items:center; gap:18px; color:#fff;">
             <div style="font-size:64px;">${icon}</div>
-            <a href="${item.url}" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:#6366f1; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">${label}</a>
+            <a href="${item.url}" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:var(--brand-primary, #6161FF); padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">${label}</a>
         </div>`;
     }
     const nav = items.length > 1 ? `
@@ -8102,11 +8102,11 @@ function renderRelatorioMensal() {
         const entregas = d.entregasUrl || (d.entregaUrl ? [d.entregaUrl] : []);
         const url = entregas[0];
         const extra = entregas.length - 1;
-        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:-4px; right:-4px; background:#6366f1; color:#fff; font-size:9px; font-weight:800; border-radius:8px; padding:1px 5px; line-height:1.4; box-shadow:0 0 0 2px var(--surface-light, #1a1a2e);">+${extra}</span>` : '';
+        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:-4px; right:-4px; background:var(--brand-primary, #6161FF); color:#fff; font-size:9px; font-weight:800; border-radius:8px; padding:1px 5px; line-height:1.4; box-shadow:0 0 0 2px var(--surface-light, #1a1a2e);">+${extra}</span>` : '';
 
         let inner;
         if (!url) {
-            inner = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(245,158,11,0.08); border-radius:8px; color:#f59e0b; font-size:18px;">⚡</div>`;
+            inner = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(253, 171, 61,0.08); border-radius:8px; color:var(--orange, #fdab3d); font-size:18px;">⚡</div>`;
         } else {
             const fileType = resolveEntregaFileType(d, url);
             const ytId = fileType === 'video' ? extractYouTubeId(url) : null;
@@ -8118,7 +8118,7 @@ function renderRelatorioMensal() {
                     <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.2);"><span style="color:#fff; font-size:12px;">▶</span></div>
                 </div>`;
             } else if (fileType === 'video') {
-                inner = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(239,68,68,0.08); border-radius:8px; color:#ef4444; font-size:18px;">🎥</div>`;
+                inner = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(226, 68, 92,0.08); border-radius:8px; color:var(--red, #e2445c); font-size:18px;">🎥</div>`;
             } else {
                 const ext = (url.split('.').pop() || '').split('?')[0].toUpperCase();
                 const icon = ext === 'PDF' ? '📄' : (ext === 'ZIP' || ext === 'RAR') ? '📦' : '📎';
@@ -8267,7 +8267,7 @@ function renderRelatorioMensal() {
                     <button onclick="exportarRelatorio('suporte')" style="${btnStyle} background:${supColor}22; color:${supColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Suporte</button>
                     <button onclick="exportarRelatorio('ti')" style="${btnStyle} background:${tiColor}22; color:${tiColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Inovação/TI</button>
                     <button onclick="exportarRelatorio('social')" style="${btnStyle} background:${smColor}22; color:${smColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Social Medias</button>
-                    <button onclick="exportarRelatorio('geral')" style="${btnStyle} background:rgba(99,102,241,0.15); color:#818cf8;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📄 Relatório Geral</button>
+                    <button onclick="exportarRelatorio('geral')" style="${btnStyle} background:rgba(97, 97, 255,0.15); color:#818cf8;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📄 Relatório Geral</button>
                 </div>
             </div>
             <p style="color:var(--text-muted); font-size:13px; margin:0 0 28px 32px;">Ponto rosa em cada item = Social Media que enviou a demanda</p>
@@ -8370,7 +8370,7 @@ window.exportarRelatorio = function(tipo) {
             }
         }
         const extra = entregas.length - 1;
-        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:2px; right:2px; background:#6366f1; color:#fff; font-size:13px; font-weight:800; border-radius:10px; padding:2px 8px; line-height:1.4; box-shadow:0 0 0 2px #fff;">+${extra}</span>` : '';
+        const extraBadge = extra > 0 ? `<span style="position:absolute; bottom:2px; right:2px; background:var(--brand-primary, #6161FF); color:#fff; font-size:13px; font-weight:800; border-radius:10px; padding:2px 8px; line-height:1.4; box-shadow:0 0 0 2px #fff;">+${extra}</span>` : '';
 
         let clickAttr = `style="position:relative; width:140px; height:140px;"`;
         if (url) {
@@ -8602,7 +8602,7 @@ window.exportarRelatorio = function(tipo) {
     // ---- Selo de variação vs. mês anterior (↑/↓ + %), usado nos resumos por departamento ----
     function trendBadge(current, previous) {
         if (previous === 0 && current === 0) return '';
-        if (previous === 0) return `<div style="font-size:10px; color:#10b981; font-weight:700; margin-top:6px;">▲ novo neste mês (mês anterior: 0)</div>`;
+        if (previous === 0) return `<div style="font-size:10px; color:var(--green, #00c875); font-weight:700; margin-top:6px;">▲ novo neste mês (mês anterior: 0)</div>`;
         const diff = current - previous;
         if (diff === 0) return `<div style="font-size:10px; color:#9ca3af; font-weight:600; margin-top:6px;">— igual ao mês anterior (${previous})</div>`;
         const color = diff > 0 ? '#10b981' : '#ef4444';
@@ -8884,7 +8884,7 @@ window.exportarRelatorio = function(tipo) {
         var label = item.tipo === 'video' ? 'Abrir vídeo em nova aba' : 'Abrir arquivo em nova aba';
         content = '<div style="display:flex; flex-direction:column; align-items:center; gap:18px; color:#fff;">' +
           '<div style="font-size:64px;">' + icon + '</div>' +
-          '<a href="' + item.url + '" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:#6366f1; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">' + label + '</a>' +
+          '<a href="' + item.url + '" target="_blank" onclick="event.stopPropagation();" style="color:#fff; background:var(--brand-primary, #6161FF); padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:700; font-size:14px;">' + label + '</a>' +
           '</div>';
       }
       var nav = _lbGroup.length > 1 ?
@@ -9872,10 +9872,10 @@ function renderCustomTemplateCheckboxes() {
     }
 
     container.innerHTML = templates.map((tpl, idx) => `
-        <div class="form-group checkbox-group" style="padding: 10px; background: rgba(99,102,241,0.05); border-radius: 8px; border: 1px solid rgba(99,102,241,0.15); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="form-group checkbox-group" style="padding: 10px; background: rgba(97, 97, 255,0.05); border-radius: 8px; border: 1px solid rgba(97, 97, 255,0.15); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
                 <input type="checkbox" class="custom-template-check" id="ctCheck_${idx}" data-tpl-index="${idx}" style="width: auto;">
-                <label for="ctCheck_${idx}" style="font-weight: 600; font-size: 13px; color: var(--primary, #6366f1); cursor: pointer; flex: 1;">
+                <label for="ctCheck_${idx}" style="font-weight: 600; font-size: 13px; color: var(--brand-primary, #6161FF); cursor: pointer; flex: 1;">
                     📋 ${tpl.name} <span style="font-weight: 400; color: var(--text-muted); font-size: 11px;">(${tpl.items.length} itens)</span>
                 </label>
             </div>
@@ -10829,7 +10829,7 @@ window.gerarHtmlListaPerguntas = function(f) {
     return f.perguntas.map((p, idx) => `
         <div style="display: flex; justify-content: space-between; align-items: flex-start; background: rgba(255,255,255,0.03); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
             <div style="color: var(--text-color, #f0f0f5); font-size: 13px; line-height: 1.4; padding-right: 10px; word-break: break-word;">${p}</div>
-            <button onclick="window.removerPergunta('${f.id}', ${idx})" title="Remover" style="background: rgba(239,68,68,0.1); border:none; color: #ef4444; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; flex-shrink: 0; transition: background 0.2s;">&times;</button>
+            <button onclick="window.removerPergunta('${f.id}', ${idx})" title="Remover" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; flex-shrink: 0; transition: background 0.2s;">&times;</button>
         </div>
     `).join('');
 }
@@ -10878,13 +10878,13 @@ window.abrirModalPerguntas = function(id) {
         <div style="background: var(--surface, #1e1e24); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 30px; border-radius: 16px; width: 550px; max-width: 90vw; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                 <h2 style="margin: 0; color: var(--text-color, #f0f0f5); font-size: 18px; display:flex; align-items:center; gap:8px;"><span>💬</span> Perguntas Frequentes</h2>
-                <button onclick="window.fecharModalPerguntas()" style="background: rgba(239,68,68,0.1); border: none; color: #ef4444; width: 32px; height: 32px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer;">&times;</button>
+                <button onclick="window.fecharModalPerguntas()" style="background: rgba(226, 68, 92,0.1); border: none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer;">&times;</button>
             </div>
             <p style="color: var(--text-muted, #a1a1aa); font-size: 13px; margin-top: 0; margin-bottom: 20px;">Categoria: <strong>${f.name}</strong></p>
             
             <div style="display:flex; gap: 10px; margin-bottom: 20px;">
                 <input type="text" id="novaPerguntaInput" placeholder="Digite a nova pergunta..." style="flex:1; padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; outline: none; font-size: 14px;">
-                <button onclick="window.salvarNovaPergunta('${f.id}')" style="background: var(--primary, #6366f1); color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Adicionar</button>
+                <button onclick="window.salvarNovaPergunta('${f.id}')" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Adicionar</button>
             </div>
 
             <div id="listaPerguntasContainer" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">
@@ -11114,7 +11114,7 @@ function renderIngressosPage() {
         let avisoDesatualizado = '';
         if (desatualizado) {
             const tempo = horasSemAtualizar === Infinity ? 'nunca atualizado' : horasSemAtualizar >= 48 ? `sem atualizar há ${Math.floor(horasSemAtualizar / 24)} dias` : `sem atualizar há ${Math.floor(horasSemAtualizar)} h`;
-            avisoDesatualizado = `<span style="background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.35); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; margin-left: 8px;">⚠️ ${tempo}</span>`;
+            avisoDesatualizado = `<span style="background: rgba(253, 171, 61,0.15); color: var(--orange, #fdab3d); border: 1px solid rgba(253, 171, 61,0.35); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; margin-left: 8px;">⚠️ ${tempo}</span>`;
         }
         let dataInfo = '';
         if (ev.data) {
@@ -11127,7 +11127,7 @@ function renderIngressosPage() {
         return `
             <div style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid ${corBorda}; padding: 20px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; ${fim ? 'opacity: 0.6;' : ''}">
                 <div style="display:flex; align-items:center; gap: 14px; min-width: 240px; flex: 1;">
-                    <button onclick="window.removerEventoIngressos('${idJs}')" title="Remover evento" style="background: rgba(239,68,68,0.1); border:none; color: #ef4444; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; flex-shrink: 0;">×</button>
+                    <button onclick="window.removerEventoIngressos('${idJs}')" title="Remover evento" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; flex-shrink: 0;">×</button>
                     <div style="flex: 1;">
                         <div onclick="window.editarEventoIngressos('${idJs}')" title="Clique para editar nome, data e meta" style="font-weight: 800; font-size: 17px; color: var(--text-color, #f0f0f5); cursor: pointer; display: inline-block; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${esc(ev.nome) || 'Sem nome'}</div>
                         ${dataInfo}
@@ -11139,7 +11139,7 @@ function renderIngressosPage() {
                     <div onclick="window.editarVendidosEvento('${idJs}')" title="Clique para atualizar o total" style="cursor: pointer; text-align: right; padding: 4px 12px; border-radius: 8px;" onmouseover="this.style.background='rgba(236,72,153,0.1)'" onmouseout="this.style.background='transparent'">
                         <div style="font-size: 40px; font-weight: 900; color: #ec4899; line-height: 1;">${vendidos}</div>
                         <div style="font-size: 12px; font-weight: 700; color: var(--text-muted, #a1a1aa); margin-top: 4px;">${meta > 0 ? `de ${meta} · ${pct}%` : 'vendidos'}</div>
-                        ${hoje !== null && hoje !== 0 ? `<div style="font-size: 12px; font-weight: 800; color: ${hoje > 0 ? '#22c55e' : '#ef4444'}; margin-top: 2px;">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}
+                        ${hoje !== null && hoje !== 0 ? `<div style="font-size: 12px; font-weight: 800; color: ${hoje > 0 ? '#22c55e' : 'var(--red, #e2445c)'}; margin-top: 2px;">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}
                     </div>
                     <div style="display:flex; flex-direction: column; gap: 6px;">
                         <button onclick="window.editarVendidosEvento('${idJs}')" style="background: #ec4899; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;">✏️ Atualizar total</button>
@@ -11213,13 +11213,13 @@ async function renderSuporteDashboard(fetchFull = true) {
         totalCanais += val;
         return `
         <div style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); text-align: center; flex: 1; min-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
-            <button onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(239,68,68,0.1); border:none; color: #ef4444; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
+            <button onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
             <div onclick="renomearCanalAtendimento('${c.id}')" title="Clique para renomear" style="font-weight: 700; font-size: 13px; margin-bottom: 20px; color: var(--text-color, #f0f0f5); margin-top: 10px; cursor: pointer; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${c.name || c.nome || c.id || 'Sem Nome'}</div>
             ${isGeral ? 
-                `<div style="font-size: 42px; font-weight: 900; color: var(--primary, #6366f1); margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
-                `<div onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: var(--primary, #6366f1); margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
+                `<div style="font-size: 42px; font-weight: 900; color: var(--brand-primary, #6161FF); margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
+                `<div onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: var(--brand-primary, #6161FF); margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
                  <div style="display: flex; gap: 8px;">
-                     <button onclick="atualizarValorSuporte('canal', '${c.id}', -1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.1); color: #ef4444; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
+                     <button onclick="atualizarValorSuporte('canal', '${c.id}', -1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
                      <button onclick="atualizarValorSuporte('canal', '${c.id}', 1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
                  </div>`
             }
@@ -11234,7 +11234,7 @@ async function renderSuporteDashboard(fetchFull = true) {
         return `
         <div style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; transition: transform 0.2s ease;">
             <div style="display:flex; align-items:center; gap: 14px;">
-                <button onclick="removerCategoriaFunil('${f.id}')" title="Remover" style="background: rgba(239,68,68,0.1); border:none; color: #ef4444; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center;">×</button>
+                <button onclick="removerCategoriaFunil('${f.id}')" title="Remover" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center;">×</button>
                 <div onclick="window.abrirModalPerguntas('${f.id}')" title="Perguntas Frequentes" style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
                     <span style="font-weight: 600; font-size: 16px; color: var(--text-color, #f0f0f5); border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${f.name || f.nome || f.id || 'Sem Nome'}</span>
                     <span style="font-size: 16px;">💬</span>
@@ -11242,10 +11242,10 @@ async function renderSuporteDashboard(fetchFull = true) {
             </div>
             <div style="display: flex; align-items: center; gap: 20px;">
                 ${isGeral ? 
-                    `<span style="font-size: 26px; font-weight: 800; color: var(--primary, #6366f1); min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
-                    `<span onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: var(--primary, #6366f1); min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
+                    `<span style="font-size: 26px; font-weight: 800; color: var(--brand-primary, #6161FF); min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
+                    `<span onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: var(--brand-primary, #6161FF); min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
                      <div style="display: flex; gap: 6px;">
-                         <button onclick="atualizarValorSuporte('funil', '${f.id}', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(239, 68, 68, 0.1); color: #ef4444; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
+                         <button onclick="atualizarValorSuporte('funil', '${f.id}', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
                          <button onclick="atualizarValorSuporte('funil', '${f.id}', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
                      </div>`
                 }
@@ -11276,7 +11276,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                     <select id="suporteUserFilter" onchange="window.mudarSuporteUser(this.value)" style="background: var(--bg-body, #13131a); color: var(--text-color, #f0f0f5); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; outline: none; cursor: pointer; min-width: 200px;">
                         ${userOptions}
                     </select>
-                    <button onclick="window.abrirPainelRelatoriosSuporte()" style="background: var(--primary, #6366f1); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s; margin-left: 4px;">
+                    <button onclick="window.abrirPainelRelatoriosSuporte()" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(97, 97, 255,0.25); transition: all 0.2s; margin-left: 4px;">
                         📊 Gerar Relatórios
                     </button>
                 </div>
@@ -11289,9 +11289,9 @@ async function renderSuporteDashboard(fetchFull = true) {
                         <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                             <span style="font-size: 28px;">📞</span> Canais de Atendimento
                         </h2>
-                        <div style="background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); padding: 6px 14px; border-radius: 20px; display: flex; align-items:center; gap:8px;">
-                            <span style="font-size: 12px; font-weight: 700; color: var(--primary, #6366f1); text-transform: uppercase;">Total da Visão Atual</span>
-                            <span style="font-size: 16px; font-weight: 900; color: var(--primary, #6366f1);">${totalCanais}</span>
+                        <div style="background: rgba(97, 97, 255,0.1); border: 1px solid rgba(97, 97, 255,0.2); padding: 6px 14px; border-radius: 20px; display: flex; align-items:center; gap:8px;">
+                            <span style="font-size: 12px; font-weight: 700; color: var(--brand-primary, #6161FF); text-transform: uppercase;">Total da Visão Atual</span>
+                            <span style="font-size: 16px; font-weight: 900; color: var(--brand-primary, #6161FF);">${totalCanais}</span>
                         </div>
                     </div>
                     <button onclick="adicionarCanalAtendimento()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
@@ -11330,7 +11330,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                             <div style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 4px;">Somatório completo na visão atual selecionada</div>
                         </div>
                     </div>
-                    <div style="font-size: 46px; font-weight: 900; color: var(--primary, #6366f1); text-shadow: 0 0 20px rgba(99,102,241,0.2); padding: 0 20px;">
+                    <div style="font-size: 46px; font-weight: 900; color: var(--brand-primary, #6161FF); text-shadow: 0 0 20px rgba(97, 97, 255,0.2); padding: 0 20px;">
                         ${totalFunil}
                     </div>
                 </div>
@@ -11352,18 +11352,18 @@ window.abrirPainelRelatoriosSuporte = function() {
         <div style="background: var(--surface, #1e1e24); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 40px; border-radius: 16px; width: 1000px; max-width: 95vw; height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
                 <h2 style="margin: 0; color: var(--text-color, #f0f0f5); font-size: 24px; display:flex; align-items:center; gap:10px;"><span>📊</span> ${window.currentSuporteView === 'disparos' ? 'Relatórios de Disparos de WhatsApp' : 'Relatórios Gerenciais de Suporte'}</h2>
-                <button onclick="document.getElementById('suporteModalRelatoriosOverlay').remove()" style="background: rgba(239,68,68,0.1); border: none; color: #ef4444; width: 36px; height: 36px; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; transition: background 0.2s;">&times;</button>
+                <button onclick="document.getElementById('suporteModalRelatoriosOverlay').remove()" style="background: rgba(226, 68, 92,0.1); border: none; color: var(--red, #e2445c); width: 36px; height: 36px; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; transition: background 0.2s;">&times;</button>
             </div>
             
             <div style="display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-end;">
                 <div style="flex: 1;">
                     <label style="display:block; margin-bottom: 8px; color: var(--text-muted, #a1a1aa); font-weight: 600; font-size: 14px;">Mês Mapeado</label>
-                    <input type="month" id="suporteReportMonth" style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; border-color: rgba(99,102,241,0.5);" value="${new Date().toISOString().substring(0,7)}">
+                    <input type="month" id="suporteReportMonth" style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; border-color: rgba(97, 97, 255,0.5);" value="${new Date().toISOString().substring(0,7)}">
                 </div>
-                <button onclick="window.gerarRelatorioSuporte()" style="background: var(--primary, #6366f1); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <button onclick="window.gerarRelatorioSuporte()" style="background: var(--brand-primary, #6161FF); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
                     Gerar Relatório
                 </button>
-                <button onclick="window.baixarRelatorioSuporte()" style="background: #10b981; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <button onclick="window.baixarRelatorioSuporte()" style="background: var(--green, #00c875); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
                     📥 Baixar PDF
                 </button>
             </div>
@@ -12012,7 +12012,7 @@ window.updateRecurrencePreview = function() {
     
     // 3. Gerar Datas Futuras
     if (!refDate) {
-        if (previewList) previewList.innerHTML = '<div style="color:#ef4444; font-size:13px; font-weight:500;">⚠️ Por favor, defina a data de entrega da primeira demanda acima para gerar as recorrências.</div>';
+        if (previewList) previewList.innerHTML = '<div style="color:var(--red, #e2445c); font-size:13px; font-weight:500;">⚠️ Por favor, defina a data de entrega da primeira demanda acima para gerar as recorrências.</div>';
         if (previewContainer) previewContainer.style.display = 'block';
         if (previewCount) previewCount.textContent = '0';
         return;
@@ -12056,11 +12056,11 @@ window.updateRecurrencePreview = function() {
                         <strong style="color:var(--text-color); margin-left:6px;">Demanda ${i + 2}</strong>
                     </div>
                     <div style="display:flex; gap:12px; align-items:center;">
-                        <span style="padding:2px 6px; background:rgba(99, 102, 241, 0.1); border:1px solid rgba(99, 102, 241, 0.2); border-radius:4px; font-size:11px; color:#8b5cf6;" title="Início da Produção">
+                        <span style="padding:2px 6px; background:rgba(97, 97, 255, 0.1); border:1px solid rgba(97, 97, 255, 0.2); border-radius:4px; font-size:11px; color:#8b5cf6;" title="Início da Produção">
                             🎬 Prod: ${startDayName}, ${fmtStart}
                         </span>
                         <span style="font-size:14px; color:var(--text-muted);">➔</span>
-                        <span style="padding:2px 6px; background:rgba(16, 185, 129, 0.15); border:1px solid rgba(16, 185, 129, 0.25); border-radius:4px; font-size:11px; color:#10b981; font-weight:600;" title="Prazo de Entrega">
+                        <span style="padding:2px 6px; background:rgba(0, 200, 117, 0.15); border:1px solid rgba(0, 200, 117, 0.25); border-radius:4px; font-size:11px; color:var(--green, #00c875); font-weight:600;" title="Prazo de Entrega">
                             📅 Entrega: ${deliveryDayName}, ${fmtEnd}
                         </span>
                     </div>
@@ -12755,7 +12755,7 @@ function filterGallery() {
                 `;
             } else {
                 previewHtml = `
-                    <div style="width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; background: rgba(239, 68, 68, 0.08); border-radius: 8px; color: #ef4444; font-size: 38px;">
+                    <div style="width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; background: rgba(226, 68, 92, 0.08); border-radius: 8px; color: var(--red, #e2445c); font-size: 38px;">
                         🎥
                     </div>
                 `;
@@ -12780,7 +12780,7 @@ function filterGallery() {
                 <div ${clickHandler} style="position: relative; overflow: hidden; border-radius: 8px; background: rgba(0,0,0,0.15);">
                     ${previewHtml}
                     <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; border-radius: 8px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
-                        <button class="btn-primary" style="padding: 6px 14px; font-size: 11.5px; border-radius: 6px; font-weight: 700; box-shadow: 0 4px 10px rgba(99,102,241,0.3);">📥 Abrir / Baixar</button>
+                        <button class="btn-primary" style="padding: 6px 14px; font-size: 11.5px; border-radius: 6px; font-weight: 700; box-shadow: 0 4px 10px rgba(97, 97, 255,0.3);">📥 Abrir / Baixar</button>
                     </div>
                 </div>
                 
@@ -13091,7 +13091,7 @@ function renderEditAssetsList() {
                     📤 Upload
                 </button>
             </div>
-            <button class="btn-danger" onclick="window.removeBrandHubAsset(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: #ef4444; color: white;">🗑️</button>
+            <button class="btn-danger" onclick="window.removeBrandHubAsset(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: var(--red, #e2445c); color: white;">🗑️</button>
         </div>
         `;
     }).join('');
@@ -13168,7 +13168,7 @@ function renderEditColorsList() {
                 <input type="color" class="bh-color-picker" data-index="${index}" value="${c.hex}" oninput="window.updateHexFromPicker(${index}, this.value)" style="width: 40px; height: 40px; border: none; border-radius: 6px; padding: 0; background: none; cursor: pointer;">
                 <input type="text" class="bh-color-hex" data-index="${index}" id="bhColorHex-${index}" value="${c.hex}" placeholder="#ffffff" oninput="window.updatePickerFromHex(${index}, this.value)" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-light); color: var(--text-color); outline: none; font-family: monospace;">
             </div>
-            <button class="btn-danger" onclick="window.removeBrandHubColor(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: #ef4444; color: white;">🗑️</button>
+            <button class="btn-danger" onclick="window.removeBrandHubColor(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: var(--red, #e2445c); color: white;">🗑️</button>
         </div>
         `;
     }).join('');
@@ -13188,7 +13188,7 @@ function renderEditLinksList() {
             <div style="flex: 2.5;">
                 <input type="text" class="bh-link-url" data-index="${index}" value="${l.url || ''}" placeholder="https://..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-light); color: var(--text-color); outline: none;">
             </div>
-            <button class="btn-danger" onclick="window.removeBrandHubLink(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: #ef4444; color: white;">🗑️</button>
+            <button class="btn-danger" onclick="window.removeBrandHubLink(${index})" style="padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: none; background: var(--red, #e2445c); color: white;">🗑️</button>
         </div>
         `;
     }).join('');
@@ -13490,7 +13490,7 @@ function renderImageConvQueue() {
             <div style="display: flex; align-items: center; gap: 6px;">
                 <button type="button" class="file-order-btn" onclick="window.moveImageInQueue(${index}, -1)" ${index === 0 ? 'disabled style="opacity: 0.3; cursor: default;"' : ''} title="Mover para Cima">↑</button>
                 <button type="button" class="file-order-btn" onclick="window.moveImageInQueue(${index}, 1)" ${index === imageConvQueue.length - 1 ? 'disabled style="opacity: 0.3; cursor: default;"' : ''} title="Mover para Baixo">↓</button>
-                <button type="button" class="file-order-btn" onclick="window.removeImageFromQueue(${item.id})" style="color: #ef4444; background: rgba(239, 68, 68, 0.1);" title="Remover">×</button>
+                <button type="button" class="file-order-btn" onclick="window.removeImageFromQueue(${item.id})" style="color: var(--red, #e2445c); background: rgba(226, 68, 92, 0.1);" title="Remover">×</button>
             </div>
         </div>
         `;
@@ -13759,7 +13759,7 @@ function renderUniversalCompressFileList() {
                 <span style="font-size: 12.5px; font-weight: 600; color: var(--text-color); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; flex: 1;" title="${file.name}">${file.name}</span>
                 <span style="font-size: 11px; color: var(--text-muted); font-weight: bold; white-space: nowrap; margin-left: 8px;">${formatBytes(file.size)}</span>
             </div>
-            <button type="button" class="file-order-btn" onclick="window.removeUniversalCompressFile(${index})" style="color: #ef4444; background: rgba(239, 68, 68, 0.1); border: none; padding: 2px 6px; font-size: 11px; margin-left: 8px;" title="Remover">×</button>
+            <button type="button" class="file-order-btn" onclick="window.removeUniversalCompressFile(${index})" style="color: var(--red, #e2445c); background: rgba(226, 68, 92, 0.1); border: none; padding: 2px 6px; font-size: 11px; margin-left: 8px;" title="Remover">×</button>
         </div>
         `;
     }).join('');
@@ -14388,7 +14388,7 @@ function renderPatrimonio() {
                 <div style="padding:10px 12px;">
                     <div style="font-weight:600; color: var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${patEsc(i.nome)}</div>
                     <div style="font-size:12px; color: var(--text-muted); margin-top:2px;">${patEsc(i.id)}${i.local ? ' · ' + patEsc(i.local) : ''}</div>
-                    ${patSituacao(i) === 'emprestado' && i.emprestimo ? `<div style="font-size:12px; margin-top:4px; color:${patAtrasado(i) ? '#ef4444' : '#3b82f6'}; font-weight:600;">${patAtrasado(i) ? '⚠️ Atrasado · ' : '📤 '}com ${patEsc(i.emprestimo.para)}</div>` : ''}
+                    ${patSituacao(i) === 'emprestado' && i.emprestimo ? `<div style="font-size:12px; margin-top:4px; color:${patAtrasado(i) ? 'var(--red, #e2445c)' : '#3b82f6'}; font-weight:600;">${patAtrasado(i) ? '⚠️ Atrasado · ' : '📤 '}com ${patEsc(i.emprestimo.para)}</div>` : ''}
                 </div>
             </div>`).join('');
     }
@@ -14664,7 +14664,7 @@ function patBlocoEmprestimo(item) {
         return `<div style="${caixa}">
             <div style="font-weight:600; color: var(--text-primary);">📤 Com ${patEsc(e.para)}</div>
             <div style="font-size:13px; color: var(--text-muted); margin-top:2px;">Desde ${patDataBR(e.desde)}${e.por ? ' · registrado por ' + patEsc(e.por) : ''}</div>
-            ${e.previsao ? `<div style="font-size:13px; margin-top:2px; color:${patAtrasado(item) ? '#ef4444' : 'var(--text-muted)'}; font-weight:${patAtrasado(item) ? '700' : '400'};">${patAtrasado(item) ? '⚠️ Devolução atrasada! Prevista para ' : 'Devolução prevista: '}${patDataBR(e.previsao)}</div>` : ''}
+            ${e.previsao ? `<div style="font-size:13px; margin-top:2px; color:${patAtrasado(item) ? 'var(--red, #e2445c)' : 'var(--text-muted)'}; font-weight:${patAtrasado(item) ? '700' : '400'};">${patAtrasado(item) ? '⚠️ Devolução atrasada! Prevista para ' : 'Devolução prevista: '}${patDataBR(e.previsao)}</div>` : ''}
             <button class="btn-success" onclick="patDevolver('${patEsc(item.id)}')" style="margin-top:10px; width:100%; padding:10px; border-radius:8px; font-weight:600;">📥 Registrar devolução</button>
         </div>`;
     }
@@ -15046,7 +15046,7 @@ function patConfRender() {
     const linha = (i, extra) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--border-default); font-size:13px; color: var(--text-primary);"><span><b>${patEsc(i.id)}</b> · ${patEsc(i.nome)}</span>${extra || ''}</div>`;
     let html = '';
     if (faltando.length) {
-        html += `<div style="font-weight:700; margin-top:6px; color:#ef4444;">❓ Faltando (${faltando.length})</div>` +
+        html += `<div style="font-weight:700; margin-top:6px; color:var(--red, #e2445c);">❓ Faltando (${faltando.length})</div>` +
             faltando.map(id => linha(porId(id), `<button class="btn-secondary" onclick="patConfMarcarManual('${patEsc(id)}')" title="Use se a etiqueta estiver danificada" style="padding:4px 8px; border-radius:6px; font-size:12px; white-space:nowrap;">Marcar</button>`)).join('');
     }
     if (patConf.foraDoLugar.size) {
@@ -15104,7 +15104,7 @@ function patConfMostrarResultado(conf, faltando, rotulo) {
         <div style="text-align:center; font-size:40px;">${faltando.length ? '⚠️' : '🎉'}</div>
         <div style="text-align:center; font-weight:700; font-size:16px; color: var(--text-primary);">${patEsc(rotulo)}</div>
         <div style="text-align:center; color: var(--text-muted); margin:4px 0 12px;">${conf.encontrados.size} de ${conf.esperados.length} encontrados${conf.foraDoLugar.size ? ` · ${conf.foraDoLugar.size} de outro local` : ''}</div>
-        ${faltando.length ? `<div style="font-weight:700; color:#ef4444; margin-bottom:4px;">❓ Não encontrados (${faltando.length})</div>
+        ${faltando.length ? `<div style="font-weight:700; color:var(--red, #e2445c); margin-bottom:4px;">❓ Não encontrados (${faltando.length})</div>
             <div style="max-height:220px; overflow-y:auto;">${faltando.map(id => `<div style="padding:6px 0; border-top:1px solid var(--border-default); font-size:13px; color: var(--text-primary);"><b>${patEsc(id)}</b> · ${patEsc(porId(id).nome)}${porId(id).local ? ' · ' + patEsc(porId(id).local) : ''}</div>`).join('')}</div>
             <button class="btn-secondary" onclick="patExportar('csv', window._patConfFaltando, 'patrimonio-nao-encontrados')" style="width:100%; margin-top:10px; padding:10px; border-radius:8px; font-weight:600;">📊 Baixar lista dos não encontrados (Excel)</button>`
         : '<div style="text-align:center; color:#22c55e; font-weight:600;">Tudo no lugar!</div>'}
