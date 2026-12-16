@@ -471,3 +471,323 @@ html body .mural-card.fx-tilting::after,
 html body #patGrid > div.fx-tilting::after {
     opacity: 1;
 }
+
+/* =========================================================================
+   Phase 2 — components
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   KANBAN — calm columns, cards with a clear reading order:
+   title > tags > progress > date/people; timer and attachments secondary
+   ------------------------------------------------------------------------- */
+.kanban-column-header.a-fazer,
+.kanban-column-header.waiting { --col: #f59e0b; }
+.kanban-column-header.fazendo,
+.kanban-column-header.exec { --col: #3b82f6; }
+.kanban-column-header.aprovacao,
+.kanban-column-header.review { --col: #8b5cf6; }
+.kanban-column-header.alteracao { --col: #ef4444; }
+.kanban-column-header.aprovado,
+.kanban-column-header.done { --col: #10b981; }
+
+html body .kanban-column {
+    background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-lg);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+html body .kanban-column:hover {
+    transform: none;
+    border-color: var(--pro-line-2);
+    box-shadow: none;
+}
+
+html body .kanban-column-header {
+    padding: 14px 16px 12px;
+}
+
+html body .kanban-column-header::after {
+    height: 1px;
+    left: 16px;
+    right: 16px;
+    opacity: 1;
+    box-shadow: none;
+    background: var(--pro-line-1);
+}
+
+/* Status dot instead of emoji */
+html body .kanban-column-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    gap: 9px;
+}
+
+html body .kanban-column-title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--col, var(--text-muted));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--col, var(--text-muted)) 22%, transparent);
+}
+
+html body .kanban-column-count {
+    padding: 2px 8px;
+    min-width: 24px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--pro-tint-2);
+    border: 1px solid var(--pro-line-1);
+    backdrop-filter: none;
+}
+
+html body .kanban-cards {
+    padding: 8px 10px 14px;
+    gap: 8px;
+}
+
+html body .kanban-card {
+    background: color-mix(in srgb, var(--text-primary) 4.5%, var(--bg-surface));
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-md);
+    padding: 13px 14px 12px 16px;
+    box-shadow: var(--pro-shadow-1);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+html body .kanban-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--pro-line-2);
+    box-shadow: var(--pro-shadow-2) !important;
+}
+
+html body .kanban-card-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.008em;
+}
+
+html body .kanban-card-meta {
+    gap: 6px;
+    margin-top: 2px;
+}
+
+html body .kanban-card-type,
+html body .kanban-card-dept {
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+}
+
+/* Attachments: neutral (red read as an error) */
+html body .card-attachment-badge {
+    background: var(--pro-tint-2) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    box-shadow: none !important;
+    font-weight: 500 !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+    padding: 1px 6px !important;
+    animation: none !important;
+}
+
+/* Timer: secondary information, not a headline */
+html body .kanban-card .timer-controls {
+    margin-top: 6px;
+}
+
+html body .kanban-card .timer-display {
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0 !important;
+    text-shadow: none !important;
+    background: none !important;
+}
+
+html body .kanban-card .timer-display.running {
+    color: var(--accent) !important;
+}
+
+html body .kanban-card-footer {
+    border-top: 1px solid var(--pro-line-1);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+html body .kanban-card-avatar {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-primary) 4.5%, var(--bg-surface));
+}
+
+/* Empty column: a clear drop area instead of grey italic text */
+html body .kanban-empty {
+    margin: 4px 2px;
+    padding: 22px 12px;
+    border: 1px dashed var(--pro-line-2);
+    border-radius: var(--pro-r-md);
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    opacity: 1;
+    text-align: center;
+}
+
+/* -------------------------------------------------------------------------
+   STATUS & PRIORITY TAGS — one pill style with a dot, sentence case.
+   Also fixes missing colors: getStatusClass() returns a-fazer/fazendo/
+   aprovacao/alteracao/aprovado, and priority classes come with accents
+   (crítico, média) — neither had colors before.
+   ------------------------------------------------------------------------- */
+html body .status-tag,
+html body .status-badge,
+html body .priority-badge {
+    --tag: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    line-height: 1.4;
+    color: var(--tag);
+    background: color-mix(in srgb, var(--tag) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tag) 22%, transparent);
+    box-shadow: none;
+}
+
+html body .status-tag::before,
+html body .status-badge::before,
+html body .priority-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+/* Status */
+html body :is(.status-tag, .status-badge):is(.a-fazer, .waiting) { --tag: #f59e0b; }
+html body :is(.status-tag, .status-badge):is(.fazendo, .exec) { --tag: #3b82f6; }
+html body :is(.status-tag, .status-badge):is(.aprovacao, .review) { --tag: #a78bfa; }
+html body :is(.status-tag, .status-badge):is(.alteracao, .change) { --tag: #f87171; }
+html body :is(.status-tag, .status-badge):is(.aprovado, .done) { --tag: #10b981; }
+
+/* Priority (same hues the app already uses) */
+html body .priority-badge:is(.crítico, .critico) { --tag: #e2445c; }
+html body .priority-badge.urgente { --tag: #ff8c42; }
+html body .priority-badge.alta { --tag: #ff6b6b; }
+html body .priority-badge:is(.média, .media) { --tag: #22c55e; }
+html body .priority-badge.normal { --tag: #4ecdc4; }
+html body .priority-badge.baixa { --tag: #94a3b8; }
+
+/* -------------------------------------------------------------------------
+   TABLES — quiet header, readable rows, soft hover
+   ------------------------------------------------------------------------- */
+html body .table-wrapper {
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-lg);
+    box-shadow: var(--pro-shadow-1);
+}
+
+html body table.table {
+    border-radius: 0;
+    background: transparent;
+}
+
+html body table.table thead {
+    background: var(--pro-tint-1);
+}
+
+html body .table-th {
+    padding: 11px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--pro-line-2);
+    white-space: nowrap;
+}
+
+html body .table-td {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+html body tr.table-row {
+    border-bottom: 1px solid var(--pro-line-1);
+    transition: background-color 0.12s ease;
+}
+
+html body tr.table-row:last-child {
+    border-bottom: none;
+}
+
+html body .table-row:hover,
+html body tr.table-row:hover {
+    background: var(--pro-tint-1);
+}
+
+html body .table-row .task-name {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* -------------------------------------------------------------------------
+   PAGE HEADERS — one pattern on every screen: title + short description
+   (many titles carry inline sizes, hence !important)
+   ------------------------------------------------------------------------- */
+html body .content .header-tools > div > h2,
+html body .content .header-tools > h2,
+html body #view-users .view-header h2,
+html body .analytics-header h2,
+html body .templates-header h2,
+html body .workload-header h2,
+html body #view-patrimonio > div:first-child h2 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.25;
+    color: var(--text-primary) !important;
+    margin-bottom: 4px;
+}
+
+html body .content .header-tools > div > p,
+html body .templates-subtitle,
+html body .workload-subtitle,
+html body #view-patrimonio > div:first-child p {
+    font-size: 13.5px !important;
+    color: var(--text-muted) !important;
+    line-height: 1.5;
+    max-width: 70ch;
+}
+
+/* -------------------------------------------------------------------------
+   EMPTY STATES — a framed, calm message instead of loose grey text
+   ------------------------------------------------------------------------- */
+html body .empty-message {
+    margin: 8px;
+    padding: 28px 16px;
+    border: 1px dashed var(--pro-line-2);
+    border-radius: var(--pro-r-md);
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
