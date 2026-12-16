@@ -86,45 +86,7 @@
     --metric-gradient-end: #b3b3b3;
 }
 
-/* LIGHT MODE OVERRIDES */
-@media (prefers-color-scheme: light) {
-    :root {
-        /* Base Colors — Pure White */
-        --bg-base: #ffffff;
-        --bg-surface: #ffffff;
-        --bg-elevated: #ffffff;
-        --bg-hover: #f5f5f5;
-        --bg-active: #ebebeb;
-
-        /* Borders */
-        --border-subtle: #e0e0e0;
-        --border-default: #e0e0e0;
-        --border-strong: #cccccc;
-
-        /* Text */
-        --text-primary: #1a1d26;
-        --text-secondary: #555566;
-        --text-muted: #888899;
-        --text-dim: #999999;
-        --text-body: #333344;
-        --text-heading: #111318;
-
-        /* Glass Variables (Light Mode) */
-        --bg-glass-sidebar: rgba(30, 31, 46, 0.95);
-        --border-glass-sidebar: transparent;
-        --bg-glass-modal: #ffffff;
-        --bg-glass-panel: #ffffff;
-        --border-glass-panel: #e0e0e0;
-
-        --metric-gradient-start: #111318;
-        --metric-gradient-end: #555566;
-
-        /* Shadows — none */
-        --shadow-sm: none;
-        --shadow-md: none;
-        --shadow-lg: none;
-    }
-}
+/* LIGHT THEME — only when chosen in the Radar theme menu (not the OS setting) */
 
 /* MANUAL LIGHT THEME OVERRIDE (For Toggle) */
 body.theme-light {
