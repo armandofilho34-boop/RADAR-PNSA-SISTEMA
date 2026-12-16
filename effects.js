@@ -129,3 +129,33 @@
         init();
     }
 })();
+
+/* ---------------------------------------------------------------------------
+   Sidebar counters: hide the badge while its count is 0 (visual only; the
+   number keeps being written by the system exactly as before).
+   --------------------------------------------------------------------------- */
+(function () {
+    'use strict';
+
+    var BADGE_IDS = ['badgeRequests', 'badgeReview', 'badgeTasks'];
+
+    function sync(el) {
+        el.classList.toggle('fx-zero', el.textContent.trim() === '0');
+    }
+
+    function init() {
+        BADGE_IDS.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            sync(el);
+            new MutationObserver(function () { sync(el); })
+                .observe(el, { childList: true, characterData: true, subtree: true });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

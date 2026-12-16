@@ -870,3 +870,93 @@ html body .welcome-banner::before {
         animation: none;
     }
 }
+
+/* =========================================================================
+   FASE 4 — ACABAMENTO CORPORATIVO
+   ========================================================================= */
+
+/* Welcome banner: compact and less saturated (same brand gradient under a
+   deep tint), so it reads as a header strip, not a hero */
+html body .welcome-banner {
+    padding: 18px 26px;
+    margin-bottom: 20px;
+    background:
+        linear-gradient(rgba(16, 14, 38, 0.32), rgba(16, 14, 38, 0.32)),
+        linear-gradient(135deg, #6161FF 0%, #a25ddc 35%, #c43eb0 55%, #a25ddc 75%, #6161FF 100%);
+    background-size: 100% 100%, 260% 260%;
+    box-shadow: 0 12px 28px -18px rgba(97, 97, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html body .welcome-text h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 2px;
+}
+
+html body .welcome-text p {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+html body .welcome-banner::before {
+    opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    html body .welcome-banner {
+        padding: 16px 18px;
+    }
+
+    html body .welcome-text h2 {
+        font-size: 18px;
+    }
+}
+
+/* Sidebar counters: hidden while zero (class set by effects.js) */
+html body .sidebar .badge.fx-zero {
+    display: none !important;
+}
+
+/* Loading skeleton: dashboard panels are empty until the system renders
+   them, so :empty shows placeholder bars with a soft shimmer meanwhile */
+html body #dashChartStatus:empty,
+html body #dashChartPriority:empty,
+html body #dashChartType:empty,
+html body #recentActivity:empty,
+html body #meuProgresso:empty {
+    --sk: color-mix(in srgb, var(--text-primary) 7%, transparent);
+    min-height: 150px;
+    margin: 4px 0;
+    border-radius: var(--pro-r-sm);
+    background:
+        linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--text-primary) 6%, transparent) 50%, transparent 70%),
+        linear-gradient(var(--sk) 0 0) 0 8px / 38% 10px,
+        linear-gradient(var(--sk) 0 0) 0 30px / 86% 12px,
+        linear-gradient(var(--sk) 0 0) 0 66px / 30% 10px,
+        linear-gradient(var(--sk) 0 0) 0 88px / 64% 12px,
+        linear-gradient(var(--sk) 0 0) 0 124px / 46% 10px;
+    background-size: 220% 100%, 38% 10px, 86% 12px, 30% 10px, 64% 12px, 46% 10px;
+    background-repeat: no-repeat;
+    animation: pro-skeleton 1.4s ease-in-out infinite;
+}
+
+html body #recentActivity:empty,
+html body #meuProgresso:empty {
+    margin: 14px 20px;
+}
+
+@keyframes pro-skeleton {
+    from { background-position: 130% 0, 0 8px, 0 30px, 0 66px, 0 88px, 0 124px; }
+    to { background-position: -30% 0, 0 8px, 0 30px, 0 66px, 0 88px, 0 124px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body #dashChartStatus:empty,
+    html body #dashChartPriority:empty,
+    html body #dashChartType:empty,
+    html body #recentActivity:empty,
+    html body #meuProgresso:empty {
+        animation: none;
+    }
+}
