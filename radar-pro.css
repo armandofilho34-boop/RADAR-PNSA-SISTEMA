@@ -1211,3 +1211,283 @@ html body .status-badge,
 html body .priority-badge {
     border-radius: var(--pro-r-sm) !important;
 }
+
+/* =========================================================================
+   FORMULARIO DE SOLICITACAO DE DEMANDA (#modalCreate)
+   Only the first section sits inside .modal-body; the others are direct
+   children of the form. The form becomes the scroll area, every section
+   gets the same padding, the header stays on top and the footer sticks to
+   the bottom.
+   ========================================================================= */
+html body #modalCreate .modal {
+    display: flex;
+    flex-direction: column;
+    max-height: min(92vh, 980px);
+    overflow: hidden;
+    max-width: 820px;
+}
+
+html body #modalCreate .modal-header {
+    flex-shrink: 0;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--pro-line-1);
+}
+
+html body #modalCreate .modal-header-brand h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 3px;
+}
+
+html body #modalCreate .modal-header-brand p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+html body #modalCreate #appModalLogo {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: var(--pro-r-sm) !important;
+}
+
+html body #formCreate {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+html body #formCreate > .modal-body {
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+}
+
+/* Sections: same inner padding, separated by a hairline */
+html body #formCreate .form-section {
+    margin: 0;
+    padding: 24px 28px 8px;
+    border-bottom: 1px solid var(--pro-line-1);
+}
+
+html body #formCreate .form-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin: 0 0 18px;
+}
+
+html body #formCreate .form-section h4 .fx-ico {
+    width: 17px;
+    height: 17px;
+    color: #8c8cff;
+}
+
+/* Sections with their own tinted box (recurrence) keep it, aligned */
+html body #formCreate #sectionRepeticao {
+    margin: 16px 28px !important;
+    padding: 20px !important;
+    border-radius: var(--pro-r-md) !important;
+    border: 1px solid var(--pro-line-2) !important;
+    background: var(--pro-tint-1) !important;
+}
+
+/* Labels: sentence case, calm weight */
+html body #formCreate .form-group label {
+    font-size: 12.5px;
+    font-weight: 550;
+    color: var(--text-secondary);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 7px;
+}
+
+html body #formCreate .form-group .req {
+    color: #e2445c;
+    margin-left: 1px;
+}
+
+html body #formCreate .form-row {
+    gap: 14px 16px;
+}
+
+html body #formCreate .form-group {
+    margin-bottom: 16px;
+}
+
+/* Fields */
+html body #formCreate .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body #formCreate .form-group select,
+html body #formCreate .form-group textarea {
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+    border: 1px solid var(--pro-line-2);
+    border-radius: var(--pro-r-sm);
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+html body #formCreate .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html body #formCreate .form-group select:not([multiple]) {
+    height: 42px;
+    padding: 0 12px;
+}
+
+html body #formCreate .form-group textarea {
+    padding: 10px 12px;
+    line-height: 1.5;
+}
+
+html body #formCreate .form-group input:hover,
+html body #formCreate .form-group select:hover,
+html body #formCreate .form-group textarea:hover {
+    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+}
+
+html body #formCreate .form-group input::placeholder,
+html body #formCreate .form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+/* Multi-select (Responsavel): readable list with roomy options */
+html body #formCreate select[multiple] {
+    padding: 6px;
+    min-height: 92px !important;
+}
+
+html body #formCreate select[multiple] option {
+    padding: 6px 8px;
+    border-radius: 4px;
+}
+
+/* Checkbox rows: a quiet bordered row */
+html body #formCreate .form-group.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px !important;
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-sm) !important;
+    background: var(--pro-tint-1) !important;
+}
+
+html body #formCreate .form-group.checkbox-group label {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-body, var(--text-secondary));
+}
+
+/* Footer: always visible at the bottom of the window */
+html body #formCreate .modal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 28px;
+    margin: 0;
+    border-top: 1px solid var(--pro-line-1);
+    background: var(--bg-surface, #1a1a1a);
+}
+
+html body #formCreate .modal-footer .btn-cancel {
+    margin-right: auto;
+}
+
+/* Phones: the window is a bottom sheet; tighter side padding */
+@media (max-width: 600px) {
+    html body #modalCreate .modal {
+        max-height: 92dvh;
+    }
+
+    html body #modalCreate .modal-header,
+    html body #formCreate .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    html body #formCreate .form-section {
+        padding: 20px 18px 6px;
+    }
+
+    html body #formCreate #sectionRepeticao {
+        margin: 14px 18px !important;
+    }
+
+    html body #formCreate .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    html body #formCreate .modal-footer .btn-primary {
+        flex: 1 1 100%;
+        order: -1;
+    }
+}
+
+html body #formCreate select,
+html body #formCreate select option {
+    font-weight: 400 !important;
+}
+
+@media (max-width: 600px) {
+    html body #formCreate .form-row {
+        gap: 0;
+    }
+}
+
+/* Empty required selects read as a placeholder (grey), like the inputs */
+html body #formCreate select:required:invalid {
+    color: var(--text-muted);
+}
+
+html body #formCreate select option {
+    color: var(--text-primary);
+    background: var(--bg-surface, #1a1a1a);
+}
+
+/* Sections nested inside another section: no double padding or line */
+html body #formCreate .form-section .form-section {
+    padding: 20px 0 4px;
+    margin: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--pro-line-1);
+}
+
+/* File picker: a quiet button instead of the native grey one */
+html body #formCreate input[type="file"] {
+    height: auto !important;
+    padding: 8px !important;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+html body #formCreate input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: 1px solid var(--pro-line-2);
+    border-radius: var(--pro-r-sm);
+    background: var(--pro-tint-2);
+    color: var(--text-primary);
+    font: 600 13px/1 inherit;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+html body #formCreate input[type="file"]::file-selector-button:hover {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+html body #formCreate input[type="date"]:required:invalid {
+    color: var(--text-muted);
+}

@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="premium-design.css">
-    <link rel="stylesheet" href="radar-pro.css?v=8">
+    <link rel="stylesheet" href="radar-pro.css?v=10">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -1970,20 +1970,20 @@
                 <div class="modal-body">
                     <!-- 1. Dados Gerais -->
                     <div class="form-section">
-                        <h4>📋 Dados Gerais</h4>
+                        <h4>📋 Dados gerais</h4>
                         <div class="form-group">
-                            <label>NOME DA DEMANDA <span class="req">*</span></label>
+                            <label>Nome da demanda <span class="req">*</span></label>
                             <input type="text" id="cNome" required placeholder="Ex.: [Evento] Bazar de Páscoa">
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>SOLICITANTE <span class="req">*</span></label>
+                                <label>Solicitante <span class="req">*</span></label>
                                 <select id="cSolicitante" required>
                                     <option value="">Selecione...</option>
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>RESPONSÁVEL <span class="req">*</span></label>
+                                <label>Responsável <span class="req">*</span></label>
                                 <select id="cResponsavel" multiple style="height: auto; min-height: 80px;">
                                 </select>
                             </div>
@@ -1994,7 +1994,7 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>TIPO DE PROJETO <span class="req">*</span></label>
+                                <label>Tipo de projeto <span class="req">*</span></label>
                                 <select id="cTipoProjeto" required onchange="onTipoProjetoChange()">
                                     <option value="">Selecione...</option>
                                     <option value="Design Gráfico">Design Gráfico</option>
@@ -2006,7 +2006,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>PRIORIDADE <span class="req">*</span></label>
+                                <label>Prioridade <span class="req">*</span></label>
                                 <select id="cPrioridade" required>
                                     <option value="">Selecione...</option>
                                     <option value="Crítico">Crítico ⚠️</option>
@@ -2018,7 +2018,7 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group" style="grid-column: 1 / -1;">
-                                <label>DIFICULDADE DA DEMANDA <span class="req">*</span></label>
+                                <label>Dificuldade da demanda <span class="req">*</span></label>
                                 <select id="cDificuldade" required>
                                     <option value="">Selecione...</option>
                                     <option value="Simples">Simples</option>
@@ -2032,11 +2032,11 @@
 
                 <!-- 2. Tipos Específicos -->
                 <div id="sectionSubType" class="form-section conditional-section" style="display:none;">
-                    <h4 id="subTypeTitle">📦 Tipo de Demanda</h4>
+                    <h4 id="subTypeTitle">📦 Tipo de demanda</h4>
 
                     <div id="groupDesign" class="sub-type-group" style="display:none;">
                         <div class="form-group">
-                            <label>TIPO DE DEMANDA DESIGN</label>
+                            <label>Tipo de demanda (Design)</label>
                             <select id="cTipoDesign" onchange="handleSubTypeChange('Design')">
                                 <option value="">Selecione...</option>
                                 <option value="EVENTOS">EVENTOS</option>
@@ -2048,7 +2048,7 @@
                     </div>
                     <div id="groupVideo" class="sub-type-group" style="display:none;">
                         <div class="form-group">
-                            <label>TIPO DE DEMANDA VIDEOMAKER</label>
+                            <label>Tipo de demanda (Videomaker)</label>
                             <select id="cTipoVideo" onchange="handleSubTypeChange('Video')">
                                 <option value="">Selecione...</option>
                                 <option value="EVENTOS">EVENTOS</option>
@@ -2060,7 +2060,7 @@
                     </div>
                     <div id="groupSocial" class="sub-type-group" style="display:none;">
                         <div class="form-group">
-                            <label>TIPO DE DEMANDA SOCIAL MEDIA</label>
+                            <label>Tipo de demanda (Social Media)</label>
                             <select id="cTipoSocial" onchange="handleSubTypeChange('Social')">
                                 <option value="">Selecione...</option>
                                 <option value="EVENTOS">EVENTOS</option>
@@ -2072,7 +2072,7 @@
                     </div>
                     <div id="groupTI" class="sub-type-group" style="display:none;">
                         <div class="form-group">
-                            <label>TIPO DE DEMANDA TI</label>
+                            <label>Tipo de demanda (TI)</label>
                             <select id="cTipoTI" onchange="handleSubTypeChange('TI')">
                                 <option value="">Selecione...</option>
                                 <option value="EVENTOS">EVENTOS</option>
@@ -2086,24 +2086,24 @@
 
                 <!-- 3. Detalhes de Eventos -->
                 <div id="sectionEventDetails" class="form-section conditional-section" style="display:none;">
-                    <h4>🎉 Detalhes do Evento</h4>
+                    <h4>🎉 Detalhes do evento</h4>
 
                     <div id="fieldsEventDesign" class="event-fields" style="display:none;">
                         <div class="form-group">
-                            <label>ARTES ADICIONAIS</label>
+                            <label>Artes adicionais</label>
                             <textarea id="cVideosAdicionais" rows="2"></textarea>
                         </div>
                         <div class="form-group">
-                            <label>Nome dos Palestrantes/Participantes Principais</label>
+                            <label>Palestrantes ou participantes principais</label>
                             <input type="text" id="cPalestrantesDesign">
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Data do Evento</label>
+                                <label>Data do evento</label>
                                 <input type="date" id="cDataEventoDesign">
                             </div>
                             <div class="form-group">
-                                <label>Local do Evento</label>
+                                <label>Local do evento</label>
                                 <input type="text" id="cLocalEventoDesign">
                             </div>
                         </div>
@@ -2111,27 +2111,26 @@
                         <div class="form-group checkbox-group"
                             style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.03); border-radius: 6px;">
                             <input type="checkbox" id="cEventoCompletoDesign">
-                            <label for="cEventoCompletoDesign" style="font-weight: 600; color: var(--primary);">ATIVAR
-                                TEMPLATE "EVENTO COMPLETO" (Gera lista de itens)</label>
+                            <label for="cEventoCompletoDesign" style="font-weight: 600; color: var(--primary);">Ativar o modelo "Evento completo" (gera a lista de itens)</label>
                         </div>
                     </div>
 
                     <div id="fieldsEventVideo" class="event-fields" style="display:none;">
                         <div class="form-group">
-                            <label>VÍDEOS ADICIONAIS</label>
+                            <label>Vídeos adicionais</label>
                             <textarea id="cArtesAdicionais" rows="2"></textarea>
                         </div>
                         <div class="form-group">
-                            <label>Nome dos Palestrantes/Participantes Principais</label>
+                            <label>Palestrantes ou participantes principais</label>
                             <input type="text" id="cPalestrantesVideo">
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Data do Evento</label>
+                                <label>Data do evento</label>
                                 <input type="date" id="cDataEventoVideo">
                             </div>
                             <div class="form-group">
-                                <label>Local do Evento</label>
+                                <label>Local do evento</label>
                                 <input type="text" id="cLocalEventoVideo">
                             </div>
                         </div>
@@ -2139,14 +2138,13 @@
                         <div class="form-group checkbox-group"
                             style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.03); border-radius: 6px;">
                             <input type="checkbox" id="cEventoCompletoVideo">
-                            <label for="cEventoCompletoVideo" style="font-weight: 600; color: var(--video);">ATIVAR
-                                TEMPLATE "COBERTURA DE EVENTO" (Gera lista de itens)</label>
+                            <label for="cEventoCompletoVideo" style="font-weight: 600; color: var(--video);">Ativar o modelo "Cobertura de evento" (gera a lista de itens)</label>
                         </div>
                     </div>
 
                     <div id="fieldsEventSocial" class="event-fields" style="display:none;">
                         <div class="form-group">
-                            <label>DEMANDA ADICIONAIS SOCIAL MEDIA EVENTOS</label>
+                            <label>Demandas adicionais de Social Media para o evento</label>
                             <textarea id="cDemandaAdicionalSocial" rows="2"></textarea>
                         </div>
                     </div>
@@ -2154,22 +2152,22 @@
 
                 <!-- 4. Detalhes do Projeto (Comum) -->
                 <div class="form-section">
-                    <h4>📝 Detalhes do Projeto</h4>
+                    <h4>📝 Detalhes do projeto</h4>
 
                     <div id="groupDatesTitle">
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Data da Solicitação <span class="req">*</span></label>
+                                <label>Data da solicitação <span class="req">*</span></label>
                                 <input type="date" id="cDataSolicitacao" required>
                             </div>
                             <div class="form-group">
-                                <label>Data para Conclusão <span class="req">*</span></label>
+                                <label>Data para conclusão <span class="req">*</span></label>
                                 <input type="date" id="cDataConclusao" required>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label>Título do Projeto</label>
+                            <label>Título do projeto</label>
                             <input type="text" id="cTitulo">
                         </div>
                     </div>
@@ -2181,7 +2179,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Referências ou Exemplos (Links)</label>
+                            <label>Referências ou exemplos (links)</label>
                             <textarea id="cReferencias" rows="2"></textarea>
                         </div>
                     </div>
@@ -2303,7 +2301,7 @@
 
                 <!-- 5. Templates de Checklist Personalizados -->
                 <div class="form-section" id="sectionCustomTemplates">
-                    <h4>📋 Checklist / Templates</h4>
+                    <h4>📋 Checklist e modelos</h4>
                     <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
                         Selecione templates para gerar uma lista de tarefas (checklist) para o executor.
                     </p>
@@ -2448,13 +2446,13 @@
                 <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px; padding: 20px;">
                     
                     <div class="form-group">
-                        <label style="font-weight: 600; font-size: 13px;">NOME DA DEMANDA <span class="req" style="color: #ef4444;">*</span></label>
+                        <label style="font-weight: 600; font-size: 13px;">Nome da demanda <span class="req" style="color: #ef4444;">*</span></label>
                         <input type="text" id="cExpressNome" required placeholder="Ex.: Reel Express - Cobertura de Evento" class="form-input" style="width: 100%;">
                     </div>
 
                     <div class="form-row" style="display: flex; gap: 12px;">
                         <div class="form-group" style="flex: 1;">
-                            <label style="font-weight: 600; font-size: 13px;">TIPO DE PROJETO <span class="req" style="color: #ef4444;">*</span></label>
+                            <label style="font-weight: 600; font-size: 13px;">Tipo de projeto <span class="req" style="color: #ef4444;">*</span></label>
                             <select id="cExpressTipoProjeto" required class="form-select" style="width: 100%;">
                                 <option value="Videomaker">Videomaker</option>
                                 <option value="Design Gráfico">Design Gráfico</option>
