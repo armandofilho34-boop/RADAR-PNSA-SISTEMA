@@ -11213,14 +11213,14 @@ async function renderSuporteDashboard(fetchFull = true) {
         totalCanais += val;
         return `
         <div class="sup-canal" style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); text-align: center; flex: 1; min-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
-            <button onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
-            <div onclick="renomearCanalAtendimento('${c.id}')" title="Clique para renomear" style="font-weight: 700; font-size: 13px; margin-bottom: 20px; color: var(--text-color, #f0f0f5); margin-top: 10px; cursor: pointer; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${c.name || c.nome || c.id || 'Sem Nome'}</div>
+            <button class="sup-x" onclick="removerCanalAtendimento('${c.id}')" title="Remover" style="position: absolute; top: 10px; right: 8px; background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center; transition: background 0.2s;">×</button>
+            <div class="sup-canal-name" onclick="renomearCanalAtendimento('${c.id}')" title="Clique para renomear" style="font-weight: 700; font-size: 13px; margin-bottom: 20px; color: var(--text-color, #f0f0f5); margin-top: 10px; cursor: pointer; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${c.name || c.nome || c.id || 'Sem Nome'}</div>
             ${isGeral ? 
-                `<div style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
-                `<div onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
+                `<div class="sup-num" style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; padding: 0 10px;">${val}</div>` : 
+                `<div class="sup-num" onclick="setValorManualmenteSuporte('canal', '${c.id}', ${val})" title="Clique para editar" style="font-size: 42px; font-weight: 900; color: #6161FF; margin-bottom: 15px; cursor: pointer; padding: 0 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</div>
                  <div style="display: flex; gap: 8px;">
-                     <button onclick="atualizarValorSuporte('canal', '${c.id}', -1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
-                     <button onclick="atualizarValorSuporte('canal', '${c.id}', 1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
+                     <button class="sup-step" onclick="atualizarValorSuporte('canal', '${c.id}', -1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
+                     <button class="sup-step" onclick="atualizarValorSuporte('canal', '${c.id}', 1)" style="width: 40px; height: 40px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
                  </div>`
             }
         </div>
@@ -11234,19 +11234,19 @@ async function renderSuporteDashboard(fetchFull = true) {
         return `
         <div class="sup-funil-row" style="background: var(--surface-light, rgba(255,255,255,0.03)); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color, rgba(255,255,255,0.1)); display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; transition: transform 0.2s ease;">
             <div style="display:flex; align-items:center; gap: 14px;">
-                <button onclick="removerCategoriaFunil('${f.id}')" title="Remover" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center;">×</button>
+                <button class="sup-x" onclick="removerCategoriaFunil('${f.id}')" title="Remover" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items:center; justify-content:center;">×</button>
                 <div onclick="window.abrirModalPerguntas('${f.id}')" title="Perguntas Frequentes" style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                    <span style="font-weight: 600; font-size: 16px; color: var(--text-color, #f0f0f5); border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${f.name || f.nome || f.id || 'Sem Nome'}</span>
+                    <span class="sup-funil-name" style="font-weight: 600; font-size: 16px; color: var(--text-color, #f0f0f5); border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${f.name || f.nome || f.id || 'Sem Nome'}</span>
                     <span style="font-size: 16px;">💬</span>
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 20px;">
                 ${isGeral ? 
-                    `<span style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
-                    `<span onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
+                    `<span class="sup-num" style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; padding: 4px 10px;">${val}</span>` :
+                    `<span class="sup-num" onclick="setValorManualmenteSuporte('funil', '${f.id}', ${val})" title="Clique para editar" style="font-size: 26px; font-weight: 800; color: #6161FF; min-width: 50px; text-align: center; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(99,102,241,0.1)'" onmouseout="this.style.background='transparent'">${val}</span>
                      <div style="display: flex; gap: 6px;">
-                         <button onclick="atualizarValorSuporte('funil', '${f.id}', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
-                         <button onclick="atualizarValorSuporte('funil', '${f.id}', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
+                         <button class="sup-step" onclick="atualizarValorSuporte('funil', '${f.id}', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(226, 68, 92, 0.1); color: var(--red, #e2445c); font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">-</button>
+                         <button class="sup-step" onclick="atualizarValorSuporte('funil', '${f.id}', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: rgba(34, 197, 94, 0.1); color: #22c55e; font-weight: bold; font-size: 18px; cursor: pointer; transition: all 0.2s;">+</button>
                      </div>`
                 }
             </div>
@@ -11276,7 +11276,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                     <select id="suporteUserFilter" onchange="window.mudarSuporteUser(this.value)" style="background: var(--bg-body, #13131a); color: var(--text-color, #f0f0f5); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; outline: none; cursor: pointer; min-width: 200px;">
                         ${userOptions}
                     </select>
-                    <button onclick="window.abrirPainelRelatoriosSuporte()" style="background: #6161FF; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(97, 97, 255,0.25); transition: all 0.2s; margin-left: 4px;">
+                    <button class="sup-report-btn" onclick="window.abrirPainelRelatoriosSuporte()" style="background: #6161FF; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 12px rgba(97, 97, 255,0.25); transition: all 0.2s; margin-left: 4px;">
                         📊 Gerar Relatórios
                     </button>
                 </div>
@@ -11286,15 +11286,15 @@ async function renderSuporteDashboard(fetchFull = true) {
             <div style="margin-bottom: 40px;">
                 <div class="sup-section-head" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
                     <div style="display:flex; align-items:center; gap:16px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
+                        <h2 class="sup-h" style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                             <span style="font-size: 28px;">📞</span> Canais de Atendimento
                         </h2>
-                        <div style="background: rgba(97, 97, 255,0.1); border: 1px solid rgba(97, 97, 255,0.2); padding: 6px 14px; border-radius: 20px; display: flex; align-items:center; gap:8px;">
+                        <div class="sup-pill" style="background: rgba(97, 97, 255,0.1); border: 1px solid rgba(97, 97, 255,0.2); padding: 6px 14px; border-radius: 20px; display: flex; align-items:center; gap:8px;">
                             <span style="font-size: 12px; font-weight: 700; color: #6161FF; text-transform: uppercase;">Total da Visão Atual</span>
                             <span style="font-size: 16px; font-weight: 900; color: #6161FF;">${totalCanais}</span>
                         </div>
                     </div>
-                    <button onclick="adicionarCanalAtendimento()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
+                    <button class="sup-add" onclick="adicionarCanalAtendimento()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
                         <span>+</span> Adicionar Canal
                     </button>
                 </div>
@@ -11308,11 +11308,11 @@ async function renderSuporteDashboard(fetchFull = true) {
             <div>
                 <div class="sup-section-head" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
                     <div style="display:flex; align-items:center; gap:16px;">
-                        <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
+                        <h2 class="sup-h" style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                             <span style="font-size: 28px;">🎯</span> Categorias do Funil
                         </h2>
                     </div>
-                    <button onclick="adicionarCategoriaFunil()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
+                    <button class="sup-add" onclick="adicionarCategoriaFunil()" style="background: linear-gradient(135deg, var(--primary, #6366f1), #8b5cf6); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(99,102,241,0.25); transition: all 0.2s;">
                         <span>+</span> Adicionar Categoria
                     </button>
                 </div>
@@ -11330,7 +11330,7 @@ async function renderSuporteDashboard(fetchFull = true) {
                             <div style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 4px;">Somatório completo na visão atual selecionada</div>
                         </div>
                     </div>
-                    <div style="font-size: 46px; font-weight: 900; color: #6161FF; text-shadow: 0 0 20px rgba(97, 97, 255,0.2); padding: 0 20px;">
+                    <div class="sup-total-num" style="font-size: 46px; font-weight: 900; color: #6161FF; text-shadow: 0 0 20px rgba(97, 97, 255,0.2); padding: 0 20px;">
                         ${totalFunil}
                     </div>
                 </div>

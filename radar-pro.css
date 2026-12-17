@@ -2035,3 +2035,306 @@ html body .subtask-progress-bar > span {
     font-size: 12px;
     font-variant-numeric: tabular-nums;
 }
+
+/* =========================================================================
+   ABA SUPORTE (Atendimento / Disparos) — repaginada
+   The markup carries inline styles, so overrides use !important on the
+   sup-* class names (added to the markup, no logic touched).
+   Para voltar: reverter o commit.
+   ========================================================================= */
+html body .sup-wrap {
+    padding: 4px 0 24px !important;
+    animation: none !important;
+}
+
+/* Tabs: a segmented control, neutral active state */
+html body .sup-tabs {
+    padding: 4px !important;
+    gap: 2px !important;
+    border-radius: 10px !important;
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    margin-bottom: 18px !important;
+}
+
+html body .sup-tabs > button {
+    padding: 8px 14px !important;
+    border-radius: 7px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+}
+
+html body .sup-tabs > button:hover {
+    color: var(--text-primary) !important;
+}
+
+html body .sup-tabs > button[style*="linear-gradient"] {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Toolbar: flat bar */
+html body .sup-toolbar {
+    padding: 12px 16px !important;
+    border-radius: var(--pro-r-md) !important;
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    box-shadow: none !important;
+    margin-bottom: 28px !important;
+}
+
+html body .sup-toolbar h2 {
+    font-size: 16px !important;
+    font-weight: 650 !important;
+}
+
+html body .sup-toolbar > div:first-child > span {
+    font-size: 17px !important;
+    color: var(--text-muted);
+}
+
+html body .sup-toolbar label {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+html body .sup-toolbar input,
+html body .sup-toolbar select {
+    height: 38px;
+    padding: 0 12px !important;
+    border-radius: var(--pro-r-sm) !important;
+    border: 1px solid var(--pro-line-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+html body .sup-report-btn {
+    height: 38px;
+    padding: 0 16px !important;
+    border-radius: var(--pro-r-sm) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Section headers */
+html body .sup-section-head {
+    margin-bottom: 14px !important;
+}
+
+html body .sup-h {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+    gap: 9px !important;
+}
+
+html body .sup-h > span {
+    font-size: 18px !important;
+    color: var(--text-muted);
+}
+
+html body .sup-pill {
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    background: var(--pro-tint-2) !important;
+    border: 1px solid var(--pro-line-1) !important;
+}
+
+html body .sup-pill > span:first-child {
+    text-transform: none !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+}
+
+html body .sup-pill > span:last-child {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* "Adicionar" buttons: secondary, not a second loud action */
+html body .sup-add {
+    height: 36px;
+    padding: 0 14px !important;
+    border-radius: var(--pro-r-sm) !important;
+    background: var(--pro-tint-2) !important;
+    border: 1px solid var(--pro-line-2) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+html body .sup-add:hover {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
+}
+
+/* Channel cards */
+html body .sup-canais {
+    gap: 12px !important;
+}
+
+html body .sup-canal {
+    padding: 16px 14px 18px !important;
+    border-radius: var(--pro-r-md) !important;
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    min-width: 140px !important;
+    transition: border-color 0.15s;
+}
+
+html body .sup-canal:hover {
+    border-color: var(--pro-line-2) !important;
+}
+
+html body .sup-canal-name {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    margin: 6px 0 10px !important;
+    border-bottom-color: color-mix(in srgb, var(--text-primary) 18%, transparent) !important;
+}
+
+html body .sup-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em;
+}
+
+html body .sup-canal .sup-num {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Remove (x): quiet, shows fully on hover; always visible on touch screens */
+html body .sup-x {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    opacity: 0.55;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+html body .sup-canal:hover .sup-x,
+html body .sup-funil-row:hover .sup-x {
+    opacity: 1;
+}
+
+html body .sup-x:hover {
+    background: rgba(226, 68, 92, 0.12) !important;
+    color: #f07085 !important;
+}
+
+/* +/- steppers: neutral squares */
+html body .sup-step {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: var(--pro-r-sm) !important;
+    background: var(--pro-tint-2) !important;
+    border: 1px solid var(--pro-line-2) !important;
+    color: var(--text-primary) !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+}
+
+html body .sup-step:hover {
+    background: color-mix(in srgb, var(--text-primary) 11%, transparent) !important;
+}
+
+/* Funnel rows: a compact list */
+html body .sup-funil-row {
+    padding: 10px 12px 10px 10px !important;
+    border-radius: var(--pro-r-md) !important;
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    margin-bottom: 6px !important;
+}
+
+html body .sup-funil-row:hover {
+    border-color: var(--pro-line-2) !important;
+}
+
+html body .sup-funil-row .sup-x {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+html body .sup-funil-name {
+    font-size: 14.5px !important;
+    border-bottom-color: color-mix(in srgb, var(--text-primary) 18%, transparent) !important;
+}
+
+html body .sup-funil-name + span {
+    font-size: 14px !important;
+    opacity: 0.55;
+}
+
+html body .sup-funil-row .sup-num {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+/* Funnel total */
+html body .sup-total {
+    padding: 16px 20px !important;
+    border-radius: var(--pro-r-md) !important;
+    background: color-mix(in srgb, #6161FF 8%, transparent) !important;
+    border: 1px solid color-mix(in srgb, #6161FF 28%, transparent) !important;
+    margin-top: 14px !important;
+}
+
+html body .sup-total > div:first-child > span {
+    font-size: 20px !important;
+    color: #8c8cff;
+}
+
+html body .sup-total > div:first-child > div > div:first-child {
+    text-transform: none !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+}
+
+html body .sup-total > div:first-child > div > div:last-child {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+}
+
+html body .sup-total-num {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #8c8cff !important;
+    text-shadow: none !important;
+    padding: 0 4px !important;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (hover: none) {
+    html body .sup-x {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    html body .sup-canal .sup-num {
+        font-size: 28px !important;
+    }
+
+    html body .sup-add {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Suporte is drawn inside the board's table frame: drop that outer frame */
+html body #boardTable:has(> .sup-wrap) {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
