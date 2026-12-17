@@ -1053,87 +1053,129 @@ function showSystemUpdates() {
         return false;
     }
 
+    const WAIT = 10; // segundos ate liberar o botao
+
     const overlay = document.createElement('div');
     overlay.className = 'rup-overlay';
     overlay.innerHTML = `
         <style>
-            .rup-overlay { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; background:rgba(8,8,14,0.72); opacity:0; transition:opacity .25s ease; font-family:'Inter',sans-serif; }
+            .rup-overlay { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; background:rgba(8,8,14,0.78); opacity:0; transition:opacity .3s ease; font-family:'Inter',sans-serif; }
             .rup-overlay.show { opacity:1; }
-            .rup-box { width:100%; max-width:500px; max-height:88vh; display:flex; flex-direction:column; background:#17171f; border:1px solid rgba(255,255,255,0.08); border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,0.55); color:#ececf1; overflow:hidden; transform:translateY(8px); transition:transform .25s ease; }
+            .rup-box { width:100%; max-width:640px; max-height:90vh; display:flex; flex-direction:column; background:#16161e; border:1px solid rgba(255,255,255,0.08); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.6); color:#ececf1; overflow:hidden; transform:translateY(10px) scale(.985); transition:transform .35s cubic-bezier(.2,.8,.2,1); }
             .rup-overlay.show .rup-box { transform:none; }
-            .rup-head { padding:26px 28px 18px; border-top:3px solid #6161FF; }
-            .rup-head img { height:44px; width:auto; display:block; margin-bottom:16px; }
-            .rup-head h2 { margin:0 0 6px; font-size:20px; font-weight:650; letter-spacing:-0.3px; color:#fff; }
-            .rup-head p { margin:0; font-size:14px; line-height:1.55; color:#a1a1aa; }
-            .rup-list { list-style:none; margin:0; padding:4px 28px 8px; overflow-y:auto; }
-            .rup-item { display:flex; gap:14px; padding:13px 0; border-top:1px solid rgba(255,255,255,0.06); }
-            .rup-ico { flex:0 0 32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(97,97,255,0.12); color:#a5a5ff; }
-            .rup-t { margin:0 0 2px; font-size:14px; font-weight:600; color:#f4f4f5; }
-            .rup-d { margin:0; font-size:13px; line-height:1.5; color:#a1a1aa; }
-            .rup-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 28px 22px; border-top:1px solid rgba(255,255,255,0.06); }
+            .rup-hero { position:relative; padding:30px 32px 26px; background:linear-gradient(120deg, #6161FF 0%, #a25ddc 55%, #c43eb0 100%); overflow:hidden; }
+            .rup-hero::before { content:''; position:absolute; right:-70px; top:50%; width:260px; height:260px; transform:translateY(-50%); border-radius:50%; background:repeating-radial-gradient(circle, rgba(255,255,255,0.16) 0 1px, transparent 1px 34px); pointer-events:none; }
+            .rup-hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.18)); pointer-events:none; }
+            .rup-hero > * { position:relative; z-index:1; }
+            .rup-brand { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+            .rup-brand img { height:46px; width:46px; object-fit:contain; }
+            .rup-brand span { font-size:13px; font-weight:500; color:rgba(255,255,255,0.85); line-height:1.3; }
+            .rup-brand strong { display:block; font-size:15px; font-weight:650; color:#fff; }
+            .rup-hero h2 { margin:0 0 8px; font-size:26px; font-weight:700; letter-spacing:-0.5px; color:#fff; line-height:1.2; }
+            .rup-hero p { margin:0; max-width:440px; font-size:14.5px; line-height:1.55; color:rgba(255,255,255,0.88); }
+            .rup-body { padding:22px 32px 6px; overflow-y:auto; }
+            .rup-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+            .rup-item { display:flex; gap:12px; padding:14px; border:1px solid rgba(255,255,255,0.07); border-radius:10px; background:rgba(255,255,255,0.02); }
+            .rup-ico { flex:0 0 34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(97,97,255,0.14); color:#a5a5ff; }
+            .rup-t { margin:0 0 3px; font-size:14px; font-weight:600; color:#f4f4f5; }
+            .rup-d { margin:0; font-size:12.5px; line-height:1.5; color:#a1a1aa; }
+            .rup-note { display:flex; align-items:center; gap:10px; margin:12px 0 0; padding:11px 14px; border-radius:10px; background:rgba(0,200,117,0.08); color:#7ee2b8; font-size:13px; line-height:1.45; }
+            .rup-note svg { flex:0 0 auto; }
+            .rup-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 32px 24px; }
             .rup-foot small { font-size:12px; line-height:1.45; color:#8b8b96; }
-            .rup-btn { flex:0 0 auto; padding:10px 22px; border:none; border-radius:6px; background:#6161FF; color:#fff; font:600 14px 'Inter',sans-serif; cursor:pointer; transition:background .15s; }
-            .rup-btn:hover { background:#5050e6; }
+            .rup-btn { position:relative; flex:0 0 auto; min-width:150px; padding:11px 22px; border:none; border-radius:8px; background:#6161FF; color:#fff; font:600 14px 'Inter',sans-serif; cursor:pointer; overflow:hidden; transition:background .2s, color .2s; }
+            .rup-btn:hover:not(:disabled) { background:#5050e6; }
             .rup-btn:focus-visible { outline:2px solid #a5a5ff; outline-offset:2px; }
+            .rup-btn:disabled { background:#26263a; color:#9a9ab0; cursor:not-allowed; }
+            .rup-fill { position:absolute; inset:0; background:rgba(97,97,255,0.4); transform:scaleX(0); transform-origin:left; transition:transform 1s linear; }
+            .rup-btn:not(:disabled) .rup-fill { display:none; }
+            .rup-btn .rup-lbl { position:relative; }
             @media (max-width:600px) {
                 .rup-overlay { align-items:flex-end; padding:0; }
-                .rup-box { max-width:none; max-height:92vh; border-radius:14px 14px 0 0; }
-                .rup-head { padding:22px 20px 14px; }
-                .rup-list { padding:4px 20px 8px; }
-                .rup-foot { flex-direction:column; align-items:stretch; padding:14px 20px 20px; }
-                .rup-btn { padding:13px; }
+                .rup-box { max-width:none; max-height:94vh; border-radius:16px 16px 0 0; }
+                .rup-hero { padding:24px 20px 20px; }
+                .rup-hero h2 { font-size:22px; }
+                .rup-body { padding:16px 20px 4px; }
+                .rup-list { grid-template-columns:1fr; gap:8px; }
+                .rup-foot { flex-direction:column-reverse; align-items:stretch; gap:12px; padding:14px 20px 20px; }
+                .rup-foot small { text-align:center; }
+                .rup-btn { padding:14px; }
             }
-            @media (prefers-reduced-motion: reduce) { .rup-overlay, .rup-box { transition:none; } }
+            @media (prefers-reduced-motion: reduce) { .rup-overlay, .rup-box { transition:none; } .rup-fill { transition:none; } }
         </style>
         <div class="rup-box" role="dialog" aria-modal="true" aria-labelledby="rupTitle">
-            <div class="rup-head">
-                <img src="logo-pnsa.png?v=2" alt="">
+            <div class="rup-hero">
+                <div class="rup-brand">
+                    <img src="logo-pnsa.png?v=2" alt="">
+                    <span><strong>Radar PNSA</strong>Atualização de dezembro de 2026</span>
+                </div>
                 <h2 id="rupTitle">O Radar está de visual novo</h2>
-                <p>Demos uma repaginada no sistema para deixar o dia a dia mais claro e organizado, no computador e no celular.</p>
+                <p>Repaginamos o sistema para deixar o dia a dia mais claro e organizado, no computador e no celular.</p>
             </div>
-            <ul class="rup-list">
-            <li class="rup-item">
-                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
-                <div><p class="rup-t">Telas revisadas</p><p class="rup-d">Cards, tabelas, janelas e o formulário de nova demanda ficaram mais limpos e fáceis de ler.</p></div>
-            </li>
-            <li class="rup-item">
-                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-                <div><p class="rup-t">Melhor no celular</p><p class="rup-d">Menu com botão de fechar, janelas que sobem de baixo e tabelas que rolam para o lado.</p></div>
-            </li>
-            <li class="rup-item">
-                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14"/></svg></span>
-                <div><p class="rup-t">Nova logo</p><p class="rup-d">A logo da Paróquia substitui a logo comemorativa dos 40 anos.</p></div>
-            </li>
-            <li class="rup-item">
-                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span>
-                <div><p class="rup-t">Correções</p><p class="rup-d">Colunas do Quadro Geral, barras da Timeline, gráfico de tendência do Analytics e avisos urgentes do Mural voltaram a aparecer como deveriam.</p></div>
-            </li>
-            <li class="rup-item">
-                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <div><p class="rup-t">Tudo no mesmo lugar</p><p class="rup-d">Nenhuma função mudou: botões, fluxos e dados continuam iguais.</p></div>
-            </li>
-            </ul>
+            <div class="rup-body">
+                <ul class="rup-list">
+                <li class="rup-item">
+                    <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+                    <div><p class="rup-t">Telas revisadas</p><p class="rup-d">Cards, tabelas, janelas e o formulário de nova demanda mais limpos e fáceis de ler.</p></div>
+                </li>
+                <li class="rup-item">
+                    <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+                    <div><p class="rup-t">Melhor no celular</p><p class="rup-d">Menu com botão de fechar, janelas que sobem de baixo e tabelas que rolam para o lado.</p></div>
+                </li>
+                <li class="rup-item">
+                    <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14"/></svg></span>
+                    <div><p class="rup-t">Nova logo</p><p class="rup-d">A logo da Paróquia substitui a logo comemorativa dos 40 anos.</p></div>
+                </li>
+                <li class="rup-item">
+                    <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span>
+                    <div><p class="rup-t">Correções</p><p class="rup-d">Quadro Geral, Timeline, Analytics e avisos urgentes do Mural voltaram a aparecer como deveriam.</p></div>
+                </li>
+                </ul>
+                <p class="rup-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nenhuma função mudou: botões, fluxos e dados continuam no mesmo lugar.</p>
+            </div>
             <div class="rup-foot">
                 <small>Se algo parecer fora do lugar, avise o administrador do Radar.</small>
-                <button type="button" class="rup-btn" id="btnDismissUpdates">Entendi</button>
+                <button type="button" class="rup-btn" id="btnDismissUpdates" disabled><span class="rup-fill"></span><span class="rup-lbl">Entendi (${WAIT})</span></button>
             </div>
         </div>
     `;
 
     document.body.appendChild(overlay);
     const box = overlay.querySelector('.rup-box');
-    requestAnimationFrame(() => overlay.classList.add('show'));
+    const btn = box.querySelector('#btnDismissUpdates');
+    const label = btn.querySelector('.rup-lbl');
+    const fill = btn.querySelector('.rup-fill');
+    requestAnimationFrame(() => {
+        overlay.classList.add('show');
+        fill.style.transform = `scaleX(${1 / WAIT})`;
+    });
+
+    // Botao travado por WAIT segundos, com contagem regressiva
+    let left = WAIT;
+    const timer = setInterval(() => {
+        left--;
+        if (left > 0) {
+            label.textContent = `Entendi (${left})`;
+            fill.style.transform = `scaleX(${(WAIT - left + 1) / WAIT})`;
+        } else {
+            clearInterval(timer);
+            label.textContent = 'Entendi';
+            btn.disabled = false;
+            btn.focus({ preventScroll: true });
+        }
+    }, 1000);
 
     const dismiss = () => {
+        if (btn.disabled) return;
         localStorage.setItem(key, 'true');
         overlay.classList.remove('show');
         setTimeout(() => {
             overlay.remove();
             if (typeof startBrandHubTour === 'function') setTimeout(startBrandHubTour, 500);
-        }, 250);
+        }, 300);
     };
 
-    box.querySelector('#btnDismissUpdates').addEventListener('click', dismiss);
+    btn.addEventListener('click', dismiss);
     overlay.addEventListener('click', (e) => {
         if (e.target === overlay) dismiss();
     });
