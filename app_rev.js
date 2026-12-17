@@ -8083,7 +8083,7 @@ function renderRelatorioMensal() {
         monthOpts.push(`<option value="${val}"${sel}>${lbl}</option>`);
     }
     const monthSelectorHtml = `
-        <div style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:10px; padding:6px 12px;">
+        <div class="rel-month" style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:10px; padding:6px 12px;">
             <span style="font-size:13px;">📆</span>
             <select id="relatorioMonthSel" onchange="window._onRelatorioMonthChange(this.value)"
                 style="background:transparent; border:none; color:var(--text-color); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; outline:none;">
@@ -8160,7 +8160,7 @@ function renderRelatorioMensal() {
             : `<div style="text-align:center; color:var(--text-dim); font-size:13px; padding:12px 0;">Nenhuma entrega aprovada neste mês</div>`;
 
         return `
-            <div style="background:var(--surface-light); border:1px solid var(--border-color); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div class="rel-card" style="background:var(--surface-light); border:1px solid var(--border-color); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px;">
                 <div style="display:flex; align-items:center; gap:12px;">
                     ${window.renderAvatar(r.user, 'workload-avatar', 'background:' + color)}
                     <div style="flex:1;">
@@ -8168,7 +8168,7 @@ function renderRelatorioMensal() {
                         <div style="font-size:12px; color:var(--text-muted);">${deptLabel}</div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:22px; font-weight:800; color:${color};">${r.entregues.length}</div>
+                        <div class="rel-num" style="font-size:22px; font-weight:800; color:${color};">${r.entregues.length}</div>
                         <div style="font-size:11px; color:var(--text-muted);">entrega${r.entregues.length !== 1 ? 's' : ''}</div>
                     </div>
                 </div>
@@ -8192,7 +8192,7 @@ function renderRelatorioMensal() {
             : `<div style="text-align:center; color:var(--text-dim); font-size:13px; padding:12px 0;">Nenhuma demanda enviada neste mês</div>`;
 
         return `
-            <div style="background:var(--surface-light); border:1px solid var(--border-color); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px;">
+            <div class="rel-card" style="background:var(--surface-light); border:1px solid var(--border-color); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px;">
                 <div style="display:flex; align-items:center; gap:12px;">
                     ${window.renderAvatar(r.user, 'workload-avatar', 'background:' + color)}
                     <div style="flex:1;">
@@ -8200,7 +8200,7 @@ function renderRelatorioMensal() {
                         <div style="font-size:12px; color:var(--text-muted);">${deptLabel}</div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:22px; font-weight:800; color:${color};">${aprovadas}<span style="font-size:13px; color:var(--text-muted);">/${total}</span></div>
+                        <div class="rel-num" style="font-size:22px; font-weight:800; color:${color};">${aprovadas}<span style="font-size:13px; color:var(--text-muted);">/${total}</span></div>
                         <div style="font-size:11px; color:var(--text-muted);">aprovadas</div>
                     </div>
                 </div>
@@ -8248,7 +8248,7 @@ function renderRelatorioMensal() {
     const btnStyle = `display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; border:none; transition:opacity .15s;`;
 
     function deptHeader(color, icon, label, count) {
-        return `<div style="margin-bottom:10px; display:flex; align-items:center; gap:8px; padding:10px 16px; background:${color}12; border-left:4px solid ${color}; border-radius:6px;">
+        return `<div class="rel-dept" style="margin-bottom:10px; display:flex; align-items:center; gap:8px; padding:10px 16px; background:${color}12; border-left:4px solid ${color}; border-radius:6px;">
             <span style="width:10px; height:10px; border-radius:50%; background:${color}; display:inline-block; flex-shrink:0;"></span>
             <h3 style="margin:0; font-size:15px; font-weight:700; color:var(--text-color);">${icon} ${label}</h3>
             <span style="font-size:12px; color:var(--text-muted); margin-left:auto;">${count}</span>
@@ -8256,21 +8256,21 @@ function renderRelatorioMensal() {
     }
 
     container.innerHTML = `
-        <div style="margin-top:40px; border-top:1px solid var(--border-color); padding-top:32px;">
+        <div class="rel-wrap" style="margin-top:40px; border-top:1px solid var(--border-color); padding-top:32px;">
             <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px; flex-wrap:wrap;">
                 <span style="font-size:20px;">📊</span>
-                <h2 style="margin:0; font-size:20px; font-weight:800; color:var(--text-color);">Relatório Mensal — ${mesNome} ${ano}</h2>
+                <h2 class="rel-title" style="margin:0; font-size:20px; font-weight:800; color:var(--text-color);">Relatório Mensal — ${mesNome} ${ano}</h2>
                 ${monthSelectorHtml}
                 <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
-                    <button onclick="exportarRelatorio('designers')" style="${btnStyle} background:${dColor}22; color:${dColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Designers</button>
-                    <button onclick="exportarRelatorio('videomakers')" style="${btnStyle} background:${vmColor}22; color:${vmColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Videomakers</button>
-                    <button onclick="exportarRelatorio('suporte')" style="${btnStyle} background:${supColor}22; color:${supColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Suporte</button>
-                    <button onclick="exportarRelatorio('ti')" style="${btnStyle} background:${tiColor}22; color:${tiColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Inovação/TI</button>
-                    <button onclick="exportarRelatorio('social')" style="${btnStyle} background:${smColor}22; color:${smColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Social Medias</button>
-                    <button onclick="exportarRelatorio('geral')" style="${btnStyle} background:rgba(97, 97, 255,0.15); color:#818cf8;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📄 Relatório Geral</button>
+                    <button class="rel-export" onclick="exportarRelatorio('designers')" style="${btnStyle} background:${dColor}22; color:${dColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Designers</button>
+                    <button class="rel-export" onclick="exportarRelatorio('videomakers')" style="${btnStyle} background:${vmColor}22; color:${vmColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Videomakers</button>
+                    <button class="rel-export" onclick="exportarRelatorio('suporte')" style="${btnStyle} background:${supColor}22; color:${supColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Suporte</button>
+                    <button class="rel-export" onclick="exportarRelatorio('ti')" style="${btnStyle} background:${tiColor}22; color:${tiColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Inovação/TI</button>
+                    <button class="rel-export" onclick="exportarRelatorio('social')" style="${btnStyle} background:${smColor}22; color:${smColor};" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📥 Social Medias</button>
+                    <button class="rel-export" onclick="exportarRelatorio('geral')" style="${btnStyle} background:rgba(97, 97, 255,0.15); color:#818cf8;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">📄 Relatório Geral</button>
                 </div>
             </div>
-            <p style="color:var(--text-muted); font-size:13px; margin:0 0 28px 32px;">Ponto rosa em cada item = Social Media que enviou a demanda</p>
+            <p class="rel-hint" style="color:var(--text-muted); font-size:13px; margin:0 0 28px 32px;">Ponto rosa em cada item = Social Media que enviou a demanda</p>
 
             ${deptHeader(dColor, '🎨', 'Designers — Entregas Aprovadas', designerReport.reduce((s,r)=>s+r.entregues.length,0) + ' entrega(s) no mês')}
             <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:16px; margin-bottom:32px;">${designerCardsHtml}</div>
