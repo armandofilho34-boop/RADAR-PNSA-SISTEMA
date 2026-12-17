@@ -3907,3 +3907,126 @@ html body #view-analytics .trend-label {
         font-size: 9.5px !important;
     }
 }
+
+/* ====================================================================
+   MURAL DE AVISOS — repaginada
+   Fixes urgent notices never being highlighted (the card gets the class
+   "urgente" but the old CSS styled ".urgent"). Cards: author line, clear
+   title, readable text, quiet delete; urgent = red edge + small label.
+   ==================================================================== */
+html body #view-mural .mural-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    padding: 4px 0 20px;
+    align-items: start;
+}
+html body #view-mural .mural-card {
+    padding: 18px 20px;
+    border-radius: var(--pro-r-md, 10px);
+    background: var(--bg-surface);
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08));
+    box-shadow: none;
+}
+html body #view-mural .mural-card:hover {
+    transform: none;
+    border-color: var(--pro-line-2, rgba(255, 255, 255, 0.16));
+}
+html body #view-mural .mural-card-header {
+    margin-bottom: 14px;
+    gap: 10px;
+}
+html body #view-mural .mural-author {
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 0;
+}
+html body #view-mural .mural-author > span:last-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html body #view-mural .mural-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+    flex-shrink: 0;
+    background: rgba(97, 97, 255, 0.18);
+    color: #c7c7ff;
+}
+html body #view-mural > .header-tools {
+    margin-bottom: 18px;
+}
+html body #view-mural .mural-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+html body #view-mural .mural-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+html body #view-mural .mural-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 68ch;
+}
+html body #view-mural .mural-card-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.07));
+}
+html body #view-mural .btn-delete-aviso {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--pro-r-sm, 6px);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+html body #view-mural .btn-delete-aviso:hover {
+    color: #e2445c;
+    background: rgba(226, 68, 92, 0.1);
+}
+
+/* Urgent notice (class "urgente") */
+html body #view-mural .mural-card:is(.urgente, .urgent) {
+    border-color: rgba(226, 68, 92, 0.35);
+    box-shadow: inset 3px 0 0 #e2445c;
+    background: linear-gradient(180deg, rgba(226, 68, 92, 0.06), transparent 60%), var(--bg-surface);
+}
+html body #view-mural .mural-card:is(.urgente, .urgent)::before {
+    content: 'Urgente';
+    position: static;
+    order: -1;
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ff6b81;
+    background: rgba(226, 68, 92, 0.14);
+    box-shadow: none;
+}
+
+html body #view-mural .mural-empty {
+    font-style: normal;
+    border-radius: var(--pro-r-md, 10px);
+    font-size: 13.5px;
+}
+
+@media (max-width: 600px) {
+    html body #view-mural .mural-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
