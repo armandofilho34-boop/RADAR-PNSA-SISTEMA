@@ -14491,14 +14491,16 @@ async function patTransacao(mudar) {
         const snap = await tx.get(ref);
         const hSnap = await tx.get(hRef);
         const dados = snap.exists() ? snap.data() : {};
-        const estado = { itens: Array.isArray(dados.itens) ? dados.itens.slice() : [], contador: dados.contador || 0, log: [] };
+        const estado = { itens: Array.isArray(dados.itens) ? dados.itens.slice() : [], contador: dados.contador || 0, log: [], limparHist: [] };
         const r = mudar(estado);
         if (JSON.stringify(estado.itens).length > PAT_DOC_LIMITE) {
             throw new Error('O cadastro de patrimônio atingiu o limite de tamanho do banco. Fale com o suporte do RADAR.');
         }
         tx.set(ref, { itens: estado.itens, contador: estado.contador });
         if (estado.log.length) {
-            const antigos = (hSnap.exists() && Array.isArray(hSnap.data().eventos)) ? hSnap.data().eventos : [];
+            let antigos = (hSnap.exists() && Array.isArray(hSnap.data().eventos)) ? hSnap.data().eventos : [];
+            // código reaproveitado: o histórico do item excluído não passa para o item novo
+            if (estado.limparHist.length) antigos = antigos.filter(ev => !estado.limparHist.includes(ev.item));
             let eventos = antigos.concat(estado.log).slice(-PAT_HIST_MAX);
             // histórico muito grande: descarta os eventos mais antigos até caber
             while (eventos.length > 1 && JSON.stringify(eventos).length > PAT_DOC_LIMITE) eventos = eventos.slice(Math.ceil(eventos.length / 10));
@@ -14551,8 +14553,14 @@ async function savePatrimonioItem() {
                 if (mud.length) patLog(estado, atual.id, 'Editado', mud.join('; '));
                 return estado.itens[pos];
             }
-            estado.contador += 1;
-            const novo = { id: 'PAT-' + String(estado.contador).padStart(4, '0'), nome, local, obs, fotoUrl, situacao: 'em_uso', criadoEm: agora, criadoPor: autor };
+            // menor número livre: códigos de itens excluídos são reaproveitados
+            const usados = new Set(estado.itens.map(i => parseInt(String(i.id).replace('PAT-', ''), 10)).filter(n => n > 0));
+            let num = 1;
+            while (usados.has(num)) num++;
+            estado.contador = Math.max(num, ...usados, 0);
+            const novoId = 'PAT-' + String(num).padStart(4, '0');
+            estado.limparHist.push(novoId);
+            const novo = { id: novoId, nome, local, obs, fotoUrl, situacao: 'em_uso', criadoEm: agora, criadoPor: autor };
             estado.itens.push(novo);
             patLog(estado, novo.id, 'Cadastrado', local ? 'Local: ' + local : '');
             return novo;
@@ -14795,11 +14803,14 @@ function printPatrimonioLabels(ids) {
     }
     if (!lista.length) return;
 
+    // logo colorida da paróquia (versão horizontal); a janela de impressão precisa do endereço completo
+    const logoUrl = new URL('logo-old.png', window.location.href).href;
     let etiquetas;
     try {
         etiquetas = lista.map(i => `
             <div class="etq">
-                <img src="${patQrDataUrl(patItemUrl(i.id), 300)}" alt="">
+                <img class="logo" src="${logoUrl}" alt="">
+                <img class="qr" src="${patQrDataUrl(patItemUrl(i.id), 300)}" alt="">
                 <div class="cod">${patEsc(i.id)}</div>
                 <div class="nome">${patEsc(i.nome)}</div>
             </div>`).join('');
@@ -14813,7 +14824,8 @@ function printPatrimonioLabels(ids) {
             body { font-family: Arial, sans-serif; margin: 0; }
             .grid { display: flex; flex-wrap: wrap; gap: 4mm; }
             .etq { width: 45mm; border: 1px dashed #999; padding: 3mm; text-align: center; box-sizing: border-box; page-break-inside: avoid; break-inside: avoid; }
-            .etq img { width: 36mm; height: 36mm; display: block; margin: 0 auto; }
+            .etq .logo { width: 37mm; height: auto; display: block; margin: 0 auto 1.5mm; }
+            .etq .qr { width: 36mm; height: 36mm; display: block; margin: 0 auto; }
             .cod { font-weight: bold; font-size: 11pt; margin-top: 1mm; }
             .nome { font-size: 8pt; margin-top: 0.5mm; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
             .dica { font-size: 10pt; color: #555; margin-bottom: 4mm; }
