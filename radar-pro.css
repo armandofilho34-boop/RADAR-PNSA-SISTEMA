@@ -2792,3 +2792,18 @@ html body #view-quadro-geral .table-td:not(:first-child),
 html body #view-quadro-geral .table-th {
     white-space: nowrap;
 }
+
+/* ====================================================================
+   LOGO DA PARÓQUIA (branca, fundo transparente)
+   The previous logo was gold, so its hover glow was gold; keep it neutral.
+   On the light theme the sidebar is white and the logo would vanish: draw it
+   dark there (the login screen stays dark in every theme, so it keeps white).
+   ==================================================================== */
+html body .sidebar-logo:hover {
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)) !important;
+}
+
+html body.theme-light .sidebar-logo {
+    filter: brightness(0) !important;
+    opacity: 0.85;
+}
