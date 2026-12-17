@@ -3740,3 +3740,170 @@ html body #view-timeline .empty-message {
         margin-left: auto;
     }
 }
+
+/* ====================================================================
+   ANALYTICS — repaginada
+   Same content. Calm counters (white numbers, sentence-case labels), thin
+   bars without glow in the system's status colours, panels that no longer
+   overflow on phones, and the monthly trend bars made visible again (they
+   used an undefined colour and rendered empty).
+   ==================================================================== */
+html body #view-analytics .analytics-header {
+    margin-bottom: 18px;
+}
+html body #view-analytics .analytics-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+html body #view-analytics .analytics-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: var(--pro-r-md, 10px);
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+html body #view-analytics .analytics-metric::before {
+    display: none;
+}
+html body #view-analytics .analytics-metric .metric-value {
+    order: 2;
+    margin: 0;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text-primary);
+    text-shadow: none;
+    font-variant-numeric: tabular-nums;
+}
+html body #view-analytics .analytics-metric .metric-label {
+    order: 1;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html body #view-analytics .analytics-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+html body #view-analytics .analytics-panel {
+    min-width: 0;
+    padding: 18px 20px;
+    border-radius: var(--pro-r-md, 10px);
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+html body #view-analytics .analytics-panel h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-shadow: none;
+}
+
+/* Bars */
+html body #view-analytics .analytics-bar {
+    margin-bottom: 12px;
+    gap: 12px;
+}
+html body #view-analytics .analytics-bar > span:first-child {
+    width: 130px;
+    min-width: 0 !important;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+html body #view-analytics .analytics-bar > span:last-child {
+    width: auto;
+    min-width: 44px !important;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+html body #view-analytics .analytics-bar .bar-track {
+    height: 6px;
+    border-radius: 999px;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.07)) !important;
+}
+html body #view-analytics .analytics-bar .bar-fill {
+    border-radius: 999px;
+    box-shadow: none;
+}
+html body #view-analytics .analytics-bar .bar-fill:is(.a-fazer, .waiting) { background: #f59e0b !important; }
+html body #view-analytics .analytics-bar .bar-fill:is(.fazendo, .exec) { background: #3b82f6 !important; }
+html body #view-analytics .analytics-bar .bar-fill:is(.aprovacao, .review) { background: #a78bfa !important; }
+html body #view-analytics .analytics-bar .bar-fill.alteracao { background: #f87171 !important; }
+html body #view-analytics .analytics-bar .bar-fill:is(.aprovado, .done) { background: #10b981 !important; }
+html body #view-analytics .analytics-bar .bar-fill.user { background: #6161FF !important; }
+html body #view-analytics .analytics-bar[onclick]:hover > span:first-child {
+    color: var(--text-primary);
+}
+
+/* Monthly trend */
+html body #view-analytics .trend-chart {
+    height: 170px !important;
+    gap: 4px;
+}
+html body #view-analytics .trend-bar {
+    height: 100%;
+    justify-content: flex-end;
+}
+html body #view-analytics .trend-fill {
+    width: 60% !important;
+    max-width: 22px;
+    border-radius: 4px 4px 0 0 !important;
+    background: #6161FF !important;
+    opacity: 0.85;
+}
+html body #view-analytics .trend-bar:last-child .trend-fill {
+    opacity: 1;
+}
+html body #view-analytics .trend-value {
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    font-variant-numeric: tabular-nums;
+}
+html body #view-analytics .trend-label {
+    font-size: 11px !important;
+}
+
+@media (max-width: 900px) {
+    html body #view-analytics .analytics-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    html body #view-analytics .analytics-charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    html body #view-analytics .analytics-metric .metric-value {
+        font-size: 22px;
+    }
+    html body #view-analytics .analytics-bar > span:first-child {
+        width: 100px;
+    }
+    html body #view-analytics .trend-label {
+        font-size: 9.5px !important;
+    }
+}
