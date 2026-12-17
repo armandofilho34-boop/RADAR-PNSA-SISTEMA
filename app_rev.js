@@ -12730,7 +12730,7 @@ function filterGallery() {
 
     if (filtered.length === 0) {
         grid.innerHTML = `
-            <div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-muted); font-style: italic; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color); border-radius: 12px; text-align: center; width: 100%;">
+            <div class="gal-empty" style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text-muted); font-style: italic; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color); border-radius: 12px; text-align: center; width: 100%;">
                 <span style="font-size: 44px; margin-bottom: 12px;">📂</span>
                 <span>Nenhuma mídia encontrada com os filtros selecionados</span>
             </div>
@@ -12776,27 +12776,27 @@ function filterGallery() {
         const openTaskHandler = `onclick="event.stopPropagation(); openDetail('${item.demandaId}')"`;
 
         return `
-            <div class="panel" style="padding: 12px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; transition: all 0.25s; cursor: pointer; border: 1px solid var(--border-color); background: var(--surface-light);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border-color)'">
-                <div ${clickHandler} style="position: relative; overflow: hidden; border-radius: 8px; background: rgba(0,0,0,0.15);">
+            <div class="panel gal-card" style="padding: 12px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; transition: all 0.25s; cursor: pointer; border: 1px solid var(--border-color); background: var(--surface-light);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                <div class="gal-media" ${clickHandler} style="position: relative; overflow: hidden; border-radius: 8px; background: rgba(0,0,0,0.15);">
                     ${previewHtml}
-                    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; border-radius: 8px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                    <div class="gal-overlay" style="position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; border-radius: 8px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
                         <button class="btn-primary" style="padding: 6px 14px; font-size: 11.5px; border-radius: 6px; font-weight: 700; box-shadow: 0 4px 10px rgba(97, 97, 255,0.3);">📥 Abrir / Baixar</button>
                     </div>
                 </div>
                 
                 <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
-                    <div style="font-weight: 600; font-size: 13px; color: var(--text-color); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all;" title="${item.nome}">${item.nome}</div>
+                    <div class="gal-name" style="font-weight: 600; font-size: 13px; color: var(--text-color); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all;" title="${item.nome}">${item.nome}</div>
                     
                     <div style="font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-                        <span style="background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600;">${item.categoria}</span>
+                        <span class="gal-cat" style="background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600;">${item.categoria}</span>
                         <span>${item.size && item.size !== '-' ? item.size : ''}</span>
                     </div>
 
-                    <div style="border-top: 1px solid var(--border-subtle); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 4px;">
-                        <div ${openTaskHandler} style="font-size: 11px; color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Ver Demanda: ${item.demandaTitulo}">
+                    <div class="gal-foot" style="border-top: 1px solid var(--border-subtle); margin-top: 8px; padding-top: 8px; display: flex; flex-direction: column; gap: 4px;">
+                        <div class="gal-link" ${openTaskHandler} style="font-size: 11px; color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="Ver Demanda: ${item.demandaTitulo}">
                             🔗 ${item.demandaTitulo}
                         </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--text-muted); margin-top: 2px;">
+                        <div class="gal-by" style="display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--text-muted); margin-top: 2px;">
                             <span>👤 ${item.criadorNome.split(' ')[0]}</span>
                             <span>📅 ${formatDate(item.data)}</span>
                         </div>
