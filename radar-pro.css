@@ -2807,3 +2807,248 @@ html body.theme-light .sidebar-logo {
     filter: brightness(0) !important;
     opacity: 0.85;
 }
+
+/* ====================================================================
+   NOTIFICAÇÕES — repaginada
+   Same content and behaviour. Panel: quieter header, compact rows split by
+   hairlines, small neutral icon tile, unread = soft tint + purple dot (no
+   glow), no sideways slide on hover. Toast: sentence-case title, calmer
+   colours, the same 5s progress line.
+   ==================================================================== */
+html body .notifications-panel {
+    width: 380px;
+    max-height: min(520px, calc(100dvh - 90px));
+    border-radius: var(--pro-r-lg, 14px);
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.1));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+html body .notif-header {
+    padding: 14px 16px 12px 18px;
+    background: transparent;
+    border-bottom: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.07));
+}
+
+html body .notif-header h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+html body .notif-header button {
+    padding: 5px 10px;
+    border-radius: var(--pro-r-sm, 6px);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 1;
+}
+
+html body .notif-header button:hover {
+    color: var(--text-primary);
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.05));
+}
+
+html body .notif-list {
+    padding: 4px 0;
+}
+
+html body .notif-item {
+    gap: 12px;
+    padding: 12px 18px;
+    margin: 0;
+    border-radius: 0;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.06));
+}
+
+html body .notif-item:last-child {
+    border-bottom: none;
+}
+
+html body .notif-item:hover {
+    transform: none;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.04));
+}
+
+html body .notif-item.unread {
+    background: rgba(97, 97, 255, 0.06);
+}
+
+html body .notif-item.unread:hover {
+    background: rgba(97, 97, 255, 0.1);
+}
+
+html body .notif-icon-wrap,
+html body .notif-item.unread .notif-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--pro-r-sm, 6px);
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.05));
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08));
+    box-shadow: none;
+    color: var(--text-secondary);
+}
+
+html body .notif-icon {
+    font-size: 15px;
+    line-height: 1;
+    filter: none;
+}
+
+html body .notif-text {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+}
+
+html body .notif-item.unread .notif-text {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+html body .notif-time {
+    font-size: 12px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+html body .notif-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    align-self: flex-start;
+    background: #6161FF;
+    box-shadow: none;
+}
+
+/* Empty state: outline bell instead of the mailbox emoji */
+html body .notif-empty {
+    padding: 44px 24px;
+    font-size: 13.5px;
+    font-weight: 400;
+    gap: 10px;
+}
+
+html body .notif-empty::before {
+    content: '';
+    width: 28px;
+    height: 28px;
+    opacity: 0.45;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/%3E%3Cpath d='M13.73 21a2 2 0 0 1-3.46 0'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Bell counter: fits two digits */
+html body .notification-badge {
+    min-width: 18px;
+    width: auto;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #e2445c;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bg-body, #111);
+    box-sizing: content-box;
+    height: 14px;
+    font-size: 10px;
+    line-height: 14px;
+}
+
+/* Toast that pops in the corner when a notification arrives */
+html body .notif-toast {
+    gap: 12px;
+    padding: 14px 16px 16px;
+    min-width: 300px;
+    max-width: 380px;
+    border-radius: var(--pro-r-md, 10px);
+    background: #1c1c24;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.1));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+html body .notif-toast:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+html body .notif-toast-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--pro-r-sm, 6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-top: 0;
+    background: rgba(97, 97, 255, 0.14);
+    color: #a5a5ff;
+}
+
+html body .notif-toast-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+html body .notif-toast-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+html body .notif-toast-time {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.42);
+}
+
+html body .notif-toast-progress {
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 0;
+    background: transparent;
+}
+
+html body .notif-toast-progress-bar {
+    background: #6161FF;
+    border-radius: 0;
+}
+
+/* Light theme: toast follows the white surfaces */
+html body.theme-light .notif-toast {
+    background: #ffffff;
+    border-color: #e3e5ea;
+    box-shadow: 0 14px 36px rgba(15, 20, 40, 0.14);
+}
+html body.theme-light .notif-toast-title { color: #1d1f27; }
+html body.theme-light .notif-toast-text { color: #4a4f5c; }
+html body.theme-light .notif-toast-time { color: #8a8f9c; }
+
+@media (max-width: 600px) {
+    html body .notifications-panel {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        top: 108px; /* below the two-row phone header, so the bell stays visible */
+    }
+
+    html body .notif-toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    html body .notif-toast {
+        min-width: 0;
+        max-width: none;
+    }
+}
