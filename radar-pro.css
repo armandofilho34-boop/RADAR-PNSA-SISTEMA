@@ -2607,3 +2607,188 @@ html body #view-minha-agenda .legend-dot.baixa { background: #8a8a93; }
         font-size: 11px;
     }
 }
+
+/* ====================================================================
+   QUADRO GERAL — repaginada
+   Same content. Counters become compact left-aligned tiles with a status
+   dot (no glow bars, no gradient numbers, no caps); the table loses its
+   double frame and caps headers; on phones the counters fit (Total on top,
+   2x2 below) and the table scrolls sideways instead of squeezing names.
+   ==================================================================== */
+html body #view-quadro-geral .quadro-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+html body #view-quadro-geral .quadro-stat-item {
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 18px !important;
+    border-radius: var(--pro-r-md, 10px) !important;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    --qs: #8a8a93;
+}
+
+html body #view-quadro-geral .quadro-stat-item.waiting { --qs: #f59e0b; }
+html body #view-quadro-geral .quadro-stat-item.exec { --qs: #3b82f6; }
+html body #view-quadro-geral .quadro-stat-item.review { --qs: #a78bfa; }
+html body #view-quadro-geral .quadro-stat-item.done { --qs: #10b981; }
+
+html body #view-quadro-geral .quadro-stat-item::before,
+html body #view-quadro-geral .quadro-stat-item::after {
+    display: none !important;
+}
+
+html body #view-quadro-geral .quadro-stat-item .quadro-stat-value {
+    order: 2;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1.1;
+    margin: 0;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+html body #view-quadro-geral .quadro-stat-item .quadro-stat-label {
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+html body #view-quadro-geral .quadro-stat-item .quadro-stat-label::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--qs);
+    flex-shrink: 0;
+}
+
+html body #view-quadro-geral .quadro-stat-item:hover {
+    border-color: var(--pro-line-2, rgba(255, 255, 255, 0.14)) !important;
+}
+
+/* Table: one frame, no inner padding, quiet sentence-case header */
+html body #view-quadro-geral .table-wrapper {
+    padding: 0;
+    border-radius: var(--pro-r-md, 10px);
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    overflow-x: auto;
+}
+
+html body #view-quadro-geral th {
+    padding: 11px 16px !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.03)) !important;
+    border-bottom: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.1)) !important;
+}
+
+html body #view-quadro-geral td {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+html body #view-quadro-geral tbody tr {
+    border-bottom: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.06)) !important;
+}
+
+html body #view-quadro-geral tbody tr:hover {
+    transform: none;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.03)) !important;
+}
+
+html body #view-quadro-geral .task-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Deadline column: aligned digits */
+html body #view-quadro-geral td:last-child {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+html body #view-quadro-geral .table-td.overdue { color: #e2445c !important; }
+html body #view-quadro-geral .table-td.soon { color: #fdab3d !important; }
+
+/* Mid-size screens: counters wrap, table scrolls */
+@media (max-width: 1100px) {
+    html body #view-quadro-geral .quadro-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    html body #view-quadro-geral .quadro-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    html body #view-quadro-geral .quadro-stat-item:first-child {
+        grid-column: 1 / -1;
+    }
+
+    html body #view-quadro-geral .quadro-stat-item {
+        padding: 12px 14px !important;
+    }
+
+    html body #view-quadro-geral .quadro-stat-item .quadro-stat-value {
+        font-size: 22px;
+    }
+
+    html body #view-quadro-geral table {
+        min-width: 760px;
+    }
+
+    html body #view-quadro-geral .task-name {
+        white-space: nowrap;
+    }
+}
+
+/* Quadro Geral: older responsive rules (written for the div-based tables)
+   hid columns of this real <table> — Prazo below 1024px and more on phones.
+   Keep every column and let the table scroll sideways instead. */
+@media (max-width: 1024px) {
+    html body #view-quadro-geral table.table {
+        display: table !important;
+        min-width: 820px;
+    }
+    html body #view-quadro-geral table.table thead { display: table-header-group !important; }
+    html body #view-quadro-geral table.table tbody { display: table-row-group !important; }
+    html body #view-quadro-geral tr.table-row,
+    html body #view-quadro-geral table.table thead tr { display: table-row !important; }
+    html body #view-quadro-geral .table-th,
+    html body #view-quadro-geral .table-td {
+        display: table-cell !important;
+    }
+}
+
+/* Short columns never wrap (names like "Armando Filho" stay on one line) */
+html body #view-quadro-geral .table-td:not(:first-child),
+html body #view-quadro-geral .table-th {
+    white-space: nowrap;
+}
