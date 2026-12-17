@@ -252,7 +252,7 @@
         '⚡': 'zap', '🔍': 'search', '➕': 'plus', '📋': 'clipboard', '💾': 'save', '⚙': 'settings',
         '📊': 'bars', '📈': 'trend', '⚠': 'alert', '🚨': 'alert', '🚧': 'alert', '📄': 'file', '📜': 'file', '📝': 'edit',
         '💡': 'bulb', '📱': 'phone', '📲': 'phone', '✅': 'checkCircle', '✓': 'check', '✔': 'check',
-        '❌': 'xCircle', '✕': 'x', '✗': 'x', '🛑': 'stop', '🎨': 'palette', '📥': 'download', '📤': 'upload', '⬆': 'upload',
+        '❌': 'xCircle', '✕': 'x', '✗': 'x', '🛑': 'stop', '🎨': 'palette', '📥': 'download', '📤': 'upload', '⬆': 'upload', '⬇': 'download',
         '🖼': 'image', '🔐': 'lock', '🔒': 'lock', '🔑': 'key', '🌙': 'moon', '☀': 'sun', '🚀': 'rocket', '❓': 'help',
         '🔔': 'bell', '✏': 'edit', '🔗': 'link', '📷': 'camera', '📸': 'camera', '📦': 'box', '👋': 'hand',
         '📅': 'calendar', '📆': 'calendar', '🗓': 'calendar', '📢': 'megaphone', '📣': 'megaphone', '🗑': 'trash', '🧹': 'trash',
