@@ -1649,3 +1649,389 @@ html body .login-box .login-brand {
         font-size: 24px;
     }
 }
+
+/* =========================================================================
+   JANELA DE DETALHES DA DEMANDA (#modalDetail) — repaginada
+   Same content and buttons. Properties as one compact sheet instead of a
+   big box per field; calm section titles; brand-colored links; tidy
+   pipeline; consistent footer buttons. Para voltar: reverter o commit.
+   ========================================================================= */
+html body #modalDetail .modal {
+    max-width: 680px;
+}
+
+html body #modalDetail .modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--pro-line-1);
+}
+
+html body #modalDetail #detailId {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+html body #modalDetail #detailId .fx-ico {
+    width: 18px;
+    height: 18px;
+    color: #8c8cff;
+}
+
+html body #modalDetail .modal-body {
+    padding: 20px 24px 8px;
+}
+
+/* Properties sheet: one bordered block, three columns */
+html body #detailBody > .detail-grid:first-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 24px;
+    border: 1px solid var(--pro-line-1);
+    border-radius: var(--pro-r-md);
+    background: var(--pro-tint-1);
+    overflow: hidden;
+}
+
+html body #detailBody > .detail-grid:first-child > .detail-item {
+    padding: 12px 16px;
+    background: none;
+    border-radius: 0;
+    min-width: 0;
+}
+
+html body #detailBody > .detail-grid:first-child > .detail-item.full:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--pro-line-1);
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+/* Solicitante sits in the third column next to Dificuldade and Prazo */
+html body #detailBody > .detail-grid:first-child > .detail-item.full:last-child {
+    grid-column: auto;
+}
+
+html body #detailBody .detail-item label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+html body #detailBody .detail-item span:not(.status-tag),
+html body #detailBody .detail-item p {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+html body #detailBody > .detail-grid:first-child > .detail-item.full:first-child span:not(.status-tag) {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Sections */
+html body #detailBody .detail-section {
+    margin-bottom: 24px;
+}
+
+html body #detailBody .detail-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+}
+
+html body #detailBody .detail-section h4 .fx-ico {
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+}
+
+html body #detailBody .detail-section p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-body, var(--text-secondary));
+}
+
+html body #detailBody a {
+    color: #8c8cff;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, #8c8cff 40%, transparent);
+    text-underline-offset: 3px;
+}
+
+html body #detailBody a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Pipeline steps */
+html body #detailBody .pipeline-display {
+    gap: 6px;
+}
+
+html body #detailBody .pipeline-stage {
+    padding: 11px 14px;
+    border-radius: var(--pro-r-sm);
+    background: var(--pro-tint-1);
+    border: 1px solid var(--pro-line-1);
+    border-left: 3px solid var(--pro-line-2);
+}
+
+html body #detailBody .pipeline-stage.completed {
+    border-left-color: #00c875;
+}
+
+html body #detailBody .pipeline-stage.current {
+    border-left-color: var(--brand-primary);
+    background: color-mix(in srgb, var(--brand-primary) 7%, transparent);
+    border-color: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    border-left-color: var(--brand-primary);
+}
+
+html body #detailBody .pipeline-stage-num {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--pro-tint-2);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    flex-shrink: 0;
+}
+
+html body #detailBody .pipeline-stage-dept {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+/* "Alteracao solicitada": a clear but calm notice */
+html body #detailBody .alteration-feedback-alert {
+    border: 1px solid rgba(226, 68, 92, 0.3) !important;
+    border-left: 3px solid #e2445c !important;
+    border-radius: var(--pro-r-md) !important;
+    background: rgba(226, 68, 92, 0.06) !important;
+    box-shadow: none !important;
+    padding: 14px 16px !important;
+    margin-bottom: 24px !important;
+}
+
+html body #detailBody .alteration-header h4 {
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    color: #f07085 !important;
+}
+
+html body #detailBody .alteration-icon .fx-ico {
+    width: 18px;
+    height: 18px;
+}
+
+html body #detailBody .feedback-item {
+    background: rgba(0, 0, 0, 0.18) !important;
+    border-radius: var(--pro-r-sm) !important;
+    padding: 10px 12px !important;
+}
+
+html body #detailBody .feedback-text {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+/* Tabs */
+html body #detailBody .detail-tabs {
+    gap: 4px;
+    border-bottom: 1px solid var(--pro-line-1);
+    margin-bottom: 16px;
+}
+
+html body #detailBody .detail-tab {
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 12px;
+}
+
+/* Subtasks */
+html body #detailBody .subtask-item {
+    border-radius: var(--pro-r-sm);
+    padding: 8px 10px;
+}
+
+html body #detailBody .subtask-item input[type="checkbox"] {
+    accent-color: var(--brand-primary);
+    width: 16px;
+    height: 16px;
+}
+
+html body #detailBody .subtask-item label {
+    font-size: 14px;
+}
+
+html body #detailBody .subtask-input,
+html body #detailBody .comment-input {
+    border-radius: var(--pro-r-sm);
+    border: 1px solid var(--pro-line-2);
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+    font-size: 14px;
+}
+
+html body #detailBody .btn-subtask,
+html body #detailBody .btn-comment,
+html body #detailBody .btn-upload {
+    border-radius: var(--pro-r-sm);
+    font-weight: 600;
+}
+
+/* Footer: secondary actions left, close + main action right */
+html body #modalDetail #detailFooter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--pro-line-1);
+}
+
+html body #detailFooter > button {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--pro-r-sm);
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transform: none;
+    box-shadow: none;
+}
+
+html body #detailFooter .btn-edit {
+    background: var(--pro-tint-2);
+    border: 1px solid var(--pro-line-2);
+    color: var(--text-primary);
+}
+
+html body #detailFooter .btn-edit:hover {
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+    transform: none;
+}
+
+html body #detailFooter .btn-delete {
+    background: transparent;
+    border: 1px solid rgba(226, 68, 92, 0.4);
+    color: #f07085;
+    margin-right: 0;
+}
+
+html body #detailFooter .btn-delete:hover {
+    background: rgba(226, 68, 92, 0.1);
+}
+
+html body #detailFooter .btn-cancel {
+    margin-left: auto;
+}
+
+html body #detailFooter .btn-success {
+    background: #00c875;
+    color: #fff;
+    border: 0;
+}
+
+html body #detailFooter .btn-success:hover {
+    background: color-mix(in srgb, #00c875 86%, #000);
+}
+
+@media (max-width: 600px) {
+    html body #detailBody > .detail-grid:first-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    html body #detailBody > .detail-grid:first-child > .detail-item.full:last-child {
+        grid-column: 1 / -1;
+    }
+
+    html body #modalDetail .modal-header,
+    html body #modalDetail .modal-body,
+    html body #modalDetail #detailFooter {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    html body #modalDetail #detailFooter {
+        flex-wrap: wrap;
+    }
+
+    html body #detailFooter .btn-cancel {
+        margin-left: 0;
+    }
+
+    html body #detailFooter .btn-success,
+    html body #detailFooter .btn-primary {
+        flex: 1 1 100%;
+        justify-content: center;
+        order: -1;
+    }
+}
+
+html body #detailBody .alteration-content {
+    background: none !important;
+    padding: 0 !important;
+}
+
+html body #detailBody .feedback-item:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Subtask progress: the fill was drawn as the whole track (pre-existing
+   bug), so the percentage never showed. Track = ::before, fill = its width. */
+html body .subtask-progress-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 76px 0 0;
+    margin-bottom: 12px;
+}
+
+html body .subtask-progress-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 76px;
+    top: 50%;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 3px;
+    background: var(--pro-tint-2);
+}
+
+html body .subtask-progress-bar > .subtask-progress-fill {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    height: 6px;
+    margin: 0;
+    border-radius: 3px;
+    background: var(--brand-primary);
+    overflow: visible;
+}
+
+html body .subtask-progress-bar > span {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
