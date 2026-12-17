@@ -6891,7 +6891,7 @@ function renderTimeline() {
 
         return `
             <div class="timeline-row" onclick="openDetail('${task.id}')">
-                <div class="timeline-task-name">${pinIcon}${tagsHtml}${task.nome.substring(0, 30)}...</div>
+                <div class="timeline-task-name" title="${task.nome}">${pinIcon}${tagsHtml}${task.nome}</div>
                 <div class="timeline-bar-container" style="grid-template-columns: repeat(${daysInMonth}, 1fr)">
                     <div class="timeline-bar ${statusClass}" style="grid-column: ${startDay} / span ${span}">
                         ${task.status}

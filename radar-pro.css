@@ -3569,3 +3569,174 @@ html body #view-workload .rel-num {
         justify-content: center;
     }
 }
+
+/* ====================================================================
+   TIMELINE — repaginada
+   Fixes three old problems: the day numbers were not aligned with the bars
+   (the header started under the task-name column), the bars had no colour
+   (status classes a-fazer/fazendo/... had no styles) and the list was cut
+   at 500px inside the frame. Calmer header, neutral nav, today highlighted
+   in the header and as a faint column cue.
+   ==================================================================== */
+html body #view-timeline .timeline-header {
+    margin-bottom: 18px;
+}
+html body #view-timeline .timeline-nav {
+    gap: 8px;
+}
+html body #view-timeline .timeline-nav .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--pro-r-sm, 6px);
+    background: transparent;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.12));
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+html body #view-timeline .timeline-nav .btn-icon:hover {
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.06));
+    color: var(--text-primary);
+}
+html body #view-timeline .timeline-nav h2 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    text-shadow: none;
+    min-width: 170px;
+}
+html body #view-timeline .timeline-scale {
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08));
+    border-radius: var(--pro-r-sm, 6px);
+    padding: 3px;
+    backdrop-filter: none;
+}
+html body #view-timeline .scale-btn {
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+}
+html body #view-timeline .scale-btn.active {
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none;
+}
+
+html body #view-timeline .timeline-container {
+    border-radius: var(--pro-r-md, 10px);
+    box-shadow: none;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* Align the day header with the bar area: row padding (16) + name column (220) */
+html body #view-timeline .timeline-days {
+    padding: 0 16px 0 236px;
+    gap: 2px;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.03)) !important;
+    border-bottom: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.1)) !important;
+}
+html body #view-timeline .timeline-day {
+    padding: 9px 0;
+    border-right: none !important;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+html body #view-timeline .timeline-day.weekend {
+    color: var(--text-dim, rgba(255, 255, 255, 0.35));
+    background: transparent !important;
+}
+html body #view-timeline .timeline-day.today {
+    background: transparent !important;
+    box-shadow: none;
+    color: #fff !important;
+    position: relative;
+}
+html body #view-timeline .timeline-day.today::before {
+    content: '';
+    position: absolute;
+    inset: 5px 50% auto auto;
+    transform: translateX(50%);
+    width: 24px;
+    height: 22px;
+    border-radius: 6px;
+    background: #6161FF;
+    z-index: -1;
+}
+html body #view-timeline .timeline-day.today {
+    z-index: 0;
+}
+
+html body #view-timeline .timeline-rows {
+    max-height: none;
+    overflow: visible;
+}
+html body #view-timeline .timeline-row {
+    padding: 8px 16px;
+    min-height: 42px;
+    border-bottom: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.06)) !important;
+}
+html body #view-timeline .timeline-row:last-child {
+    border-bottom: none !important;
+}
+html body #view-timeline .timeline-row:hover {
+    box-shadow: none !important;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.03)) !important;
+}
+html body #view-timeline .timeline-task-name {
+    width: 220px;
+    padding-right: 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Bars: tinted fill + solid left edge in the status colour */
+html body #view-timeline .timeline-bar {
+    --tb: #8a8a93;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: left;
+    text-shadow: none !important;
+    box-shadow: none;
+    border: none !important;
+    border-left: 3px solid var(--tb) !important;
+    background: color-mix(in srgb, var(--tb) 22%, transparent) !important;
+    color: color-mix(in srgb, var(--tb) 55%, #fff) !important;
+}
+html body #view-timeline .timeline-row:hover .timeline-bar {
+    transform: none;
+    background: color-mix(in srgb, var(--tb) 32%, transparent) !important;
+}
+html body #view-timeline .timeline-bar:is(.a-fazer, .waiting) { --tb: #f59e0b; }
+html body #view-timeline .timeline-bar:is(.fazendo, .exec) { --tb: #3b82f6; }
+html body #view-timeline .timeline-bar:is(.aprovacao, .review) { --tb: #a78bfa; }
+html body #view-timeline .timeline-bar.alteracao { --tb: #f87171; }
+html body #view-timeline .timeline-bar:is(.aprovado, .done) { --tb: #10b981; }
+
+html body #view-timeline .empty-message {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+}
+
+/* Phones: name column narrower, timeline scrolls sideways */
+@media (max-width: 768px) {
+    html body #view-timeline .timeline-task-name {
+        width: 140px;
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        background: var(--bg-surface, #1a1a1f);
+    }
+    html body #view-timeline .timeline-days {
+        padding-left: 156px;
+    }
+    html body #view-timeline .timeline-scale {
+        margin-left: auto;
+    }
+}
