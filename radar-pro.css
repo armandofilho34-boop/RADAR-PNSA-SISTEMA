@@ -1491,3 +1491,161 @@ html body #formCreate input[type="file"]::file-selector-button:hover {
 html body #formCreate input[type="date"]:required:invalid {
     color: var(--text-muted);
 }
+
+/* =========================================================================
+   TELA DE LOGIN — repaginada (mesmos elementos, acabamento novo)
+   Left half (animated hero iframe) untouched. Right half: flat surface,
+   solid title, quiet separator, Google button in Google's light style,
+   security note as a calm line. Para voltar: reverter o commit deste bloco.
+   ========================================================================= */
+html body .login-container {
+    max-width: 1040px;
+    min-height: 580px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+}
+
+html body .login-left {
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html body .login-right {
+    background: #121219;
+    padding: 56px 64px;
+}
+
+html body .login-right::before {
+    display: none;
+}
+
+html body .login-box {
+    max-width: 340px;
+}
+
+/* Logo: steady, no glow */
+html body .login-box .brand-logo {
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+}
+
+html body .login-box .brand-logo-img {
+    width: 68px !important;
+    height: 68px !important;
+    margin-bottom: 0 !important;
+    animation: none !important;
+}
+
+/* Title: solid color, confident weight */
+html body .login-box h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: #f4f4f6;
+}
+
+html body .login-box > p {
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 32px;
+}
+
+/* Separator: neutral hairlines, small steady lock */
+html body .login-separator {
+    margin: 0 0 4px;
+}
+
+html body .login-sep-line {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+html body .login-sep-icon {
+    font-size: 13px;
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* Google button: Google's own light style, the clear action on the page */
+html body .btn-google {
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: #1f1f1f;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+html body .btn-google::after {
+    display: none;
+}
+
+html body .btn-google:hover {
+    background: #f1f1f4;
+    border-color: #f1f1f4;
+    transform: none;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55) !important;
+}
+
+html body .btn-google:active {
+    background: #e6e6ea;
+}
+
+/* While signing in automatically: same button, progress bar in brand purple */
+html body .btn-google.auto-login-active {
+    background: #ffffff;
+    color: #1f1f1f;
+    border-color: #ffffff;
+}
+
+html body .btn-google.auto-login-active::before {
+    height: 3px;
+    background: #6161FF;
+    animation: autoLoginProgress 10s linear forwards;
+}
+
+/* Security note: calm line, green only on the shield */
+html body .login-security-badge {
+    margin-top: 20px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+html body .login-security-badge svg {
+    color: #00c875;
+}
+
+html body .login-box .login-brand {
+    margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+    html body .login-container {
+        min-height: auto;
+    }
+
+    html body .login-right {
+        padding: 44px 24px;
+    }
+
+    html body .login-box h2 {
+        font-size: 24px;
+    }
+}
