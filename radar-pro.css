@@ -3052,3 +3052,293 @@ html body.theme-light .notif-toast-time { color: #8a8f9c; }
         max-width: none;
     }
 }
+
+/* ====================================================================
+   SUPORTE — INGRESSOS e RELATÓRIOS (repaginada)
+   Same content and actions. Markup is inline-styled by app_rev.js, so
+   these rules use !important on the class names it now carries.
+   ==================================================================== */
+
+/* Page header */
+html body .ing-title {
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.015em;
+    gap: 8px !important;
+}
+html body .ing-title > span:first-child {
+    font-size: 18px !important;
+    color: var(--text-muted);
+}
+html body .ing-desc {
+    max-width: 72ch;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5;
+}
+html body .ing-add {
+    background: var(--brand-primary, #6161FF) !important;
+    box-shadow: none !important;
+    padding: 9px 16px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    font-weight: 600 !important;
+}
+html body .ing-add:hover {
+    filter: brightness(0.92);
+}
+
+/* Event card */
+html body .ing-ev {
+    background: var(--bg-surface) !important;
+    border-color: var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+    border-radius: var(--pro-r-md, 10px) !important;
+    padding: 16px 20px !important;
+    margin-bottom: 10px !important;
+    gap: 16px !important;
+    transition: border-color 0.15s ease;
+}
+html body .ing-ev:hover {
+    border-color: var(--pro-line-2, rgba(255, 255, 255, 0.16)) !important;
+}
+/* Not updated for 24h+: amber edge on the left instead of a full orange frame */
+html body .ing-ev.ing-ev-stale {
+    box-shadow: inset 3px 0 0 #fdab3d !important;
+}
+
+html body .ing-x {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.08)) !important;
+    opacity: 0.55;
+    transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+html body .ing-ev:hover .ing-x {
+    opacity: 1;
+}
+html body .ing-x:hover {
+    color: #e2445c !important;
+    border-color: rgba(226, 68, 92, 0.45) !important;
+}
+
+html body .ing-name {
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.18) !important;
+}
+html body .ing-date {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    margin-top: 5px !important;
+}
+html body .ing-meta {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    margin-top: 4px !important;
+}
+html body .ing-stale {
+    display: inline-block;
+    white-space: nowrap;
+    margin-top: 4px;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+    padding: 1px 8px !important;
+}
+
+html body .ing-bar {
+    height: 6px !important;
+    margin-top: 12px !important;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.07)) !important;
+    border-radius: 999px !important;
+}
+html body .ing-fill {
+    background: linear-gradient(90deg, #6161FF, #a25ddc) !important;
+    border-radius: 999px;
+}
+
+/* Sold counter */
+html body .ing-count {
+    padding: 4px 10px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+}
+html body .ing-num {
+    font-size: 30px !important;
+    font-weight: 650 !important;
+    color: var(--text-primary) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+html body .ing-of {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums;
+}
+html body .ing-today {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Card buttons: neutral, same size */
+html body .ing-update,
+html body .ing-tv {
+    min-width: 132px;
+    justify-content: center;
+    padding: 7px 12px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+}
+html body .ing-update {
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.06)) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.12)) !important;
+}
+html body .ing-update:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+html body .ing-tv {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.1)) !important;
+}
+html body .ing-tv.on {
+    color: #00c875 !important;
+    border-color: rgba(0, 200, 117, 0.35) !important;
+    background: rgba(0, 200, 117, 0.08) !important;
+}
+
+html body .ing-empty {
+    font-style: normal !important;
+    border-radius: var(--pro-r-md, 10px) !important;
+    font-size: 13.5px;
+}
+
+@media (max-width: 600px) {
+    html body .ing-ev {
+        padding: 14px !important;
+    }
+    html body .ing-ev > div {
+        min-width: 0 !important;
+        width: 100%;
+    }
+    html body .ing-ev > div:last-child {
+        justify-content: space-between;
+    }
+    html body .ing-num {
+        font-size: 26px !important;
+    }
+    html body .ing-add {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ---------- Relatórios (janela) ---------- */
+html body #suporteModalRelatoriosOverlay {
+    background: rgba(8, 8, 12, 0.72) !important;
+}
+html body #suporteModalRelatoriosOverlay .sup-report-box {
+    padding: 24px 28px !important;
+    border-radius: var(--pro-r-lg, 14px) !important;
+    background: var(--bg-surface, #1a1a1f) !important;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.1)) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5) !important;
+}
+html body .rep-title {
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.015em;
+    gap: 8px !important;
+}
+html body .rep-close {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--pro-line-1, rgba(255, 255, 255, 0.1)) !important;
+    font-size: 15px !important;
+}
+html body .rep-close:hover {
+    color: var(--text-primary) !important;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.06)) !important;
+}
+html body #suporteModalRelatoriosOverlay .sup-report-controls {
+    gap: 10px !important;
+    margin-bottom: 18px !important;
+}
+html body .rep-label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    margin-bottom: 6px !important;
+}
+html body #suporteReportMonth {
+    height: 38px;
+    padding: 0 12px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.12)) !important;
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.04)) !important;
+    color-scheme: dark;
+    font-family: inherit !important;
+    font-size: 13.5px;
+}
+html body #suporteReportMonth:focus {
+    border-color: #6161FF !important;
+    box-shadow: 0 0 0 3px rgba(97, 97, 255, 0.18);
+}
+html body .rep-gen,
+html body .rep-pdf {
+    height: 38px;
+    padding: 0 16px !important;
+    border-radius: var(--pro-r-sm, 6px) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+}
+html body .rep-gen {
+    background: #6161FF !important;
+}
+html body .rep-pdf {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--pro-line-2, rgba(255, 255, 255, 0.14)) !important;
+}
+html body .rep-pdf:hover {
+    background: var(--pro-tint-1, rgba(255, 255, 255, 0.06)) !important;
+}
+html body #suporteReportContent {
+    padding: 22px !important;
+    gap: 22px !important;
+    border-radius: var(--pro-r-md, 10px) !important;
+    border-color: var(--pro-line-1, rgba(255, 255, 255, 0.07)) !important;
+}
+
+/* Light theme: report window follows white surfaces */
+html body.theme-light #suporteModalRelatoriosOverlay .sup-report-box {
+    background: #ffffff !important;
+    border-color: #e3e5ea !important;
+}
+html body.theme-light #suporteReportMonth {
+    color-scheme: light;
+    color: #1d1f27 !important;
+    background: #f5f6f8 !important;
+    border-color: #d9dce3 !important;
+}
+
+@media (max-width: 600px) {
+    html body #suporteModalRelatoriosOverlay .sup-report-box {
+        padding: 16px !important;
+        height: 94vh !important;
+    }
+    html body .rep-title {
+        font-size: 16px !important;
+    }
+    html body .rep-gen,
+    html body .rep-pdf {
+        flex: 1;
+        justify-content: center;
+    }
+}

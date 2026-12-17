@@ -11114,36 +11114,36 @@ function renderIngressosPage() {
         let avisoDesatualizado = '';
         if (desatualizado) {
             const tempo = horasSemAtualizar === Infinity ? 'nunca atualizado' : horasSemAtualizar >= 48 ? `sem atualizar há ${Math.floor(horasSemAtualizar / 24)} dias` : `sem atualizar há ${Math.floor(horasSemAtualizar)} h`;
-            avisoDesatualizado = `<span style="background: rgba(253, 171, 61,0.15); color: var(--orange, #fdab3d); border: 1px solid rgba(253, 171, 61,0.35); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; margin-left: 8px;">⚠️ ${tempo}</span>`;
+            avisoDesatualizado = `<span class="ing-stale" style="background: rgba(253, 171, 61,0.15); color: var(--orange, #fdab3d); border: 1px solid rgba(253, 171, 61,0.35); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; margin-left: 8px;">⚠️ ${tempo}</span>`;
         }
         let dataInfo = '';
         if (ev.data) {
             const dias = _diasAteEvento(ev.data);
             const rel = dias < 0 ? 'Encerrado' : dias === 0 ? 'É hoje!' : dias === 1 ? 'Amanhã' : `Faltam ${dias} dias`;
-            dataInfo = `<div style="font-size: 13px; font-weight: 700; color: ${dias < 0 ? 'var(--text-muted, #a1a1aa)' : '#a855f7'}; margin-top: 6px;">📅 ${_fmtDataIngressos(ev.data)} · ${rel}${dias < 0 ? ' (saiu da TV)' : ''}</div>`;
+            dataInfo = `<div class="ing-date" style="font-size: 13px; font-weight: 700; color: ${dias < 0 ? 'var(--text-muted, #a1a1aa)' : '#a855f7'}; margin-top: 6px;">📅 ${_fmtDataIngressos(ev.data)} · ${rel}${dias < 0 ? ' (saiu da TV)' : ''}</div>`;
         }
         const corBorda = desatualizado ? 'rgba(245,158,11,0.5)' : naTV ? 'rgba(236,72,153,0.3)' : 'var(--border-color, rgba(255,255,255,0.1))';
         const idJs = esc(ev.id);
         return `
-            <div style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid ${corBorda}; padding: 20px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; ${fim ? 'opacity: 0.6;' : ''}">
+            <div class="ing-ev${fim ? ' ing-ev-fim' : ''}${desatualizado ? ' ing-ev-stale' : ''}" style="background: var(--surface-light, rgba(255,255,255,0.03)); border: 1px solid ${corBorda}; padding: 20px 24px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; ${fim ? 'opacity: 0.6;' : ''}">
                 <div style="display:flex; align-items:center; gap: 14px; min-width: 240px; flex: 1;">
-                    <button onclick="window.removerEventoIngressos('${idJs}')" title="Remover evento" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; flex-shrink: 0;">×</button>
+                    <button class="ing-x" onclick="window.removerEventoIngressos('${idJs}')" title="Remover evento" style="background: rgba(226, 68, 92,0.1); border:none; color: var(--red, #e2445c); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; flex-shrink: 0;">×</button>
                     <div style="flex: 1;">
-                        <div onclick="window.editarEventoIngressos('${idJs}')" title="Clique para editar nome, data e meta" style="font-weight: 800; font-size: 17px; color: var(--text-color, #f0f0f5); cursor: pointer; display: inline-block; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${esc(ev.nome) || 'Sem nome'}</div>
+                        <div class="ing-name" onclick="window.editarEventoIngressos('${idJs}')" title="Clique para editar nome, data e meta" style="font-weight: 800; font-size: 17px; color: var(--text-color, #f0f0f5); cursor: pointer; display: inline-block; border-bottom: 1px dashed rgba(255,255,255,0.3); padding-bottom: 2px;">${esc(ev.nome) || 'Sem nome'}</div>
                         ${dataInfo}
-                        <div style="font-size: 12px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">${quando}${avisoDesatualizado}</div>
-                        ${pct !== null ? `<div style="margin-top: 10px; height: 8px; width: 100%; max-width: 360px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden;"><div style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, #ec4899, #a855f7);"></div></div>` : ''}
+                        <div class="ing-meta" style="font-size: 12px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">${quando}${avisoDesatualizado}</div>
+                        ${pct !== null ? `<div class="ing-bar" style="margin-top: 10px; height: 8px; width: 100%; max-width: 360px; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden;"><div class="ing-fill" style="height: 100%; width: ${pct}%; background: linear-gradient(90deg, #ec4899, #a855f7);"></div></div>` : ''}
                     </div>
                 </div>
                 <div style="display:flex; align-items:center; gap: 16px;">
-                    <div onclick="window.editarVendidosEvento('${idJs}')" title="Clique para atualizar o total" style="cursor: pointer; text-align: right; padding: 4px 12px; border-radius: 8px;" onmouseover="this.style.background='rgba(236,72,153,0.1)'" onmouseout="this.style.background='transparent'">
-                        <div style="font-size: 40px; font-weight: 900; color: #ec4899; line-height: 1;">${vendidos}</div>
-                        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted, #a1a1aa); margin-top: 4px;">${meta > 0 ? `de ${meta} · ${pct}%` : 'vendidos'}</div>
-                        ${hoje !== null && hoje !== 0 ? `<div style="font-size: 12px; font-weight: 800; color: ${hoje > 0 ? '#22c55e' : 'var(--red, #e2445c)'}; margin-top: 2px;">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}
+                    <div class="ing-count" onclick="window.editarVendidosEvento('${idJs}')" title="Clique para atualizar o total" style="cursor: pointer; text-align: right; padding: 4px 12px; border-radius: 8px;" onmouseover="this.style.background='rgba(236,72,153,0.1)'" onmouseout="this.style.background='transparent'">
+                        <div class="ing-num" style="font-size: 40px; font-weight: 900; color: #ec4899; line-height: 1;">${vendidos}</div>
+                        <div class="ing-of" style="font-size: 12px; font-weight: 700; color: var(--text-muted, #a1a1aa); margin-top: 4px;">${meta > 0 ? `de ${meta} · ${pct}%` : 'vendidos'}</div>
+                        ${hoje !== null && hoje !== 0 ? `<div class="ing-today" style="font-size: 12px; font-weight: 800; color: ${hoje > 0 ? '#22c55e' : 'var(--red, #e2445c)'}; margin-top: 2px;">${hoje > 0 ? '+' : ''}${hoje} hoje</div>` : ''}
                     </div>
                     <div style="display:flex; flex-direction: column; gap: 6px;">
-                        <button onclick="window.editarVendidosEvento('${idJs}')" style="background: #ec4899; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;">✏️ Atualizar total</button>
-                        ${fim ? '' : `<button onclick="window.alternarTVEvento('${idJs}')" title="Mostrar ou esconder este evento no Dashboard TV" style="background: ${naTV ? 'rgba(34,197,94,0.12)' : 'transparent'}; color: ${naTV ? '#22c55e' : 'var(--text-muted, #a1a1aa)'}; border: 1px solid ${naTV ? 'rgba(34,197,94,0.3)' : 'var(--border-color, rgba(255,255,255,0.1))'}; padding: 6px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px;">📺 ${naTV ? 'Na TV' : 'Fora da TV'}</button>`}
+                        <button class="ing-update" onclick="window.editarVendidosEvento('${idJs}')" style="background: #ec4899; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;">✏️ Atualizar total</button>
+                        ${fim ? '' : `<button class="ing-tv${naTV ? ' on' : ''}" onclick="window.alternarTVEvento('${idJs}')" title="Mostrar ou esconder este evento no Dashboard TV" style="background: ${naTV ? 'rgba(34,197,94,0.12)' : 'transparent'}; color: ${naTV ? '#22c55e' : 'var(--text-muted, #a1a1aa)'}; border: 1px solid ${naTV ? 'rgba(34,197,94,0.3)' : 'var(--border-color, rgba(255,255,255,0.1))'}; padding: 6px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px;">📺 ${naTV ? 'Na TV' : 'Fora da TV'}</button>`}
                     </div>
                 </div>
             </div>`;
@@ -11152,16 +11152,16 @@ function renderIngressosPage() {
     return `
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
                 <div>
-                    <h2 style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
+                    <h2 class="ing-title" style="font-size: 22px; font-weight: 800; color: var(--text-color, #f0f0f5); margin: 0; display:flex; align-items:center; gap:10px;">
                         <span style="font-size: 28px;">🎟️</span> Ingressos por Evento
                     </h2>
-                    <div style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">Atualize o total vendido de cada evento. Os marcados com 📺 aparecem no Dashboard TV até a data do evento. Eventos sem atualização há mais de 24 h ficam em laranja.</div>
+                    <div class="ing-desc" style="font-size: 13px; color: var(--text-muted, #a1a1aa); font-weight: 600; margin-top: 6px;">Atualize o total vendido de cada evento. Os marcados com 📺 aparecem no Dashboard TV até a data do evento. Eventos sem atualização há mais de 24 h ficam em laranja.</div>
                 </div>
-                <button onclick="window.adicionarEventoIngressos()" style="background: linear-gradient(135deg, #ec4899, #a855f7); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(236,72,153,0.25);">
+                <button class="ing-add" onclick="window.adicionarEventoIngressos()" style="background: linear-gradient(135deg, #ec4899, #a855f7); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: 0 4px 12px rgba(236,72,153,0.25);">
                     <span>+</span> Novo Evento
                 </button>
             </div>
-            ${cards || '<div style="text-align:center; padding:40px; color:var(--text-muted, #a1a1aa); font-style:italic; border: 1px dashed var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px;">Nenhum evento cadastrado. Clique em "+ Novo Evento" para começar.</div>'}`;
+            ${cards || '<div class="ing-empty" style="text-align:center; padding:40px; color:var(--text-muted, #a1a1aa); font-style:italic; border: 1px dashed var(--border-color, rgba(255,255,255,0.1)); border-radius: 16px;">Nenhum evento cadastrado. Clique em "+ Novo Evento" para começar.</div>'}`;
 }
 
 async function renderSuporteDashboard(fetchFull = true) {
@@ -11351,19 +11351,19 @@ window.abrirPainelRelatoriosSuporte = function() {
     <div id="suporteModalRelatoriosOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; display:flex; justify-content:center; align-items:center; opacity: 1;">
         <div class="sup-report-box" style="background: var(--surface, #1e1e24); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); padding: 40px; border-radius: 16px; width: 1000px; max-width: 95vw; height: 90vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                <h2 style="margin: 0; color: var(--text-color, #f0f0f5); font-size: 24px; display:flex; align-items:center; gap:10px;"><span>📊</span> ${window.currentSuporteView === 'disparos' ? 'Relatórios de Disparos de WhatsApp' : 'Relatórios Gerenciais de Suporte'}</h2>
-                <button onclick="document.getElementById('suporteModalRelatoriosOverlay').remove()" style="background: rgba(226, 68, 92,0.1); border: none; color: var(--red, #e2445c); width: 36px; height: 36px; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; transition: background 0.2s;">&times;</button>
+                <h2 class="rep-title" style="margin: 0; color: var(--text-color, #f0f0f5); font-size: 24px; display:flex; align-items:center; gap:10px;"><span>📊</span> ${window.currentSuporteView === 'disparos' ? 'Relatórios de Disparos de WhatsApp' : 'Relatórios Gerenciais de Suporte'}</h2>
+                <button class="rep-close" onclick="document.getElementById('suporteModalRelatoriosOverlay').remove()" style="background: rgba(226, 68, 92,0.1); border: none; color: var(--red, #e2445c); width: 36px; height: 36px; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; transition: background 0.2s;">&times;</button>
             </div>
             
             <div class="sup-report-controls" style="display: flex; gap: 20px; margin-bottom: 24px; align-items: flex-end;">
                 <div style="flex: 1;">
-                    <label style="display:block; margin-bottom: 8px; color: var(--text-muted, #a1a1aa); font-weight: 600; font-size: 14px;">Mês Mapeado</label>
+                    <label class="rep-label" style="display:block; margin-bottom: 8px; color: var(--text-muted, #a1a1aa); font-weight: 600; font-size: 14px;">Mês Mapeado</label>
                     <input type="month" id="suporteReportMonth" style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; border-color: rgba(97, 97, 255,0.5);" value="${new Date().toISOString().substring(0,7)}">
                 </div>
-                <button onclick="window.gerarRelatorioSuporte()" style="background: #6161FF; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <button class="rep-gen" onclick="window.gerarRelatorioSuporte()" style="background: #6161FF; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
                     Gerar Relatório
                 </button>
-                <button onclick="window.baixarRelatorioSuporte()" style="background: var(--green, #00c875); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <button class="rep-pdf" onclick="window.baixarRelatorioSuporte()" style="background: var(--green, #00c875); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px;">
                     📥 Baixar PDF
                 </button>
             </div>
