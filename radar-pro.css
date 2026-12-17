@@ -1143,3 +1143,71 @@ html body .fx-tilting:not(.quadro-stat-item)::after {
 .fx-emo[hidden] {
     display: none !important;
 }
+
+/* =========================================================================
+   SEM CARA DE IA — PONTO 7: hierarquia de cantos e sombras
+   Cantos: controles 6px < cards/paineis 10px < janelas/banner 14px.
+   Sombras: o que esta "deitado" na pagina fica plano (so borda fina);
+   sombra so no que fica por cima (janelas, menus) e no card sob o mouse.
+   Para voltar: reverter o commit deste bloco.
+   ========================================================================= */
+:root {
+    --pro-r-sm: 6px;
+    --pro-r-md: 10px;
+    --pro-r-lg: 14px;
+}
+
+/* Surfaces lying on the page: flat, hairline border, medium radius */
+html body .panel,
+html body .chart-panel,
+html body .analytics-panel,
+html body .agenda-stat,
+html body .card,
+html body .table-wrapper,
+html body .metric-card,
+html body .kanban-card,
+html body #patGrid > div,
+html body .panel:hover,
+html body .chart-panel:hover {
+    border-radius: var(--pro-r-md) !important;
+    box-shadow: none !important;
+}
+
+/* Cards under the mouse: the only on-page shadow */
+html body .metric-card:hover,
+html body .metric-card.fx-tilting,
+html body .kanban-card:hover,
+html body #patGrid > div:hover,
+html body .fx-tilting:not(.welcome-banner):not(.metric-card) {
+    box-shadow: var(--pro-shadow-2) !important;
+}
+
+/* Things above the page: windows and the banner keep the largest radius */
+html body .modal,
+html body .welcome-banner {
+    border-radius: var(--pro-r-lg) !important;
+}
+
+/* Controls: tighter corners, no shadow */
+html body .btn-primary,
+html body .btn-secondary,
+html body .btn-create,
+html body .btn-create-alt,
+html body .btn-express,
+html body .btn-express-alt,
+html body .btn-primary:hover,
+html body .btn-secondary:hover,
+html body .btn-create:hover,
+html body .btn-create-alt:hover,
+html body .btn-express:hover,
+html body .btn-express-alt:hover,
+html body #view-users .btn-primary:hover {
+    border-radius: var(--pro-r-sm) !important;
+    box-shadow: none !important;
+}
+
+html body .status-tag,
+html body .status-badge,
+html body .priority-badge {
+    border-radius: var(--pro-r-sm) !important;
+}
