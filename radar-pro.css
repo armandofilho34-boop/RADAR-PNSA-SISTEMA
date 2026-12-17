@@ -2338,3 +2338,272 @@ html body #boardTable:has(> .sup-wrap) {
     box-shadow: none !important;
     overflow: visible !important;
 }
+
+/* =========================================================================
+   MINHA AGENDA — repaginada
+   Same content. Calm counters, neutral nav, sentence-case weekdays, event
+   chips with a priority bar instead of tinted glows, "today" as a filled
+   date badge. Fixes column drift (long chips widened some day columns
+   but not the weekday header). Para voltar: reverter o commit.
+   ========================================================================= */
+html body #view-minha-agenda .agenda-header {
+    margin-bottom: 18px;
+}
+
+html body #view-minha-agenda #agendaUserName {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+html body #view-minha-agenda #agendaUserDept {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Month navigation */
+html body #view-minha-agenda .agenda-nav {
+    gap: 6px;
+}
+
+html body #view-minha-agenda .agenda-nav .btn-nav,
+html body #view-minha-agenda .agenda-nav .btn-today {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 12px;
+    border-radius: var(--pro-r-sm);
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-2) !important;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html body #view-minha-agenda .agenda-nav .btn-nav {
+    padding: 0;
+    font-size: 11px;
+}
+
+html body #view-minha-agenda .agenda-nav .btn-nav:hover,
+html body #view-minha-agenda .agenda-nav .btn-today:hover {
+    background: color-mix(in srgb, var(--text-primary) 9%, transparent) !important;
+    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent) !important;
+}
+
+html body #view-minha-agenda #agendaTitle {
+    min-width: 150px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 650;
+    text-shadow: none;
+}
+
+/* Counters: compact, left aligned, plain numbers */
+html body #view-minha-agenda .agenda-stats {
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+html body #view-minha-agenda .agenda-stat {
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 14px 18px !important;
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    border-radius: var(--pro-r-md) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html body #view-minha-agenda .agenda-stat-value {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--text-primary) !important;
+    text-shadow: none !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+html body #view-minha-agenda .agenda-stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Info note above the calendar */
+html body #view-minha-agenda .agenda-stats + div {
+    background: var(--pro-tint-1) !important;
+    border: 1px solid var(--pro-line-1) !important;
+    border-radius: var(--pro-r-md) !important;
+}
+
+html body #view-minha-agenda .agenda-stats + div > span {
+    color: var(--text-muted);
+    font-size: 17px !important;
+}
+
+/* Calendar frame and columns (minmax(0,1fr): equal columns whatever the chips) */
+html body #view-minha-agenda .calendar-grid {
+    background: none !important;
+    border: 1px solid var(--pro-line-1) !important;
+    border-radius: var(--pro-r-md) !important;
+    box-shadow: none !important;
+}
+
+html body #view-minha-agenda .calendar-weekdays,
+html body #view-minha-agenda .calendar-days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+html body #view-minha-agenda .calendar-weekdays {
+    background: var(--pro-tint-1) !important;
+    border-bottom: 1px solid var(--pro-line-1) !important;
+}
+
+html body #view-minha-agenda .calendar-weekdays span {
+    padding: 10px 8px;
+    text-transform: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-muted);
+}
+
+html body #view-minha-agenda .calendar-day {
+    min-height: 112px;
+    padding: 8px;
+    background: transparent !important;
+    border-right: 1px solid var(--pro-line-1) !important;
+    border-bottom: 1px solid var(--pro-line-1) !important;
+    box-shadow: none !important;
+    min-width: 0;
+}
+
+html body #view-minha-agenda .calendar-day:nth-child(7n) {
+    border-right: 0 !important;
+}
+
+html body #view-minha-agenda .calendar-day:hover {
+    background: var(--pro-tint-1) !important;
+}
+
+html body #view-minha-agenda .calendar-day.other-month {
+    opacity: 0.35;
+}
+
+html body #view-minha-agenda .calendar-day-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Today: a filled date badge, no glow */
+html body #view-minha-agenda .calendar-day.today {
+    background: color-mix(in srgb, #6161FF 6%, transparent) !important;
+    box-shadow: none !important;
+}
+
+html body #view-minha-agenda .calendar-day.today .calendar-day-num {
+    border-radius: 999px;
+    padding: 0 7px;
+    background: #6161FF;
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+/* Event chips: neutral surface, priority as a left bar */
+html body #view-minha-agenda .calendar-event.calendar-event {
+    --prio: #8a8a93;
+    padding: 4px 7px 4px 8px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    background: var(--pro-tint-2) !important;
+    color: var(--text-primary) !important;
+    border: 0 !important;
+    border-left: 3px solid var(--prio) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+html body #view-minha-agenda .calendar-event.calendar-event:hover {
+    background: color-mix(in srgb, var(--text-primary) 11%, transparent) !important;
+}
+
+html body #view-minha-agenda .calendar-event.calendar-event.urgente,
+html body #view-minha-agenda .calendar-event.calendar-event.critico,
+html body #view-minha-agenda .calendar-event.calendar-event.crítico { --prio: #e2445c; }
+html body #view-minha-agenda .calendar-event.calendar-event.alta { --prio: #fdab3d; }
+html body #view-minha-agenda .calendar-event.calendar-event.normal,
+html body #view-minha-agenda .calendar-event.calendar-event.media,
+html body #view-minha-agenda .calendar-event.calendar-event.média { --prio: #00c875; }
+html body #view-minha-agenda .calendar-event.calendar-event.baixa { --prio: #8a8a93; }
+
+/* "+N mais" */
+html body #view-minha-agenda .calendar-event.calendar-event[style*="bg-hover"] {
+    background: transparent !important;
+    border-left-color: transparent !important;
+    color: var(--text-muted) !important;
+    padding-left: 4px;
+}
+
+/* Legend dots: same priority colors */
+html body #view-minha-agenda .calendar-legend {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+html body #view-minha-agenda .legend-dot {
+    border-radius: 2px;
+    width: 10px;
+    height: 10px;
+    box-shadow: none;
+}
+
+html body #view-minha-agenda .legend-dot.urgente { background: #e2445c; }
+html body #view-minha-agenda .legend-dot.alta { background: #fdab3d; }
+html body #view-minha-agenda .legend-dot.normal { background: #00c875; }
+html body #view-minha-agenda .legend-dot.baixa { background: #8a8a93; }
+
+@media (max-width: 768px) {
+    html body #view-minha-agenda .agenda-stat {
+        padding: 12px !important;
+    }
+
+    html body #view-minha-agenda .agenda-stat-value {
+        font-size: 22px !important;
+    }
+
+    html body #view-minha-agenda .agenda-stat-label {
+        font-size: 11.5px;
+    }
+
+    html body #view-minha-agenda #agendaTitle {
+        min-width: 0;
+    }
+
+    html body #view-minha-agenda .calendar-day {
+        min-height: 92px;
+        padding: 6px;
+    }
+
+    html body #view-minha-agenda .calendar-event {
+        font-size: 11px;
+    }
+}
