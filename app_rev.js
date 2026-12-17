@@ -1053,7 +1053,7 @@ function showSystemUpdates() {
         return false;
     }
 
-    const WAIT = 10; // segundos ate liberar o botao
+    const WAIT = 15; // segundos ate liberar o botao
 
     const overlay = document.createElement('div');
     overlay.className = 'rup-overlay';
