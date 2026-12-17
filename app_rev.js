@@ -1048,123 +1048,89 @@ function showDailyReminder() {
 }
 
 function showSystemUpdates() {
-    const key = 'radar_updates_seen_2026-06';
+    const key = 'radar_updates_seen_2026-12-visual';
     if (localStorage.getItem(key)) {
         return false;
     }
 
     const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:99999;opacity:0;transition:opacity 0.3s;padding:20px;box-sizing:border-box;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);';
-
-    const box = document.createElement('div');
-    box.style.cssText = [
-        'background:linear-gradient(135deg, #1e1e38 0%, #111128 100%)',
-        'border-radius:24px',
-        'padding:36px',
-        'width:100%',
-        'max-width:620px',
-        'box-shadow:0 25px 50px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(99, 102, 241, 0.25)',
-        'transform:scale(0.9)',
-        'transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1)',
-        'color:#ffffff',
-        'font-family:\'Inter\', sans-serif',
-        'position:relative',
-        'overflow:hidden'
-    ].join(';');
-
-    // Glowing background spots
-    const glow1 = document.createElement('div');
-    glow1.style.cssText = 'position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(99, 102, 241, 0.15);filter:blur(50px);pointer-events:none;';
-    const glow2 = document.createElement('div');
-    glow2.style.cssText = 'position:absolute;bottom:-50px;left:-50px;width:200px;height:200px;border-radius:50%;background:rgba(239, 68, 68, 0.1);filter:blur(50px);pointer-events:none;';
-    box.appendChild(glow1);
-    box.appendChild(glow2);
-
-    const content = document.createElement('div');
-    content.style.cssText = 'position:relative;z-index:2;display:flex;flex-direction:column;max-height:85vh;';
-
-    content.innerHTML = `
-        <div style="font-size:48px;margin-bottom:16px;text-align:center;filter:drop-shadow(0 4px 10px rgba(97, 97, 255,0.3));">🚀</div>
-        <h2 style="margin:0 0 8px;font-size:24px;font-weight:800;text-align:center;letter-spacing:-0.5px;background:linear-gradient(90deg, #a855f7, #6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;align-self:center;">Novidades no Radar PNSA!</h2>
-        <p style="margin:0 0 24px;font-size:14px;color:#a1a1aa;text-align:center;font-weight:500;">Confira as últimas atualizações que implementamos para melhorar seu fluxo de trabalho:</p>
-        
-        <div style="overflow-y:auto;padding-right:8px;margin-bottom:28px;text-align:left;display:flex;flex-direction:column;gap:18px;flex:1;" class="updates-list-scroll">
-            <style>
-                .updates-list-scroll::-webkit-scrollbar { width: 5px; }
-                .updates-list-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 4px; }
-                .updates-list-scroll::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 4px; }
-                .updates-list-scroll::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
-                .update-item-wrapper { display: flex; gap: 14px; align-items: flex-start; }
-                .update-item-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
-                .update-item-title { font-weight: 700; color: #f4f4f5; font-size: 15px; margin: 0 0 4px; letter-spacing: -0.2px; }
-                .update-item-desc { color: #cbd5e1; font-size: 13px; line-height: 1.5; margin: 0; }
-            </style>
-            
-            <div class="update-item-wrapper">
-                <span class="update-item-icon">👥</span>
-                <div>
-                    <h4 class="update-item-title">Demandas Compartilhadas (Fila de Trabalho)</h4>
-                    <p class="update-item-desc">Agora é possível criar tarefas para múltiplos responsáveis. Quando qualquer um de vocês iniciar a atividade (mudando para "Fazendo" ou ativando o cronômetro), a tarefa assume a titularidade dele e os demais candidatos são notificados automaticamente.</p>
-                </div>
+    overlay.className = 'rup-overlay';
+    overlay.innerHTML = `
+        <style>
+            .rup-overlay { position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; background:rgba(8,8,14,0.72); opacity:0; transition:opacity .25s ease; font-family:'Inter',sans-serif; }
+            .rup-overlay.show { opacity:1; }
+            .rup-box { width:100%; max-width:500px; max-height:88vh; display:flex; flex-direction:column; background:#17171f; border:1px solid rgba(255,255,255,0.08); border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,0.55); color:#ececf1; overflow:hidden; transform:translateY(8px); transition:transform .25s ease; }
+            .rup-overlay.show .rup-box { transform:none; }
+            .rup-head { padding:26px 28px 18px; border-top:3px solid #6161FF; }
+            .rup-head img { height:44px; width:auto; display:block; margin-bottom:16px; }
+            .rup-head h2 { margin:0 0 6px; font-size:20px; font-weight:650; letter-spacing:-0.3px; color:#fff; }
+            .rup-head p { margin:0; font-size:14px; line-height:1.55; color:#a1a1aa; }
+            .rup-list { list-style:none; margin:0; padding:4px 28px 8px; overflow-y:auto; }
+            .rup-item { display:flex; gap:14px; padding:13px 0; border-top:1px solid rgba(255,255,255,0.06); }
+            .rup-ico { flex:0 0 32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(97,97,255,0.12); color:#a5a5ff; }
+            .rup-t { margin:0 0 2px; font-size:14px; font-weight:600; color:#f4f4f5; }
+            .rup-d { margin:0; font-size:13px; line-height:1.5; color:#a1a1aa; }
+            .rup-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 28px 22px; border-top:1px solid rgba(255,255,255,0.06); }
+            .rup-foot small { font-size:12px; line-height:1.45; color:#8b8b96; }
+            .rup-btn { flex:0 0 auto; padding:10px 22px; border:none; border-radius:6px; background:#6161FF; color:#fff; font:600 14px 'Inter',sans-serif; cursor:pointer; transition:background .15s; }
+            .rup-btn:hover { background:#5050e6; }
+            .rup-btn:focus-visible { outline:2px solid #a5a5ff; outline-offset:2px; }
+            @media (max-width:600px) {
+                .rup-overlay { align-items:flex-end; padding:0; }
+                .rup-box { max-width:none; max-height:92vh; border-radius:14px 14px 0 0; }
+                .rup-head { padding:22px 20px 14px; }
+                .rup-list { padding:4px 20px 8px; }
+                .rup-foot { flex-direction:column; align-items:stretch; padding:14px 20px 20px; }
+                .rup-btn { padding:13px; }
+            }
+            @media (prefers-reduced-motion: reduce) { .rup-overlay, .rup-box { transition:none; } }
+        </style>
+        <div class="rup-box" role="dialog" aria-modal="true" aria-labelledby="rupTitle">
+            <div class="rup-head">
+                <img src="logo-pnsa.png?v=2" alt="">
+                <h2 id="rupTitle">O Radar está de visual novo</h2>
+                <p>Demos uma repaginada no sistema para deixar o dia a dia mais claro e organizado, no computador e no celular.</p>
             </div>
-
-            <div class="update-item-wrapper">
-                <span class="update-item-icon">📎</span>
-                <div>
-                    <h4 class="update-item-title">Destaque para Anexos (Cards e Detalhes)</h4>
-                    <p class="update-item-desc">Qualquer card no sistema agora exibe um indicador vermelho brilhante e pulsante (<strong style="color:#f87171;">📎 N</strong>) se houver anexos. Além disso, a aba <strong>Anexos</strong> dentro do modal de detalhes ganha uma borda vermelha luminosa, fundo animado suave e destaque em negrito se houver arquivos para direcionar seu olhar imediatamente.</p>
-                </div>
+            <ul class="rup-list">
+            <li class="rup-item">
+                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+                <div><p class="rup-t">Telas revisadas</p><p class="rup-d">Cards, tabelas, janelas e o formulário de nova demanda ficaram mais limpos e fáceis de ler.</p></div>
+            </li>
+            <li class="rup-item">
+                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+                <div><p class="rup-t">Melhor no celular</p><p class="rup-d">Menu com botão de fechar, janelas que sobem de baixo e tabelas que rolam para o lado.</p></div>
+            </li>
+            <li class="rup-item">
+                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h14"/></svg></span>
+                <div><p class="rup-t">Nova logo</p><p class="rup-d">A logo da Paróquia substitui a logo comemorativa dos 40 anos.</p></div>
+            </li>
+            <li class="rup-item">
+                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span>
+                <div><p class="rup-t">Correções</p><p class="rup-d">Colunas do Quadro Geral, barras da Timeline, gráfico de tendência do Analytics e avisos urgentes do Mural voltaram a aparecer como deveriam.</p></div>
+            </li>
+            <li class="rup-item">
+                <span class="rup-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><p class="rup-t">Tudo no mesmo lugar</p><p class="rup-d">Nenhuma função mudou: botões, fluxos e dados continuam iguais.</p></div>
+            </li>
+            </ul>
+            <div class="rup-foot">
+                <small>Se algo parecer fora do lugar, avise o administrador do Radar.</small>
+                <button type="button" class="rup-btn" id="btnDismissUpdates">Entendi</button>
             </div>
-
-            <div class="update-item-wrapper">
-                <span class="update-item-icon">🔍</span>
-                <div>
-                    <h4 class="update-item-title">Filtros Personalizados e Rápidos</h4>
-                    <p class="update-item-desc">Filtre rapidamente suas demandas, demandas de colegas específicos, Todas do departamento de Social Media ou Todas do Sistema com apenas um clique.</p>
-                </div>
-            </div>
-
-            <div class="update-item-wrapper">
-                <span class="update-item-icon">📅</span>
-                <div>
-                    <h4 class="update-item-title">Demandas Futuras</h4>
-                    <p class="update-item-desc">Tarefas recorrentes agendadas em lote para datas futuras (próximas semanas ou meses).</p>
-                </div>
-            </div>
-
-            <div class="update-item-wrapper">
-                <span class="update-item-icon">✨</span>
-                <div>
-                    <h4 class="update-item-title">Melhorias Contínuas de Usabilidade</h4>
-                    <p class="update-item-desc">Ajustes visuais e otimizações de fluxo foram integrados em todo o sistema para deixar a sua navegação ainda mais simples e fluida.</p>
-                </div>
-            </div>
-        </div>
-        
-        <div style="text-align:center; margin-top: 8px;">
-            <button id="btnDismissUpdates" style="padding:14px 44px;border-radius:12px;border:none;background:linear-gradient(135deg, #a855f7, #6366f1);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 4px 20px rgba(99, 102, 241, 0.4);transition: all 0.2s; letter-spacing: 0.3px;">
-                Entendi, vamos lá!
-            </button>
         </div>
     `;
 
-    box.appendChild(content);
-    overlay.appendChild(box);
     document.body.appendChild(overlay);
-
-    requestAnimationFrame(() => {
-        overlay.style.opacity = '1';
-        box.style.transform = 'scale(1)';
-    });
+    const box = overlay.querySelector('.rup-box');
+    requestAnimationFrame(() => overlay.classList.add('show'));
 
     const dismiss = () => {
         localStorage.setItem(key, 'true');
-        overlay.style.opacity = '0';
-        box.style.transform = 'scale(0.9)';
+        overlay.classList.remove('show');
         setTimeout(() => {
             overlay.remove();
-            setTimeout(startBrandHubTour, 500);
-        }, 300);
+            if (typeof startBrandHubTour === 'function') setTimeout(startBrandHubTour, 500);
+        }, 250);
     };
 
     box.querySelector('#btnDismissUpdates').addEventListener('click', dismiss);
@@ -14491,14 +14457,16 @@ async function patTransacao(mudar) {
         const snap = await tx.get(ref);
         const hSnap = await tx.get(hRef);
         const dados = snap.exists() ? snap.data() : {};
-        const estado = { itens: Array.isArray(dados.itens) ? dados.itens.slice() : [], contador: dados.contador || 0, log: [] };
+        const estado = { itens: Array.isArray(dados.itens) ? dados.itens.slice() : [], contador: dados.contador || 0, log: [], limparHist: [] };
         const r = mudar(estado);
         if (JSON.stringify(estado.itens).length > PAT_DOC_LIMITE) {
             throw new Error('O cadastro de patrimônio atingiu o limite de tamanho do banco. Fale com o suporte do RADAR.');
         }
         tx.set(ref, { itens: estado.itens, contador: estado.contador });
         if (estado.log.length) {
-            const antigos = (hSnap.exists() && Array.isArray(hSnap.data().eventos)) ? hSnap.data().eventos : [];
+            let antigos = (hSnap.exists() && Array.isArray(hSnap.data().eventos)) ? hSnap.data().eventos : [];
+            // código reaproveitado: o histórico do item excluído não passa para o item novo
+            if (estado.limparHist.length) antigos = antigos.filter(ev => !estado.limparHist.includes(ev.item));
             let eventos = antigos.concat(estado.log).slice(-PAT_HIST_MAX);
             // histórico muito grande: descarta os eventos mais antigos até caber
             while (eventos.length > 1 && JSON.stringify(eventos).length > PAT_DOC_LIMITE) eventos = eventos.slice(Math.ceil(eventos.length / 10));
@@ -14551,8 +14519,14 @@ async function savePatrimonioItem() {
                 if (mud.length) patLog(estado, atual.id, 'Editado', mud.join('; '));
                 return estado.itens[pos];
             }
-            estado.contador += 1;
-            const novo = { id: 'PAT-' + String(estado.contador).padStart(4, '0'), nome, local, obs, fotoUrl, situacao: 'em_uso', criadoEm: agora, criadoPor: autor };
+            // menor número livre: códigos de itens excluídos são reaproveitados
+            const usados = new Set(estado.itens.map(i => parseInt(String(i.id).replace('PAT-', ''), 10)).filter(n => n > 0));
+            let num = 1;
+            while (usados.has(num)) num++;
+            estado.contador = Math.max(num, ...usados, 0);
+            const novoId = 'PAT-' + String(num).padStart(4, '0');
+            estado.limparHist.push(novoId);
+            const novo = { id: novoId, nome, local, obs, fotoUrl, situacao: 'em_uso', criadoEm: agora, criadoPor: autor };
             estado.itens.push(novo);
             patLog(estado, novo.id, 'Cadastrado', local ? 'Local: ' + local : '');
             return novo;
@@ -14795,11 +14769,14 @@ function printPatrimonioLabels(ids) {
     }
     if (!lista.length) return;
 
+    // logo colorida da paróquia (versão horizontal); a janela de impressão precisa do endereço completo
+    const logoUrl = new URL('logo-old.png', window.location.href).href;
     let etiquetas;
     try {
         etiquetas = lista.map(i => `
             <div class="etq">
-                <img src="${patQrDataUrl(patItemUrl(i.id), 300)}" alt="">
+                <img class="logo" src="${logoUrl}" alt="">
+                <img class="qr" src="${patQrDataUrl(patItemUrl(i.id), 300)}" alt="">
                 <div class="cod">${patEsc(i.id)}</div>
                 <div class="nome">${patEsc(i.nome)}</div>
             </div>`).join('');
@@ -14813,7 +14790,8 @@ function printPatrimonioLabels(ids) {
             body { font-family: Arial, sans-serif; margin: 0; }
             .grid { display: flex; flex-wrap: wrap; gap: 4mm; }
             .etq { width: 45mm; border: 1px dashed #999; padding: 3mm; text-align: center; box-sizing: border-box; page-break-inside: avoid; break-inside: avoid; }
-            .etq img { width: 36mm; height: 36mm; display: block; margin: 0 auto; }
+            .etq .logo { width: 37mm; height: auto; display: block; margin: 0 auto 1.5mm; }
+            .etq .qr { width: 36mm; height: 36mm; display: block; margin: 0 auto; }
             .cod { font-weight: bold; font-size: 11pt; margin-top: 1mm; }
             .nome { font-size: 8pt; margin-top: 0.5mm; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
             .dica { font-size: 10pt; color: #555; margin-bottom: 4mm; }
