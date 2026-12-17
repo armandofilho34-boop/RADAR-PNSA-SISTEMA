@@ -295,11 +295,14 @@
             dot.className = 'fx-dot';
             dot.setAttribute('aria-hidden', 'true');
             dot.style.setProperty('--dot', name.slice(4));
+            // Inline size/color so the dot also renders where the CSS is absent (print windows)
+            dot.style.cssText += ';display:inline-block;width:.62em;height:.62em;border-radius:50%;background:' + name.slice(4);
             frag.appendChild(dot);
         } else {
             var wrap = document.createElement('span');
             wrap.innerHTML = '<svg class="fx-ico' + (TONE[name] ? ' fx-ico--' + TONE[name] : '') +
-                '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + P[name] + '</svg>';
+                '" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.9"' +
+                ' stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em" aria-hidden="true" focusable="false">' + P[name] + '</svg>';
             frag.appendChild(wrap.firstChild);
         }
         frag.appendChild(keep);
